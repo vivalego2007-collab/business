@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MP Studio OS — Студийная CRM и трекер дизайнера</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-canvas: #F8F9FB;
+            --bg-surface: #FFFFFF;
+            --bg-subtle: #F2F4F7;
+            --bg-hover: #EAEEF4;
+            --border-hairline: #E4E7EC;
+            --border-strong: #D0D5DD;
+            --text-primary: #101828;
+            --text-secondary: #475467;
+            --text-muted: #667085;
+            --accent: #4F46E5;
+            --accent-hover: #4338CA;
+            --accent-soft: #EEF2FF;
+            --accent-text: #3730A3;
+            --success: #059669;
+            --success-soft: #ECFDF5;
+            --danger: #DC2626;
+            --danger-soft: #FEF2F2;
+            --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.04), 0 1px 2px rgba(16, 24, 40, 0.02);
+        }
+
+        html.dark {
+            --bg-canvas: #0B0D11;
+            --bg-surface: #12151C;
+            --bg-subtle: #181C26;
+            --bg-hover: #202533;
+            --border-hairline: #232836;
+            --border-strong: #2F3648;
+            --text-primary: #F9FAFB;
+            --text-secondary: #9CA3AF;
+            --text-muted: #6B7280;
+            --accent: #6366F1;
+            --accent-hover: #818CF8;
+            --accent-soft: rgba(99, 102, 241, 0.14);
+            --accent-text: #A5B4FC;
+            --success: #10B981;
+            --success-soft: rgba(16, 185, 129, 0.14);
+            --danger: #F87171;
+            --danger-soft: rgba(248, 113, 113, 0.14);
+            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            font-size: 14.5px;
+            line-height: 1.55;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .studio-card {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            box-shadow: var(--shadow-card);
+            border-radius: 20px;
+            position: relative;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+
+        .studio-card-featured {
+            background:
+                radial-gradient(circle at 92% 10%, rgba(79, 70, 229, 0.08), transparent 45%),
+                radial-gradient(circle at 12% 95%, rgba(5, 150, 105, 0.07), transparent 45%),
+                var(--bg-surface);
+        }
+
+        html.dark .studio-card-featured {
+            background:
+                radial-gradient(circle at 92% 10%, rgba(99, 102, 241, 0.16), transparent 48%),
+                radial-gradient(circle at 12% 95%, rgba(16, 185, 129, 0.12), transparent 48%),
+                var(--bg-surface);
+        }
+
+        .studio-subtle {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-hairline);
+            border-radius: 14px;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .studio-pill-active {
+            background: linear-gradient(135deg, var(--accent), #6366F1);
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px -2px rgba(79, 70, 229, 0.38);
+        }
+
+        .studio-input {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-size: 14px;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .studio-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        .action-press:active {
+            transform: scale(0.96);
+        }
+
+        .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen antialiased flex flex-col lg:flex-row">
+
+    <!-- Уведомления -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- ==================== ЛЕВАЯ БОКОВАЯ ПАНЕЛЬ ==================== -->
+    <aside style="background-color: var(--bg-surface); border-color: var(--border-hairline);" class="w-full lg:w-[264px] lg:min-h-screen border-b lg:border-b-0 lg:border-r flex flex-col justify-between shrink-0 sticky top-0 z-30">
+        <div>
+            <!-- Шапка бренда + Переключатель светлой/тёмной темы -->
+            <div style="border-color: var(--border-hairline);" class="px-5 py-4 lg:py-5 border-b flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div style="background-color: var(--accent);" class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+                        MP
+                    </div>
+                    <div class="min-w-0">
+                        <div style="color: var(--text-primary);" class="font-display font-bold text-[15px] tracking-tight truncate">MP Studio OS</div>
+                        <div style="color: var(--text-muted);" class="text-xs truncate">WB & Ozon Дизайн</div>
+                    </div>
+                </div>
+
+                <button onclick="toggleTheme()" id="theme-toggle-btn" class="studio-subtle px-2.5 py-2 text-sm font-medium flex items-center gap-1.5 hover:opacity-85 transition cursor-pointer shrink-0" title="Переключить светлую и тёмную тему">
+                    <span id="theme-icon">🌙</span>
+                    <span id="theme-label" class="hidden sm:inline text-xs" style="color: var(--text-secondary);">Тёмная</span>
+                </button>
+            </div>
+
+            <!-- Выбор месяца -->
+            <div style="border-color: var(--border-hairline);" class="px-4 py-3.5 border-b">
+                <div class="studio-subtle flex items-center justify-between p-1.5">
+                    <button onclick="shiftSelectedMonth(-1)" style="color: var(--text-secondary);" class="w-8 h-8 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center text-xs transition cursor-pointer" title="Предыдущий месяц">◀</button>
+                    <span id="global-month-label" style="color: var(--text-primary);" class="font-display font-bold text-sm">Ноябрь 2026</span>
+                    <button onclick="shiftSelectedMonth(1)" style="color: var(--text-secondary);" class="w-8 h-8 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center text-xs transition cursor-pointer" title="Следующий месяц">▶</button>
+                </div>
+            </div>
+
+            <!-- Основные разделы -->
+            <nav class="p-3 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar">
+                <button onclick="switchSection('command')" data-nav="command" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                    <span>🎯</span>
+                    <span>Обзор и фокус</span>
+                </button>
+                <button onclick="switchSection('crm')" data-nav="crm" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                    <span>📦</span>
+                    <span>Заказы и клиенты</span>
+                    <span id="nav-orders-count" class="ml-auto text-xs font-mono-num px-2 py-0.5 rounded-full studio-subtle">0</span>
+                </button>
+                <button onclick="switchSection('reports')" data-nav="reports" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                    <span>📊</span>
+                    <span>Отчёты</span>
+                </button>
+                <button onclick="switchSection('vault')" data-nav="vault" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                    <span>💡</span>
+                    <span>Вложения и заметки</span>
+                </button>
+            </nav>
+
+            <!-- Живой импульс студии в сайдбаре -->
+            <div class="hidden lg:block px-4 pb-4">
+                <div class="studio-subtle p-3.5 space-y-2">
+                    <div class="flex items-center justify-between text-xs font-semibold">
+                        <span style="color: var(--text-secondary);">Темп недели</span>
+                        <span id="sidebar-week-pct" style="color: var(--accent-text);" class="font-mono-num">0%</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div id="sidebar-week-bar" style="background: linear-gradient(90deg, var(--accent), var(--success)); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                    <div id="sidebar-week-label" style="color: var(--text-muted);" class="text-[11px] font-mono-num">Неделя 0/0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Действия снизу (Десктоп) -->
+        <div style="border-color: var(--border-hairline);" class="hidden lg:block p-4 border-t space-y-2">
+            <button onclick="openOrderModal()" style="background-color: var(--accent);" class="w-full py-2.5 px-4 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                + Новый заказ
+            </button>
+            <button onclick="openSettingsModal()" style="color: var(--text-secondary);" class="w-full py-2 px-3 rounded-xl studio-subtle text-xs font-medium hover:opacity-85 transition cursor-pointer">
+                Настройки и данные
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+        <!-- Верхняя панель -->
+        <header style="background-color: var(--bg-surface); border-color: var(--border-hairline);" class="border-b px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-20">
+            <div>
+                <h1 id="header-section-title" style="color: var(--text-primary);" class="font-display font-bold text-xl tracking-tight">Обзор и фокус</h1>
+                <p id="header-section-subtitle" style="color: var(--text-muted);" class="text-sm">Рейтинг, цель месяца и задачи на день</p>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <div class="studio-subtle flex items-center gap-1.5 px-2.5 py-1.5">
+                    <button onclick="shiftSelectedDay(-1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">◀</button>
+                    <input type="date" id="global-day-picker" onchange="onGlobalDayChange(this.value)" style="color: var(--text-primary);" class="bg-transparent text-xs sm:text-sm font-mono-num font-semibold focus:outline-none cursor-pointer">
+                    <button onclick="shiftSelectedDay(1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">▶</button>
+                </div>
+
+                <button onclick="openOrderModal()" style="background-color: var(--accent);" class="lg:hidden px-3.5 py-2 rounded-xl text-white text-xs font-semibold cursor-pointer">
+                    + Заказ
+                </button>
+                <button onclick="openSettingsModal()" style="color: var(--text-secondary);" class="lg:hidden studio-subtle p-2 text-xs cursor-pointer" title="Настройки">
+                    ⚙️
+                </button>
+            </div>
+        </header>
+
+        <main class="flex-1 p-4 sm:p-7 lg:p-9 max-w-[1280px] w-full mx-auto">
+
+            <!-- ===================================================================== -->
+            <!-- РАЗДЕЛ 1: ОБЗОР И ФОКУС                                               -->
+            <!-- ===================================================================== -->
+            <section id="section-command" class="app-section space-y-7">
+
+                <!-- Главный блок: Рейтинг дня/месяца + Цель месяца -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- Рейтинг (5 колонок) -->
+                    <div class="lg:col-span-5 studio-card studio-card-featured p-6 flex flex-col justify-between gap-6">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <span style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Рейтинг</span>
+                                <div style="color: var(--text-muted);" class="text-xs mt-0.5">Индекс продуктивности студии</div>
+                            </div>
+                            <span id="hero-grade-badge" style="background-color: var(--accent-soft); color: var(--accent-text);" class="px-3 py-1 rounded-full text-xs font-semibold">
+                                Рабочий ритм
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="studio-subtle p-4">
+                                <div style="color: var(--text-muted);" class="text-xs font-medium">За день (<span id="hero-day-short">сегодня</span>)</div>
+                                <div class="flex items-baseline gap-1.5 mt-2">
+                                    <span id="hero-day-score" style="color: var(--text-primary);" class="font-display font-extrabold text-3xl sm:text-4xl">0</span>
+                                    <span style="color: var(--text-muted);" class="text-sm font-mono-num">/ 100</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full overflow-hidden mt-3 bg-black/10 dark:bg-white/10">
+                                    <div id="hero-day-bar" style="background: linear-gradient(90deg, var(--accent), #818CF8); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <div class="studio-subtle p-4">
+                                <div style="color: var(--text-muted);" class="text-xs font-medium">За месяц</div>
+                                <div class="flex items-baseline gap-1.5 mt-2">
+                                    <span id="hero-month-score" style="color: var(--success);" class="font-display font-extrabold text-3xl sm:text-4xl">0</span>
+                                    <span style="color: var(--text-muted);" class="text-sm font-mono-num">/ 100</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full overflow-hidden mt-3 bg-black/10 dark:bg-white/10">
+                                    <div id="hero-month-bar" style="background: linear-gradient(90deg, var(--success), #34D399); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="rating-breakdown-bars" style="border-color: var(--border-hairline); color: var(--text-secondary);" class="pt-4 border-t space-y-3 text-xs sm:text-sm">
+                            <!-- Заполняется JS -->
+                        </div>
+                    </div>
+
+                    <!-- Цель месяца и план на день (7 колонок) -->
+                    <div class="lg:col-span-7 studio-card studio-card-featured p-6 flex flex-col justify-between gap-6">
+                        <div class="flex items-start justify-between gap-3">
+                            <div>
+                                <div style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Цель месяца</div>
+                                <h2 id="goal-card-title" style="color: var(--text-primary);" class="font-display font-bold text-lg mt-1">Ноябрь 2026</h2>
+                            </div>
+                            <button onclick="openGoalModal()" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                                Изменить цель
+                            </button>
+                        </div>
+
+                        <div class="studio-subtle p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+                            <div class="flex items-center gap-4">
+                                <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                    <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                                        <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" class="text-black/10 dark:text-white/10"></circle>
+                                        <circle id="goal-ring-circle" cx="32" cy="32" r="26" fill="none" stroke="var(--success)" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-500"></circle>
+                                    </svg>
+                                    <span id="goal-money-pct" style="color: var(--success);" class="absolute font-mono-num text-xs font-extrabold">0%</span>
+                                </div>
+                                <div>
+                                    <div style="color: var(--text-muted);" class="text-xs font-medium">Накоплено оплатами</div>
+                                    <div class="flex items-baseline gap-2 mt-0.5 flex-wrap">
+                                        <span id="goal-money-current" style="color: var(--text-primary);" class="font-display font-extrabold text-2xl sm:text-3xl">0 ₽</span>
+                                        <span id="goal-money-target" style="color: var(--text-muted);" class="text-xs sm:text-sm font-mono-num">из 80 000 ₽</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="w-full sm:w-44 space-y-2">
+                                <div class="flex items-center justify-between text-xs">
+                                    <span style="color: var(--text-muted);">Прогресс цели</span>
+                                    <span id="goal-ring-sub" style="color: var(--text-primary);" class="font-mono-num font-semibold">0 / 0 ₽</span>
+                                </div>
+                                <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                                    <div id="goal-money-bar" style="background: linear-gradient(90deg, var(--success), var(--accent)); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div class="studio-subtle p-4">
+                                <div style="color: var(--text-muted);" class="text-xs font-medium">Осталось до цели</div>
+                                <div id="plan-money-left" style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">0 ₽</div>
+                                <div id="plan-days-left" style="color: var(--text-muted);" class="text-xs mt-1">0 дн. осталось</div>
+                            </div>
+
+                            <div class="studio-subtle p-4">
+                                <div style="color: var(--accent-text);" class="text-xs font-semibold">План выручки в день</div>
+                                <div id="plan-daily-money" style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">0 ₽</div>
+                                <div id="plan-daily-orders" style="color: var(--text-muted);" class="text-xs mt-1">≈ 0 заказов</div>
+                            </div>
+
+                            <div class="studio-subtle p-4">
+                                <div style="color: var(--success);" class="text-xs font-semibold">Рассылки в день</div>
+                                <div id="plan-daily-outreach" style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">0 шт.</div>
+                                <div id="plan-outreach-status" style="color: var(--text-muted);" class="text-xs mt-1">0 из 0 за месяц</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Действия дня/недели/месяца + Активные заказы -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                    <!-- Привычки / действия на день, неделю и месяц (7 колонок) -->
+                    <div class="lg:col-span-7 studio-card p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Действия: <span id="tracker-scope-title" style="color: var(--accent-text);">Сегодня</span></h3>
+                                <div id="tracker-period-subtitle" style="color: var(--text-muted);" class="text-xs font-mono-num mt-0.5"></div>
+                            </div>
+                            <button onclick="openHabitModal()" class="studio-subtle action-press px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                                + Добавить действие
+                            </button>
+                        </div>
+
+                        <!-- Переключатель горизонта действий: День / Неделя / Месяц -->
+                        <div class="studio-subtle inline-flex p-1 gap-1 mb-4">
+                            <button type="button" onclick="switchActionHorizon('day')" id="horizon-tab-day" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                На день
+                            </button>
+                            <button type="button" onclick="switchActionHorizon('week')" id="horizon-tab-week" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                На неделю
+                            </button>
+                            <button type="button" onclick="switchActionHorizon('month')" id="horizon-tab-month" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                На месяц
+                            </button>
+                        </div>
+
+                        <div id="command-habits-list" class="space-y-3">
+                            <!-- Рендерится JS -->
+                        </div>
+                    </div>
+
+                    <!-- Активные заказы (5 колонок) -->
+                    <div class="lg:col-span-5 studio-card p-6 flex flex-col justify-between gap-5">
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Заказы в работе</h3>
+                                <button onclick="switchSection('crm')" style="color: var(--accent-text);" class="text-sm font-semibold hover:underline cursor-pointer">Все →</button>
+                            </div>
+
+                            <div id="command-active-orders" class="space-y-3">
+                                <!-- Рендерится JS -->
+                            </div>
+                        </div>
+
+                        <button onclick="openOrderModal()" class="w-full py-2.5 rounded-xl studio-subtle text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                            + Оформить заказ
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- РАЗДЕЛ 2: ЗАКАЗЫ И КЛИЕНТЫ                                            -->
+            <!-- ===================================================================== -->
+            <section id="section-crm" class="app-section hidden space-y-6">
+
+                <div class="studio-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="studio-subtle inline-flex flex-wrap p-1 gap-1 self-start">
+                        <button onclick="switchCrmSubtab('orders')" id="subtab-btn-orders" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                            Заказы (<span id="crm-orders-badge">0</span>)
+                        </button>
+                        <button onclick="switchCrmSubtab('clients')" id="subtab-btn-clients" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                            Клиенты (<span id="crm-clients-badge">0</span>)
+                        </button>
+                        <button onclick="switchCrmSubtab('services')" id="subtab-btn-services" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                            Услуги и прайс
+                        </button>
+                        <button onclick="switchCrmSubtab('sources')" id="subtab-btn-sources" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                            Источники
+                        </button>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="openClientModal()" class="studio-subtle px-3.5 py-2 text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                            + Клиент
+                        </button>
+                        <button onclick="openOrderModal()" style="background-color: var(--accent);" class="px-4 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                            + Новый заказ
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Заказы -->
+                <div id="crm-view-orders" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <input type="text" id="filter-order-search" oninput="renderCrmOrders()" placeholder="Поиск по клиенту или товару..." class="studio-input px-3.5 py-2.5">
+
+                        <select id="filter-order-status" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
+                            <option value="all">Все статусы</option>
+                            <option value="lead">Переговоры</option>
+                            <option value="progress">В работе</option>
+                            <option value="review">На правках</option>
+                            <option value="paid">Оплачен</option>
+                        </select>
+
+                        <select id="filter-order-mp" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
+                            <option value="all">Все площадки</option>
+                            <option value="Wildberries">Wildberries</option>
+                            <option value="Ozon">Ozon</option>
+                            <option value="WB + Ozon">WB + Ozon</option>
+                        </select>
+
+                        <select id="filter-order-period" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
+                            <option value="selected_month">Выбранный месяц</option>
+                            <option value="all_time">За всё время</option>
+                        </select>
+                    </div>
+
+                    <div id="crm-orders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <!-- Карточки заказов -->
+                    </div>
+                </div>
+
+                <!-- База клиентов -->
+                <div id="crm-view-clients" class="hidden space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <h2 style="color: var(--text-primary);" class="font-display font-bold text-base">Сохранённая база клиентов</h2>
+                        <input type="text" id="filter-clients-db-search" oninput="renderCrmClientsDb()" placeholder="Имя, контакт или ниша..." class="studio-input sm:w-72 px-3.5 py-2.5">
+                    </div>
+
+                    <div id="crm-clients-db-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <!-- Карточки клиентов -->
+                    </div>
+                </div>
+
+                <!-- Услуги и прайс -->
+                <div id="crm-view-services" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-4 studio-card p-6 h-fit">
+                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Добавить услугу</h3>
+                        <form onsubmit="handleAddService(event)" class="space-y-4">
+                            <div>
+                                <label style="color: var(--text-secondary);" class="block text-sm font-medium mb-1.5">Название услуги</label>
+                                <input type="text" id="new-service-name" required placeholder="Обложка + 7 слайдов" class="studio-input w-full px-3.5 py-2.5">
+                            </div>
+                            <div>
+                                <label style="color: var(--text-secondary);" class="block text-sm font-medium mb-1.5">Цена (₽)</label>
+                                <input type="number" id="new-service-price" required min="0" placeholder="6500" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
+                            </div>
+                            <button type="submit" style="background-color: var(--accent);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                Добавить
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-8 studio-card p-6">
+                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Прайс-лист услуг</h3>
+                        <div id="services-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Список услуг -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Источники заказов -->
+                <div id="crm-view-sources" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-4 studio-card p-6 h-fit">
+                        <h3 id="source-form-title" style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новый источник</h3>
+                        <form onsubmit="handleSourceSubmit(event)" class="space-y-4">
+                            <input type="hidden" id="source-edit-old-name">
+                            <div>
+                                <label style="color: var(--text-secondary);" class="block text-sm font-medium mb-1.5">Название канала</label>
+                                <input type="text" id="source-name-input" required placeholder="Например: Авито или Reels" class="studio-input w-full px-3.5 py-2.5">
+                            </div>
+                            <div class="flex gap-2">
+                                <button type="submit" style="background-color: var(--accent);" class="flex-1 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                    Сохранить
+                                </button>
+                                <button type="button" id="source-cancel-edit-btn" onclick="resetSourceForm()" class="hidden studio-subtle px-3.5 py-2.5 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">
+                                    Отмена
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="lg:col-span-8 studio-card p-6">
+                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Список источников заказов</h3>
+                        <div id="sources-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <!-- Список источников -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- РАЗДЕЛ 3: ОТЧЁТЫ ПО ДНЯМ И МЕСЯЦАМ                                     -->
+            <!-- ===================================================================== -->
+            <section id="section-reports" class="app-section hidden space-y-6">
+
+                <!-- Сворачиваемый отчёт за месяц -->
+                <div class="studio-card p-6 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <h2 id="report-month-heading" style="color: var(--text-primary);" class="font-display font-bold text-xl">Ноябрь 2026</h2>
+                            <span id="report-month-rating-pill" style="background-color: var(--success-soft); color: var(--success);" class="px-3.5 py-1.5 rounded-full text-sm font-semibold">
+                                Рейтинг: 0 / 100
+                            </span>
+                        </div>
+                        <button type="button" onclick="toggleMonthReportCollapse()" id="toggle-month-report-btn" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                            Свернуть
+                        </button>
+                    </div>
+
+                    <div id="month-report-body" class="space-y-6">
+                        <div id="monthly-report-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+                            <!-- Карточки сводки месяца -->
+                        </div>
+
+                        <div style="border-color: var(--border-hairline);" class="pt-6 border-t grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm">Источники заказов</h3>
+                                    <button type="button" onclick="switchSection('crm'); switchCrmSubtab('sources');" style="color: var(--accent-text);" class="text-xs font-semibold hover:underline cursor-pointer">
+                                        Настроить
+                                    </button>
+                                </div>
+                                <div id="report-sources-breakdown" class="space-y-3">
+                                    <!-- Источники -->
+                                </div>
+                            </div>
+                            <div>
+                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm mb-4">Действия за месяц</h3>
+                                <div id="report-habits-breakdown" class="space-y-3">
+                                    <!-- Привычки -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Сворачиваемый отчёт по дням месяца (в обратном порядке дат) -->
+                <div class="studio-card p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">По дням месяца</h3>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <label style="color: var(--text-secondary);" class="inline-flex items-center gap-2 text-sm cursor-pointer">
+                                <input type="checkbox" id="filter-active-days-only" onchange="renderReports()" class="rounded">
+                                <span>Только активные дни</span>
+                            </label>
+                            <button type="button" onclick="toggleDayReportCollapse()" id="toggle-day-report-btn" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                                Свернуть
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="day-report-body" class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr style="border-color: var(--border-hairline); color: var(--text-muted);" class="border-b text-xs font-semibold uppercase tracking-wider">
+                                    <th class="py-3 px-3">Дата</th>
+                                    <th class="py-3 px-3">Заработано</th>
+                                    <th class="py-3 px-3">Вложено</th>
+                                    <th class="py-3 px-3">Действия</th>
+                                    <th class="py-3 px-3">Рейтинг</th>
+                                    <th class="py-3 px-3 text-right"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="daily-report-table-body" style="border-color: var(--border-hairline);" class="divide-y text-sm">
+                                <!-- Дни -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===================================================================== -->
+            <!-- РАЗДЕЛ 4: ВЛОЖЕНИЯ И ЗАМЕТКИ                                          -->
+            <!-- ===================================================================== -->
+            <section id="section-vault" class="app-section hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+                <!-- Вложения (6 колонок) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="studio-card p-6">
+                        <h2 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новое вложение</h2>
+                        <form onsubmit="handleAddExpense(event)" class="space-y-3.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Название</label>
+                                    <input type="text" id="exp-title" required placeholder="Посев в ТГ селлеров" class="studio-input w-full px-3.5 py-2">
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Сумма (₽)</label>
+                                    <input type="number" id="exp-amount" required min="1" placeholder="2000" class="studio-input w-full px-3.5 py-2 font-mono-num">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Категория</label>
+                                    <select id="exp-category" class="studio-input w-full px-3.5 py-2 cursor-pointer">
+                                        <option value="Реклама и трафик">Реклама и трафик</option>
+                                        <option value="Биржи и отклики">Биржи и отклики</option>
+                                        <option value="Нейросети и софт">Нейросети и софт</option>
+                                        <option value="Обучение">Обучение</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Дата</label>
+                                    <input type="date" id="exp-date" required class="studio-input w-full px-3.5 py-2">
+                                </div>
+                            </div>
+                            <div>
+                                <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Результат</label>
+                                <input type="text" id="exp-result" placeholder="Например: 3 заявки, 1 оплаченный заказ" class="studio-input w-full px-3.5 py-2">
+                            </div>
+                            <button type="submit" style="background-color: var(--danger);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                Записать расход
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="studio-card p-6">
+                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Расходы за месяц</h3>
+                        <div id="vault-expenses-list" class="space-y-3">
+                            <!-- Расходы -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Заметки (6 колонок) -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="studio-card p-6">
+                        <h2 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новая заметка</h2>
+                        <div class="space-y-3.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <input type="text" id="note-title" placeholder="Заголовок..." class="studio-input sm:col-span-2 px-3.5 py-2">
+                                <select id="note-tag" class="studio-input px-3 py-2 cursor-pointer">
+                                    <option value="#инфографика">#инфографика</option>
+                                    <option value="#типографика">#типографика</option>
+                                    <option value="#нейросети">#нейросети</option>
+                                    <option value="#рассылки">#рассылки</option>
+                                    <option value="#уроки">#уроки</option>
+                                </select>
+                            </div>
+                            <textarea id="note-content" rows="3" placeholder="Приём из урока, шрифтовая пара, скрипт..." class="studio-input w-full p-3.5 resize-none"></textarea>
+                            <button onclick="handleAddNote()" style="background-color: var(--accent);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                Сохранить заметку
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="studio-card p-6">
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Заметки</h3>
+                            <select id="filter-vault-tag" onchange="renderVault()" class="studio-input px-3 py-1.5 text-xs cursor-pointer">
+                                <option value="all">Все теги</option>
+                                <option value="#инфографика">#инфографика</option>
+                                <option value="#типографика">#типографика</option>
+                                <option value="#нейросети">#нейросети</option>
+                                <option value="#рассылки">#рассылки</option>
+                                <option value="#уроки">#уроки</option>
+                            </select>
+                        </div>
+                        <div id="vault-notes-list" class="space-y-3">
+                            <!-- Заметки -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- МОДАЛЬНЫЕ ОКНА                                                        -->
+    <!-- ===================================================================== -->
+
+    <!-- МОДАЛКА 1: ЗАКАЗ -->
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="studio-card max-w-lg w-full p-6 max-h-[92vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="order-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Новый заказ</h3>
+                <button onclick="closeModal('order-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+            </div>
+
+            <form onsubmit="handleOrderSubmit(event)" class="space-y-4">
+                <input type="hidden" id="order-id">
+
+                <div class="studio-subtle p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <label style="color: var(--text-primary);" class="text-xs font-semibold uppercase tracking-wider">Клиент</label>
+                        <div class="flex gap-1 p-0.5 rounded-lg" style="background-color: var(--bg-surface);">
+                            <button type="button" id="mode-existing-client" onclick="setOrderClientMode('existing')" class="px-3 py-1 rounded-md text-xs font-semibold cursor-pointer">Из базы</button>
+                            <button type="button" id="mode-new-client" onclick="setOrderClientMode('new')" class="px-3 py-1 rounded-md text-xs font-semibold cursor-pointer">Новый</button>
+                        </div>
+                    </div>
+
+                    <div id="order-existing-client-box">
+                        <select id="order-client-select" onchange="onSelectExistingClient(this.value)" class="studio-input w-full px-3.5 py-2.5 cursor-pointer"></select>
+                        <div id="selected-client-preview" style="color: var(--text-muted);" class="text-xs mt-1.5 px-1"></div>
+                    </div>
+
+                    <div id="order-new-client-box" class="hidden space-y-2.5">
+                        <input type="text" id="order-new-client-name" placeholder="Имя клиента или бренд *" class="studio-input w-full px-3.5 py-2">
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <input type="text" id="order-new-client-contact" placeholder="Телеграм / телефон" class="studio-input px-3.5 py-2">
+                            <input type="text" id="order-new-client-niche" placeholder="Ниша" class="studio-input px-3.5 py-2">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Услуга</label>
+                        <select id="order-service-select" onchange="onSelectOrderService(this.value)" class="studio-input w-full px-3.5 py-2.5 cursor-pointer"></select>
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Площадка</label>
+                        <select id="order-marketplace" class="studio-input w-full px-3.5 py-2.5 cursor-pointer">
+                            <option value="Wildberries">Wildberries</option>
+                            <option value="Ozon">Ozon</option>
+                            <option value="WB + Ozon">WB + Ozon</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Сумма (₽)</label>
+                        <input type="number" id="order-amount" required min="0" class="studio-input w-full px-3.5 py-2 font-mono-num">
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Дата</label>
+                        <input type="date" id="order-date" required class="studio-input w-full px-3.5 py-2">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3.5">
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Источник</label>
+                        <select id="order-source" class="studio-input w-full px-3.5 py-2 cursor-pointer"></select>
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Статус</label>
+                        <select id="order-status" class="studio-input w-full px-3.5 py-2 cursor-pointer">
+                            <option value="lead">Переговоры</option>
+                            <option value="progress">В работе</option>
+                            <option value="review">На правках</option>
+                            <option value="paid">Оплачен</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Товар и детали</label>
+                    <textarea id="order-notes" rows="2" placeholder="Товар, акценты, пожелания..." class="studio-input w-full p-3 resize-none"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('order-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
+                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА 2: КЛИЕНТ -->
+    <div id="client-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="studio-card max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="client-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Клиент</h3>
+                <button onclick="closeModal('client-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="handleClientSubmit(event)" class="space-y-3.5">
+                <input type="hidden" id="db-client-id">
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Имя или бренд *</label>
+                    <input type="text" id="db-client-name" required placeholder="Алина / Aura Skin" class="studio-input w-full px-3.5 py-2">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Контакт</label>
+                        <input type="text" id="db-client-contact" placeholder="@username" class="studio-input w-full px-3.5 py-2">
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Ниша</label>
+                        <input type="text" id="db-client-niche" placeholder="Косметика, спортпит..." class="studio-input w-full px-3.5 py-2">
+                    </div>
+                </div>
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Заметки о клиенте</label>
+                    <textarea id="db-client-notes" rows="2" placeholder="Пожелания по стилю, форматам, оплате..." class="studio-input w-full p-3 resize-none"></textarea>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('client-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
+                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА 3: ЦЕЛЬ МЕСЯЦА -->
+    <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="studio-card max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="goal-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Цель месяца</h3>
+                <button onclick="closeModal('goal-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="handleGoalSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Цель по выручке (₽)</label>
+                    <input type="number" id="goal-input-money" required min="0" step="1000" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
+                </div>
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Рассылки и касания за месяц (шт.)</label>
+                    <input type="number" id="goal-input-outreach" required min="0" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
+                </div>
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Уроки и практика (шт.)</label>
+                    <input type="number" id="goal-input-lessons" required min="0" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('goal-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
+                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА 4: ПРИВЫЧКА / ДЕЙСТВИЕ (ДЕНЬ / НЕДЕЛЯ / МЕСЯЦ) -->
+    <div id="habit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="studio-card max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 id="habit-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Новое действие</h3>
+                <button onclick="closeModal('habit-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+            </div>
+            <form onsubmit="handleHabitSubmit(event)" class="space-y-4">
+                <input type="hidden" id="habit-edit-id">
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Название</label>
+                    <input type="text" id="habit-input-title" required placeholder="Например: Рассылки в Telegram" class="studio-input w-full px-3.5 py-2">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Период</label>
+                        <select id="habit-input-horizon" class="studio-input w-full px-3.5 py-2 cursor-pointer">
+                            <option value="day">На день</option>
+                            <option value="week">На неделю</option>
+                            <option value="month">На месяц</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Направление</label>
+                        <select id="habit-input-category" class="studio-input w-full px-3.5 py-2 cursor-pointer">
+                            <option value="leadgen">Привлечение клиентов</option>
+                            <option value="growth">Знание и личный бренд</option>
+                            <option value="revenue">Выручка</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Цель</label>
+                        <input type="number" id="habit-input-goal" required min="1" value="5" class="studio-input w-full px-3.5 py-2 font-mono-num">
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Единица</label>
+                        <input type="text" id="habit-input-unit" value="шт." class="studio-input w-full px-3.5 py-2">
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Иконка</label>
+                        <input type="text" id="habit-input-icon" value="⚡" maxlength="4" class="studio-input w-full px-3.5 py-2 text-center">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2.5 pt-2">
+                    <button type="button" onclick="closeModal('habit-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
+                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА 5: НАСТРОЙКИ -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="studio-card max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-4">
+                <h3 style="color: var(--text-primary);" class="font-display font-bold text-lg">Данные и резервная копия</h3>
+                <button onclick="closeModal('settings-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+            </div>
+            <div class="space-y-2.5">
+                <button onclick="exportData()" class="studio-subtle w-full py-2.5 px-4 text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                    Скачать копию (JSON)
+                </button>
+                <label class="studio-subtle w-full py-2.5 px-4 text-sm font-semibold hover:opacity-85 flex items-center justify-center cursor-pointer transition" style="color: var(--text-primary);">
+                    Загрузить копию (JSON)
+                    <input type="file" accept=".json" onchange="importData(event)" class="hidden">
+                </label>
+                <div style="border-color: var(--border-hairline);" class="border-t my-3"></div>
+                <button onclick="resetToEmptyWorkspace()" style="background-color: var(--danger-soft); color: var(--danger);" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                    Очистить демо-данные
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== КОНСТАНТЫ И ИНИЦИАЛИЗАЦИЯ ====================
+        const STORAGE_KEY = 'mp_studio_os_v2';
+        const THEME_KEY = 'mp_studio_theme_v1';
+
+        const MONTHS_RU = [
+            'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+            'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+        ];
+
+        const MONTHS_GENITIVE = [
+            'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+            'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'
+        ];
+
+        const ORDER_STATUS_META = {
+            lead: { label: 'Переговоры', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-300' },
+            progress: { label: 'В работе', badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-300' },
+            review: { label: 'На правках', badge: 'bg-purple-500/15 text-purple-600 dark:text-purple-300' },
+            paid: { label: 'Оплачен', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' }
+        };
+
+        // ==================== ТЕМА (СВЕТЛАЯ ПО УМОЛЧАНИЮ + ТЁМНАЯ) ====================
+        function applyTheme(theme) {
+            const isDark = theme === 'dark';
+            document.documentElement.classList.toggle('dark', isDark);
+            const icon = document.getElementById('theme-icon');
+            const label = document.getElementById('theme-label');
+            if (icon) icon.textContent = isDark ? '☀️' : '🌙';
+            if (label) label.textContent = isDark ? 'Светлая' : 'Тёмная';
+        }
+
+        function toggleTheme() {
+            const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+            localStorage.setItem(THEME_KEY, next);
+            applyTheme(next);
+            showToast(next === 'dark' ? 'Включена тёмная тема' : 'Включена светлая тема');
+        }
+
+        function getTodayStr() {
+            const d = new Date();
+            const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+            return local.toISOString().split('T')[0];
+        }
+
+        const DEFAULT_SOURCES = [
+            'Рассылка в ТГ',
+            'Реклама',
+            'Биржа Kwork / FL',
+            'Behance / Pinterest',
+            'Повторный / Сарафанка'
+        ];
+
+        function getInitialDemoData() {
+            const today = getTodayStr();
+            const [curY, curM] = today.split('-');
+            const monthKey = `${curY}-${curM}`;
+
+            const prevDate = new Date(Number(curY), Number(curM) - 2, 15);
+            const prevMonthKey = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+
+            const day1 = `${monthKey}-03`;
+            const day2 = `${monthKey}-10`;
+            const day3 = `${monthKey}-16`;
+
+            return {
+                sources: [...DEFAULT_SOURCES],
+                services: [
+                    { id: 'srv_1', name: 'Только обложка (главный слайд)', price: 1500 },
+                    { id: 'srv_2', name: 'Обложка + 7 слайдов', price: 6500 },
+                    { id: 'srv_3', name: 'Обложка + 8 слайдов', price: 7200 },
+                    { id: 'srv_4', name: 'Обложка + 10 слайдов', price: 8500 },
+                    { id: 'srv_5', name: 'Рич-контент (Ozon / WB)', price: 5000 },
+                    { id: 'srv_6', name: 'Видеообложка', price: 3000 }
+                ],
+                habits: [
+                    { id: 'hab_outreach', title: 'Рассылки / отклики клиентам', horizon: 'day', category: 'leadgen', dailyGoal: 10, unit: 'шт.', icon: '📨' },
+                    { id: 'hab_lessons', title: 'Уроки и разборы в портфолио', horizon: 'day', category: 'growth', dailyGoal: 2, unit: 'шт.', icon: '🎓' },
+                    { id: 'hab_weekly_cases', title: 'Кейсы и посты в личный бренд', horizon: 'week', category: 'growth', dailyGoal: 3, unit: 'шт.', icon: '✨' },
+                    { id: 'hab_monthly_outreach', title: 'Холодные касания селлеров за месяц', horizon: 'month', category: 'leadgen', dailyGoal: 150, unit: 'шт.', icon: '🚀' }
+                ],
+                weeklyLogs: {},
+                monthlyActionLogs: {},
+                monthlyGoals: {
+                    [monthKey]: { money: 80000, outreach: 250, lessons: 30 },
+                    [prevMonthKey]: { money: 50000, outreach: 200, lessons: 25 }
+                },
+                clients: [
+                    {
+                        id: 'cli_1',
+                        name: 'Максим (Бренд «Nordic Fit»)',
+                        contact: '@maxim_nordic',
+                        niche: 'Спортпит и БАДы',
+                        notes: 'Постоянный селлер на WB. Любит плотную типографику и тёмные фоны.'
+                    },
+                    {
+                        id: 'cli_2',
+                        name: 'Алина (Косметика «Aura Skin»)',
+                        contact: '@alina_auraskin',
+                        niche: 'Уходовая косметика',
+                        notes: 'Заказывает карточки на Ozon и WB. Нужен нежный стиль и ретушь баночек.'
+                    },
+                    {
+                        id: 'cli_3',
+                        name: 'Дмитрий (Автотовары «ProDrive»)',
+                        contact: '+7 916 555-32-10',
+                        niche: 'Автоаксессуары',
+                        notes: 'Пришёл с рассылки в ТГ, планирует завести ещё 4 артикула.'
+                    }
+                ],
+                orders: [
+                    {
+                        id: 'ord_1',
+                        clientId: 'cli_1',
+                        serviceName: 'Обложка + 7 слайдов',
+                        marketplace: 'Wildberries',
+                        amount: 6500,
+                        date: day1,
+                        source: 'Рассылка в ТГ',
+                        status: 'paid',
+                        notes: 'Протеин шоколадный 900г. Сделали инфографику с таблицей БЖУ.'
+                    },
+                    {
+                        id: 'ord_2',
+                        clientId: 'cli_2',
+                        serviceName: 'Обложка + 10 слайдов',
+                        marketplace: 'Ozon',
+                        amount: 8500,
+                        date: day2,
+                        source: 'Behance / Pinterest',
+                        status: 'paid',
+                        notes: 'Набор сывороток для лица. Сделали 10 слайдов + адаптацию под WB.'
+                    },
+                    {
+                        id: 'ord_3',
+                        clientId: 'cli_1',
+                        serviceName: 'Рич-контент (Ozon / WB)',
+                        marketplace: 'Wildberries',
+                        amount: 5000,
+                        date: today,
+                        source: 'Повторный / Сарафанка',
+                        status: 'paid',
+                        notes: 'Повторный заказ от Максима на рич-контент для витамина D3.'
+                    },
+                    {
+                        id: 'ord_4',
+                        clientId: 'cli_3',
+                        serviceName: 'Обложка + 8 слайдов',
+                        marketplace: 'WB + Ozon',
+                        amount: 7200,
+                        date: today,
+                        source: 'Реклама',
+                        status: 'progress',
+                        notes: 'Видеорегистратор 4K. Готова обложка, верстаю слайды с характеристиками.'
+                    },
+                    {
+                        id: 'ord_prev_1',
+                        clientId: 'cli_2',
+                        serviceName: 'Обложка + 7 слайдов',
+                        marketplace: 'Wildberries',
+                        amount: 6500,
+                        date: `${prevMonthKey}-14`,
+                        source: 'Биржа Kwork / FL',
+                        status: 'paid',
+                        notes: 'Первый тестовый заказ от Алины в прошлом месяце.'
+                    }
+                ],
+                expenses: [
+                    {
+                        id: 'exp_1',
+                        title: 'Реклама в чате селлеров WB',
+                        amount: 1800,
+                        category: 'Реклама и трафик',
+                        date: day2,
+                        result: 'Пришло 4 лида, 1 заказ на 7 200 ₽'
+                    },
+                    {
+                        id: 'exp_2',
+                        title: 'Подписка на нейросеть для генерации студийных фонов',
+                        amount: 1100,
+                        category: 'Нейросети и софт',
+                        date: day1,
+                        result: 'Сэкономил ~6 часов на поиске исходников'
+                    }
+                ],
+                dailyLogs: {
+                    [day1]: { hab_outreach: 10, hab_lessons: 2, hab_portfolio: 2 },
+                    [day2]: { hab_outreach: 12, hab_lessons: 1, hab_portfolio: 3 },
+                    [day3]: { hab_outreach: 8, hab_lessons: 2, hab_portfolio: 1 },
+                    [today]: { hab_outreach: 7, hab_lessons: 2, hab_portfolio: 2 }
+                },
+                notes: [
+                    {
+                        id: 'not_1',
+                        title: 'Формула кликабельной обложки для WB',
+                        tag: '#инфографика',
+                        content: '1) Крупный товар занимает 55-65% площади. 2) Максимум 3 триггера (главная боль + цифра + подарок). 3) Проверять читаемость в масштабе 15% (как в ленте с телефона).',
+                        date: today
+                    },
+                    {
+                        id: 'not_2',
+                        title: 'Рабочий оффер для рассылки в ТГ',
+                        tag: '#рассылки',
+                        content: '«Добрый день! Увидел ваш товар на WB — крутой продукт, но на первом слайде теряются главные преимущества на фоне конкурентов. Могу накидать бесплатный мини-разбор обложки, актуально?»',
+                        date: day2
+                    }
+                ]
+            };
+        }
+
+        let state = loadState();
+        let activeSection = 'command';
+        let activeCrmSubtab = 'orders';
+        let activeActionHorizon = 'day';
+        let monthReportCollapsed = false;
+        let dayReportCollapsed = false;
+        let selectedDay = getTodayStr();
+        let selectedMonth = selectedDay.slice(0, 7);
+
+        function normalizeStateShape(raw) {
+            const base = getInitialDemoData();
+            const merged = Object.assign({}, base, raw || {});
+            merged.sources = Array.isArray(merged.sources) && merged.sources.length > 0
+                ? merged.sources
+                : [...DEFAULT_SOURCES];
+            merged.habits = Array.isArray(merged.habits)
+                ? merged.habits.map(h => ({
+                    ...h,
+                    horizon: h.horizon || 'day',
+                    category: h.category === 'portfolio' ? 'growth' : (h.category || 'leadgen')
+                }))
+                : base.habits;
+            merged.weeklyLogs = merged.weeklyLogs && typeof merged.weeklyLogs === 'object' ? merged.weeklyLogs : {};
+            merged.monthlyActionLogs = merged.monthlyActionLogs && typeof merged.monthlyActionLogs === 'object' ? merged.monthlyActionLogs : {};
+            return merged;
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                return raw ? normalizeStateShape(JSON.parse(raw)) : getInitialDemoData();
+            } catch (e) {
+                return getInitialDemoData();
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                showToast('Ошибка сохранения в localStorage', 'error');
+            }
+        }
+
+        // ==================== УВЕДОМЛЕНИЯ ====================
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const el = document.createElement('div');
+            el.style.backgroundColor = type === 'error' ? 'var(--danger)' : 'var(--text-primary)';
+            el.style.color = 'var(--bg-surface)';
+            el.className = 'px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0';
+            el.textContent = msg;
+            container.appendChild(el);
+            requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                el.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => el.remove(), 280);
+            }, 2500);
+        }
+
+        // ==================== УТИЛИТЫ ДАТ И ФОРМАТИРОВАНИЯ ====================
+        function formatRub(val) {
+            return Math.round(Number(val || 0)).toLocaleString('ru-RU') + ' ₽';
+        }
+
+        function formatMonthTitle(ym) {
+            const [y, m] = ym.split('-');
+            return `${MONTHS_RU[parseInt(m, 10) - 1]} ${y}`;
+        }
+
+        function formatDayRu(ymd) {
+            const [y, m, d] = ymd.split('-');
+            return `${parseInt(d, 10)} ${MONTHS_GENITIVE[parseInt(m, 10) - 1]} ${y}`;
+        }
+
+        function formatDayShort(ymd) {
+            if (ymd === getTodayStr()) return 'сегодня';
+            const [, m, d] = ymd.split('-');
+            return `${d}.${m}`;
+        }
+
+        function getDaysInMonth(ym) {
+            const [y, m] = ym.split('-').map(Number);
+            return new Date(y, m, 0).getDate();
+        }
+
+        // Возвращает ключ недели вида "2026-W47" и границы понедельник..воскресенье
+        function getWeekInfo(ymd) {
+            const [y, m, d] = ymd.split('-').map(Number);
+            const date = new Date(Date.UTC(y, m - 1, d));
+            const dayNum = date.getUTCDay() || 7;
+            const monday = new Date(date);
+            monday.setUTCDate(date.getUTCDate() - dayNum + 1);
+            const sunday = new Date(monday);
+            sunday.setUTCDate(monday.getUTCDate() + 6);
+
+            const yearStart = new Date(Date.UTC(monday.getUTCFullYear(), 0, 1));
+            const weekNo = Math.ceil((((monday - yearStart) / 86400000) + 1) / 7);
+            const key = `${monday.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+
+            const fmtShort = dt => `${String(dt.getUTCDate()).padStart(2, '0')}.${String(dt.getUTCMonth() + 1).padStart(2, '0')}`;
+            return { key, label: `${fmtShort(monday)} – ${fmtShort(sunday)}` };
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        // ==================== НАВИГАЦИЯ ПО РАЗДЕЛАМ И ВРЕМЕНИ ====================
+        function switchSection(sec) {
+            activeSection = sec;
+            document.querySelectorAll('.app-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`section-${sec}`).classList.remove('hidden');
+
+            const titles = {
+                command: ['Обзор и фокус', 'Рейтинг, цель месяца и задачи на день'],
+                crm: ['Заказы и клиенты', 'Карточки WB и Ozon, база клиентов и услуги'],
+                reports: ['Отчёты', 'Итоги месяца и детализация по дням'],
+                vault: ['Вложения и заметки', 'Расходы на продвижение и база знаний']
+            };
+
+            document.getElementById('header-section-title').textContent = titles[sec][0];
+            document.getElementById('header-section-subtitle').textContent = titles[sec][1];
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isActive = btn.dataset.nav === sec;
+                if (isActive) {
+                    btn.style.backgroundColor = 'var(--accent-soft)';
+                    btn.style.color = 'var(--accent-text)';
+                    btn.className = 'nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer';
+                } else {
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.color = 'var(--text-secondary)';
+                    btn.className = 'nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer hover:opacity-85';
+                }
+            });
+
+            renderAll();
+        }
+
+        function shiftSelectedMonth(delta) {
+            const [y, m] = selectedMonth.split('-').map(Number);
+            const d = new Date(y, m - 1 + delta, 1);
+            selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+            // Синхронизируем выбранный день с новым месяцем
+            if (!selectedDay.startsWith(selectedMonth)) {
+                const today = getTodayStr();
+                selectedDay = today.startsWith(selectedMonth) ? today : `${selectedMonth}-01`;
+            }
+            renderAll();
+        }
+
+        function shiftSelectedDay(delta) {
+            const d = new Date(selectedDay);
+            d.setDate(d.getDate() + delta);
+            selectedDay = d.toISOString().split('T')[0];
+            selectedMonth = selectedDay.slice(0, 7);
+            renderAll();
+        }
+
+        function onGlobalDayChange(val) {
+            if (!val) return;
+            selectedDay = val;
+            selectedMonth = selectedDay.slice(0, 7);
+            renderAll();
+        }
+
+        function jumpToDayInCommand(dayStr) {
+            selectedDay = dayStr;
+            selectedMonth = dayStr.slice(0, 7);
+            switchSection('command');
+        }
+
+        // ==================== ВЗВЕШЕННЫЙ АЛГОРИТМ РЕЙТИНГА (45% / 35% / 20%) ====================
+        function getMonthGoal(ym) {
+            if (!state.monthlyGoals[ym]) {
+                state.monthlyGoals[ym] = { money: 80000, outreach: 250, lessons: 30 };
+            }
+            return state.monthlyGoals[ym];
+        }
+
+        function getHabitCountForPeriod(habit, dayStr) {
+            const h = habit.horizon || 'day';
+            if (h === 'day') {
+                return (state.dailyLogs[dayStr] && state.dailyLogs[dayStr][habit.id]) || 0;
+            }
+            if (h === 'week') {
+                const wKey = getWeekInfo(dayStr).key;
+                return (state.weeklyLogs[wKey] && state.weeklyLogs[wKey][habit.id]) || 0;
+            }
+            const mKey = dayStr.slice(0, 7);
+            return (state.monthlyActionLogs[mKey] && state.monthlyActionLogs[mKey][habit.id]) || 0;
+        }
+
+        /**
+         * Расчёт рейтинга за конкретный день (0..100 баллов):
+         * - 45% Выручка
+         * - 35% Привлечение клиентов
+         * - 20% Знание и личный бренд
+         */
+        function calculateDayRating(dayStr) {
+            const ym = dayStr.slice(0, 7);
+            const goal = getMonthGoal(ym);
+            const daysInMonth = getDaysInMonth(ym);
+            const dailyMoneyTarget = Math.max(1000, goal.money / daysInMonth);
+
+            const dayOrders = state.orders.filter(o => o.date === dayStr);
+            const dayPaid = dayOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const dayNewPipeline = dayOrders.filter(o => o.status !== 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const effectiveDayMoney = dayPaid + dayNewPipeline * 0.5;
+            const moneyRatio = Math.min(1, effectiveDayMoney / dailyMoneyTarget);
+            const moneyScore = moneyRatio * 45;
+
+            const dayHabits = state.habits.filter(h => (h.horizon || 'day') === 'day');
+            const leadHabits = dayHabits.filter(h => h.category === 'leadgen');
+            let leadRatio = 0;
+            if (leadHabits.length > 0) {
+                const sumRatios = leadHabits.reduce((acc, h) => acc + Math.min(1, getHabitCountForPeriod(h, dayStr) / Math.max(1, h.dailyGoal)), 0);
+                leadRatio = sumRatios / leadHabits.length;
+            }
+            const leadScore = leadRatio * 35;
+
+            const growthHabits = dayHabits.filter(h => h.category !== 'leadgen');
+            let growthRatio = 0;
+            if (growthHabits.length > 0) {
+                const sumRatios = growthHabits.reduce((acc, h) => acc + Math.min(1, getHabitCountForPeriod(h, dayStr) / Math.max(1, h.dailyGoal)), 0);
+                growthRatio = sumRatios / growthHabits.length;
+            }
+            const growthScore = growthRatio * 20;
+
+            const total = Math.round(moneyScore + leadScore + growthScore);
+            return {
+                total: Math.min(100, total),
+                moneyScore: Math.round(moneyScore),
+                leadScore: Math.round(leadScore),
+                growthScore: Math.round(growthScore)
+            };
+        }
+
+        function calculateMonthRating(ym) {
+            const goal = getMonthGoal(ym);
+            const monthOrders = state.orders.filter(o => o.date.startsWith(ym));
+            const paidSum = monthOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const pipelineSum = monthOrders.filter(o => o.status !== 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+
+            // 1. Выручка (45%)
+            const moneyProgress = Math.min(1, (paidSum + pipelineSum * 0.4) / Math.max(1, goal.money));
+            const moneyPts = moneyProgress * 45;
+
+            // 2. Привлечение клиентов (35%) и 3. Знание и личный бренд (20%)
+            let totalOutreach = 0;
+            let totalLessonsAndPortfolio = 0;
+
+            Object.entries(state.dailyLogs).forEach(([dStr, log]) => {
+                if (dStr.startsWith(ym)) {
+                    state.habits.forEach(h => {
+                        if ((h.horizon || 'day') === 'day') {
+                            if (h.category === 'leadgen') totalOutreach += (log[h.id] || 0);
+                            else totalLessonsAndPortfolio += (log[h.id] || 0);
+                        }
+                    });
+                }
+            });
+
+            if (state.monthlyActionLogs[ym]) {
+                state.habits.forEach(h => {
+                    if (h.horizon === 'month') {
+                        const val = state.monthlyActionLogs[ym][h.id] || 0;
+                        if (h.category === 'leadgen') totalOutreach += val;
+                        else totalLessonsAndPortfolio += val;
+                    }
+                });
+            }
+
+            const outreachProgress = Math.min(1, totalOutreach / Math.max(1, goal.outreach));
+            const leadPts = outreachProgress * 35;
+
+            const growthTarget = Math.max(1, goal.lessons || 20);
+            const growthProgress = Math.min(1, totalLessonsAndPortfolio / growthTarget);
+            const growthPts = growthProgress * 20;
+
+            const total = Math.min(100, Math.round(moneyPts + leadPts + growthPts));
+            let grade = 'Разогрев 🌱';
+            if (total >= 80) grade = 'Топ-перформанс 🔥';
+            else if (total >= 50) grade = 'Рабочий ритм ⚡';
+            else if (total >= 25) grade = 'Набор темпа 🚀';
+
+            return {
+                total,
+                grade,
+                moneyPts: Math.round(moneyPts),
+                leadPts: Math.round(leadPts),
+                growthPts: Math.round(growthPts),
+                totalOutreach,
+                totalLessonsAndPortfolio
+            };
+        }
+
+        function switchActionHorizon(horizon) {
+            activeActionHorizon = horizon;
+            renderCommandCenter();
+        }
+
+        // ==================== РЕНДЕР: КОМАНДНЫЙ ЦЕНТР ====================
+        function renderCommandCenter() {
+            const goal = getMonthGoal(selectedMonth);
+            const dayRating = calculateDayRating(selectedDay);
+            const monthRating = calculateMonthRating(selectedMonth);
+
+            // Темп недели в сайдбаре
+            const weekInfo = getWeekInfo(selectedDay);
+            const weekHabits = state.habits.filter(h => h.horizon === 'week');
+            const wLog = state.weeklyLogs[weekInfo.key] || {};
+            let wDone = 0;
+            let wTarget = 0;
+            weekHabits.forEach(h => {
+                wDone += Math.min(h.dailyGoal, wLog[h.id] || 0);
+                wTarget += h.dailyGoal;
+            });
+            const weekPct = wTarget > 0 ? Math.min(100, Math.round((wDone / wTarget) * 100)) : 0;
+            const sbPct = document.getElementById('sidebar-week-pct');
+            const sbBar = document.getElementById('sidebar-week-bar');
+            const sbLbl = document.getElementById('sidebar-week-label');
+            if (sbPct) sbPct.textContent = `${weekPct}%`;
+            if (sbBar) sbBar.style.width = `${weekPct}%`;
+            if (sbLbl) sbLbl.textContent = weekHabits.length > 0 ? `${weekInfo.label} · ${wDone}/${wTarget}` : `${weekInfo.label}`;
+
+            // Обновление рейтинга
+            document.getElementById('hero-day-short').textContent = formatDayShort(selectedDay);
+            document.getElementById('hero-day-score').textContent = dayRating.total;
+            document.getElementById('hero-day-bar').style.width = `${dayRating.total}%`;
+
+            document.getElementById('hero-month-score').textContent = monthRating.total;
+            document.getElementById('hero-month-bar').style.width = `${monthRating.total}%`;
+            document.getElementById('hero-grade-badge').textContent = monthRating.grade;
+
+            // Три главных направления
+            const moneyPctShare = Math.min(100, Math.round((monthRating.moneyPts / 45) * 100));
+            const leadPctShare = Math.min(100, Math.round((monthRating.leadPts / 35) * 100));
+            const growthPctShare = Math.min(100, Math.round((monthRating.growthPts / 20) * 100));
+
+            document.getElementById('rating-breakdown-bars').innerHTML = `
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span>Выручка (45%)</span>
+                        <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.moneyPts} / 45</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div style="background-color: var(--success); width: ${moneyPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span>Привлечение клиентов (35%)</span>
+                        <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.leadPts} / 35</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div style="background-color: var(--accent); width: ${leadPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between">
+                        <span>Знание и личный бренд (20%)</span>
+                        <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.growthPts} / 20</span>
+                    </div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                        <div style="background: linear-gradient(90deg, var(--accent), var(--success)); width: ${growthPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
+                    </div>
+                </div>
+            `;
+
+            // Финансы и цель месяца
+            const monthOrders = state.orders.filter(o => o.date.startsWith(selectedMonth));
+            const paidSum = monthOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+
+            document.getElementById('goal-card-title').textContent = formatMonthTitle(selectedMonth);
+            document.getElementById('goal-money-current').textContent = formatRub(paidSum);
+            document.getElementById('goal-money-target').textContent = `из ${formatRub(goal.money)}`;
+            const moneyPct = Math.min(100, Math.round((paidSum / Math.max(1, goal.money)) * 100));
+            document.getElementById('goal-money-pct').textContent = `${moneyPct}%`;
+            document.getElementById('goal-money-bar').style.width = `${moneyPct}%`;
+            document.getElementById('goal-ring-sub').textContent = `${formatRub(paidSum)} / ${formatRub(goal.money)}`;
+            const ringEl = document.getElementById('goal-ring-circle');
+            if (ringEl) {
+                const circumference = 2 * Math.PI * 26;
+                ringEl.style.strokeDasharray = `${circumference}`;
+                ringEl.style.strokeDashoffset = `${circumference - (circumference * moneyPct) / 100}`;
+            }
+
+            // Динамический расчёт оставшегося дневного плана
+            const today = getTodayStr();
+            const daysTotal = getDaysInMonth(selectedMonth);
+            let daysRemaining = daysTotal;
+            if (selectedMonth === today.slice(0, 7)) {
+                const curDayNum = parseInt(today.split('-')[2], 10);
+                daysRemaining = Math.max(1, daysTotal - curDayNum + 1);
+            } else if (selectedMonth < today.slice(0, 7)) {
+                daysRemaining = 0;
+            }
+
+            const moneyLeft = Math.max(0, goal.money - paidSum);
+            const dailyMoneyNeed = daysRemaining > 0 ? Math.ceil(moneyLeft / daysRemaining) : moneyLeft;
+            const avgOrderPrice = monthOrders.length > 0
+                ? Math.round(monthOrders.reduce((s, o) => s + Number(o.amount || 0), 0) / monthOrders.length)
+                : 6500;
+            const ordersNeeded = Math.ceil(moneyLeft / Math.max(1000, avgOrderPrice));
+
+            const outreachLeft = Math.max(0, goal.outreach - monthRating.totalOutreach);
+            const dailyOutreachNeed = daysRemaining > 0 ? Math.ceil(outreachLeft / daysRemaining) : outreachLeft;
+
+            document.getElementById('plan-money-left').textContent = formatRub(moneyLeft);
+            document.getElementById('plan-days-left').textContent = daysRemaining > 0 ? `${daysRemaining} дн. осталось` : 'Месяц завершён';
+            document.getElementById('plan-daily-money').textContent = formatRub(dailyMoneyNeed);
+            document.getElementById('plan-daily-orders').textContent = `≈ ${ordersNeeded} заказов`;
+            document.getElementById('plan-daily-outreach').textContent = `${dailyOutreachNeed} шт.`;
+            document.getElementById('plan-outreach-status').textContent = `${monthRating.totalOutreach} из ${goal.outreach} за месяц`;
+
+            // Вкладки горизонта действий: День / Неделя / Месяц
+            ['day', 'week', 'month'].forEach(hKey => {
+                const btn = document.getElementById(`horizon-tab-${hKey}`);
+                if (!btn) return;
+                if (activeActionHorizon === hKey) {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer studio-pill-active';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer hover:opacity-80';
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.color = 'var(--text-muted)';
+                }
+            });
+
+            const scopeTitles = {
+                day: selectedDay === today ? 'Сегодня' : formatDayRu(selectedDay),
+                week: `Неделя (${weekInfo.label})`,
+                month: formatMonthTitle(selectedMonth)
+            };
+            document.getElementById('tracker-scope-title').textContent = scopeTitles[activeActionHorizon];
+            document.getElementById('tracker-period-subtitle').textContent =
+                activeActionHorizon === 'day' ? `Дата: ${selectedDay}` :
+                activeActionHorizon === 'week' ? `Период: ${weekInfo.key}` :
+                `Месяц: ${selectedMonth}`;
+
+            const filteredHabits = state.habits.filter(h => (h.horizon || 'day') === activeActionHorizon);
+            const habitsContainer = document.getElementById('command-habits-list');
+
+            if (filteredHabits.length === 0) {
+                const horizonWord = activeActionHorizon === 'day' ? 'на день' : activeActionHorizon === 'week' ? 'на неделю' : 'на месяц';
+                habitsContainer.innerHTML = `<div style="color: var(--text-muted);" class="text-sm py-8 text-center studio-subtle">Нет действий ${horizonWord}. Нажмите «+ Добавить действие».</div>`;
+            } else {
+                habitsContainer.innerHTML = filteredHabits.map(h => {
+                    const count = getHabitCountForPeriod(h, selectedDay);
+                    const pct = Math.min(100, Math.round((count / Math.max(1, h.dailyGoal)) * 100));
+                    const isDone = count >= h.dailyGoal;
+                    return `
+                        <div class="studio-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <span class="text-xl shrink-0">${escapeHtml(h.icon)}</span>
+                                <div class="min-w-0 flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(h.title)}</span>
+                                        <span style="color: ${isDone ? 'var(--success)' : 'var(--text-secondary)'};" class="font-mono-num text-sm font-bold shrink-0">
+                                            ${count} / ${h.dailyGoal} ${escapeHtml(h.unit)}
+                                        </span>
+                                    </div>
+                                    <div class="w-full h-1.5 rounded-full overflow-hidden mt-2 bg-black/10 dark:bg-white/10">
+                                        <div style="background: ${isDone ? 'var(--success)' : 'linear-gradient(90deg, var(--accent), #6366F1)'}; width: ${pct}%;" class="h-full rounded-full transition-all duration-300"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center justify-end gap-2 shrink-0">
+                                <button onclick="incrementHabit('${h.id}', -1)" class="studio-subtle action-press w-9 h-9 font-bold text-base hover:opacity-80 cursor-pointer" style="color: var(--text-primary);">−</button>
+                                <button onclick="incrementHabit('${h.id}', 1)" style="background-color: var(--accent);" class="action-press px-4 h-9 rounded-xl text-white font-semibold text-sm hover:opacity-95 cursor-pointer">+1</button>
+                                <button onclick="openHabitModal('${h.id}')" style="color: var(--text-muted);" class="p-2 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Изменить">✏️</button>
+                                <button onclick="deleteHabit('${h.id}')" style="color: var(--text-muted);" class="p-2 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Активные заказы
+            const activeOrders = state.orders.filter(o => o.status !== 'paid').slice(0, 4);
+            const activeBox = document.getElementById('command-active-orders');
+            if (activeOrders.length === 0) {
+                activeBox.innerHTML = `<div style="color: var(--text-muted);" class="text-sm py-8 text-center studio-subtle">Нет заказов в работе</div>`;
+            } else {
+                activeBox.innerHTML = activeOrders.map(o => {
+                    const client = state.clients.find(c => c.id === o.clientId);
+                    const st = ORDER_STATUS_META[o.status];
+                    return `
+                        <div class="studio-subtle p-4 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(client ? client.name : 'Клиент')}</div>
+                                <div style="color: var(--text-muted);" class="text-xs truncate mt-0.5">${escapeHtml(o.serviceName)} · ${escapeHtml(o.marketplace)}</div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div style="color: var(--text-primary);" class="font-mono-num font-bold text-sm">${formatRub(o.amount)}</div>
+                                <span class="inline-block mt-1 text-xs font-medium px-2.5 py-0.5 rounded-full ${st.badge}">${st.label}</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function incrementHabit(habitId, delta) {
+            const hab = state.habits.find(h => h.id === habitId);
+            if (!hab) return;
+            const horizon = hab.horizon || 'day';
+            let next = 0;
+
+            if (horizon === 'day') {
+                if (!state.dailyLogs[selectedDay]) state.dailyLogs[selectedDay] = {};
+                const prev = state.dailyLogs[selectedDay][habitId] || 0;
+                next = Math.max(0, prev + delta);
+                state.dailyLogs[selectedDay][habitId] = next;
+            } else if (horizon === 'week') {
+                const wKey = getWeekInfo(selectedDay).key;
+                if (!state.weeklyLogs[wKey]) state.weeklyLogs[wKey] = {};
+                const prev = state.weeklyLogs[wKey][habitId] || 0;
+                next = Math.max(0, prev + delta);
+                state.weeklyLogs[wKey][habitId] = next;
+            } else {
+                const mKey = selectedDay.slice(0, 7);
+                if (!state.monthlyActionLogs[mKey]) state.monthlyActionLogs[mKey] = {};
+                const prev = state.monthlyActionLogs[mKey][habitId] || 0;
+                next = Math.max(0, prev + delta);
+                state.monthlyActionLogs[mKey][habitId] = next;
+            }
+
+            saveState();
+            renderAll();
+
+            if (delta > 0 && next === hab.dailyGoal) {
+                showToast(`🎯 Цель «${hab.title}» выполнена!`);
+            }
+        }
+
+        // ==================== УПРАВЛЕНИЕ ПРИВЫЧКАМИ И ЦЕЛЯМИ ====================
+        function openHabitModal(habitId = null) {
+            const modal = document.getElementById('habit-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (habitId) {
+                const h = state.habits.find(item => item.id === habitId);
+                document.getElementById('habit-modal-title').textContent = 'Редактировать действие';
+                document.getElementById('habit-edit-id').value = h.id;
+                document.getElementById('habit-input-title').value = h.title;
+                document.getElementById('habit-input-horizon').value = h.horizon || 'day';
+                document.getElementById('habit-input-category').value = h.category === 'portfolio' ? 'growth' : h.category;
+                document.getElementById('habit-input-goal').value = h.dailyGoal;
+                document.getElementById('habit-input-unit').value = h.unit;
+                document.getElementById('habit-input-icon').value = h.icon;
+            } else {
+                document.getElementById('habit-modal-title').textContent = 'Новое действие';
+                document.getElementById('habit-edit-id').value = '';
+                document.getElementById('habit-input-title').value = '';
+                document.getElementById('habit-input-horizon').value = activeActionHorizon;
+                document.getElementById('habit-input-category').value = 'leadgen';
+                document.getElementById('habit-input-goal').value = activeActionHorizon === 'day' ? 5 : activeActionHorizon === 'week' ? 3 : 20;
+                document.getElementById('habit-input-unit').value = 'шт.';
+                document.getElementById('habit-input-icon').value = '⚡';
+            }
+        }
+
+        function handleHabitSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('habit-edit-id').value;
+            const horizon = document.getElementById('habit-input-horizon').value;
+            const payload = {
+                id: editId || 'hab_' + Date.now(),
+                title: document.getElementById('habit-input-title').value.trim(),
+                horizon,
+                category: document.getElementById('habit-input-category').value,
+                dailyGoal: Math.max(1, Number(document.getElementById('habit-input-goal').value) || 1),
+                unit: document.getElementById('habit-input-unit').value.trim() || 'шт.',
+                icon: document.getElementById('habit-input-icon').value.trim() || '⚡'
+            };
+
+            if (editId) {
+                const idx = state.habits.findIndex(h => h.id === editId);
+                if (idx !== -1) state.habits[idx] = payload;
+                showToast('Действие обновлено');
+            } else {
+                state.habits.push(payload);
+                activeActionHorizon = horizon;
+                showToast('Новое действие добавлено!');
+            }
+
+            saveState();
+            closeModal('habit-modal');
+            renderAll();
+        }
+
+        function deleteHabit(habitId) {
+            state.habits = state.habits.filter(h => h.id !== habitId);
+            saveState();
+            renderAll();
+            showToast('Действие удалено');
+        }
+
+        function openGoalModal() {
+            const goal = getMonthGoal(selectedMonth);
+            document.getElementById('goal-modal-title').textContent = `Цель на ${formatMonthTitle(selectedMonth)}`;
+            document.getElementById('goal-input-money').value = goal.money;
+            document.getElementById('goal-input-outreach').value = goal.outreach;
+            document.getElementById('goal-input-lessons').value = goal.lessons || 30;
+            const modal = document.getElementById('goal-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function handleGoalSubmit(e) {
+            e.preventDefault();
+            state.monthlyGoals[selectedMonth] = {
+                money: Math.max(0, Number(document.getElementById('goal-input-money').value) || 0),
+                outreach: Math.max(0, Number(document.getElementById('goal-input-outreach').value) || 0),
+                lessons: Math.max(0, Number(document.getElementById('goal-input-lessons').value) || 0)
+            };
+            saveState();
+            closeModal('goal-modal');
+            renderAll();
+            showToast('Цель месяца сохранена');
+        }
+
+        // ==================== CRM: ЗАКАЗЫ, БАЗА КЛИЕНТОВ, УСЛУГИ, ИСТОЧНИКИ ====================
+        function switchCrmSubtab(tab) {
+            activeCrmSubtab = tab;
+            ['orders', 'clients', 'services', 'sources'].forEach(t => {
+                document.getElementById(`crm-view-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`subtab-btn-${t}`);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer studio-pill-active';
+                } else {
+                    btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer hover:opacity-80';
+                    btn.style.backgroundColor = 'transparent';
+                    btn.style.color = 'var(--text-muted)';
+                }
+            });
+            renderCrm();
+        }
+
+        function renderCrm() {
+            document.getElementById('crm-orders-badge').textContent = state.orders.length;
+            document.getElementById('crm-clients-badge').textContent = state.clients.length;
+            renderCrmOrders();
+            renderCrmClientsDb();
+            renderServicesManager();
+            renderSourcesManager();
+        }
+
+        // Управление источниками заказов (добавление, редактирование, удаление)
+        function renderSourcesManager() {
+            const list = document.getElementById('sources-manager-list');
+            if (!list) return;
+            list.innerHTML = state.sources.map(src => {
+                const ordersCount = state.orders.filter(o => o.source === src).length;
+                const encoded = encodeURIComponent(src);
+                return `
+                    <div class="studio-subtle p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <div style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(src)}</div>
+                            <div style="color: var(--text-muted);" class="text-xs mt-0.5">Заказов: ${ordersCount}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <button type="button" onclick="startEditSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Переименовать">✏️</button>
+                            <button type="button" onclick="deleteSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function startEditSource(name) {
+            document.getElementById('source-form-title').textContent = 'Редактировать источник';
+            document.getElementById('source-edit-old-name').value = name;
+            document.getElementById('source-name-input').value = name;
+            document.getElementById('source-cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('source-name-input').focus();
+        }
+
+        function resetSourceForm() {
+            document.getElementById('source-form-title').textContent = 'Новый источник';
+            document.getElementById('source-edit-old-name').value = '';
+            document.getElementById('source-name-input').value = '';
+            document.getElementById('source-cancel-edit-btn').classList.add('hidden');
+        }
+
+        function handleSourceSubmit(e) {
+            e.preventDefault();
+            const oldName = document.getElementById('source-edit-old-name').value;
+            const newName = document.getElementById('source-name-input').value.trim();
+            if (!newName) return;
+
+            if (oldName) {
+                if (oldName !== newName && state.sources.includes(newName)) {
+                    showToast('Такой источник уже есть', 'error');
+                    return;
+                }
+                state.sources = state.sources.map(s => s === oldName ? newName : s);
+                state.orders.forEach(o => {
+                    if (o.source === oldName) o.source = newName;
+                });
+                showToast('Источник переименован');
+            } else {
+                if (state.sources.includes(newName)) {
+                    showToast('Такой источник уже есть', 'error');
+                    return;
+                }
+                state.sources.push(newName);
+                showToast('Источник добавлен');
+            }
+
+            resetSourceForm();
+            saveState();
+            renderAll();
+        }
+
+        function deleteSource(name) {
+            if (state.sources.length <= 1) {
+                showToast('Должен остаться хотя бы один источник', 'error');
+                return;
+            }
+            state.sources = state.sources.filter(s => s !== name);
+            const fallback = state.sources[0];
+            state.orders.forEach(o => {
+                if (o.source === name) o.source = fallback;
+            });
+            saveState();
+            renderAll();
+            showToast(`Источник удалён (заказы перенесены в «${fallback}»)`);
+        }
+
+        function renderCrmOrders() {
+            const search = (document.getElementById('filter-order-search')?.value || '').toLowerCase();
+            const statusF = document.getElementById('filter-order-status')?.value || 'all';
+            const mpF = document.getElementById('filter-order-mp')?.value || 'all';
+            const periodF = document.getElementById('filter-order-period')?.value || 'selected_month';
+
+            const filtered = state.orders.filter(o => {
+                const client = state.clients.find(c => c.id === o.clientId);
+                const clientName = client ? client.name.toLowerCase() : '';
+                const matchSearch = clientName.includes(search) || o.serviceName.toLowerCase().includes(search) || (o.notes || '').toLowerCase().includes(search);
+                const matchStatus = statusF === 'all' || o.status === statusF;
+                const matchMp = mpF === 'all' || o.marketplace === mpF;
+                const matchPeriod = periodF === 'all_time' || o.date.startsWith(selectedMonth);
+                return matchSearch && matchStatus && matchMp && matchPeriod;
+            });
+
+            const grid = document.getElementById('crm-orders-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-obsidian-800 rounded-2xl p-8 text-center border border-obsidian-700 text-xs text-slate-400">Заказов по выбранным фильтрам пока нет.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(o => {
+                const client = state.clients.find(c => c.id === o.clientId);
+                const st = ORDER_STATUS_META[o.status];
+                return `
+                    <div class="studio-card p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${st.badge}">${st.label}</span>
+                                    <span style="color: var(--text-muted);" class="text-xs font-medium">${escapeHtml(o.marketplace)}</span>
+                                </div>
+                                <span style="color: var(--text-primary);" class="font-mono-num font-bold text-base">${formatRub(o.amount)}</span>
+                            </div>
+
+                            <h4 style="color: var(--text-primary);" class="font-display font-bold text-base mt-3.5">${escapeHtml(o.serviceName)}</h4>
+                            <div style="color: var(--text-secondary);" class="text-sm font-medium mt-1">
+                                ${escapeHtml(client ? client.name : 'Клиент')}
+                                ${client && client.contact ? `<span style="color: var(--text-muted);" class="font-normal">· ${escapeHtml(client.contact)}</span>` : ''}
+                            </div>
+
+                            <div style="color: var(--text-muted);" class="text-xs mt-2">
+                                ${formatDayRu(o.date)} · ${escapeHtml(o.source)}
+                            </div>
+
+                            ${o.notes ? `<p style="color: var(--text-secondary);" class="text-sm studio-subtle p-3 mt-3">${escapeHtml(o.notes)}</p>` : ''}
+                        </div>
+
+                        <div style="border-color: var(--border-hairline);" class="pt-3.5 border-t flex items-center justify-between gap-2">
+                            <select onchange="quickUpdateOrderStatus('${o.id}', this.value)" class="studio-input px-3 py-1.5 text-xs font-medium cursor-pointer">
+                                <option value="lead" ${o.status === 'lead' ? 'selected' : ''}>Переговоры</option>
+                                <option value="progress" ${o.status === 'progress' ? 'selected' : ''}>В работе</option>
+                                <option value="review" ${o.status === 'review' ? 'selected' : ''}>На правках</option>
+                                <option value="paid" ${o.status === 'paid' ? 'selected' : ''}>Оплачен</option>
+                            </select>
+
+                            <div class="flex items-center gap-1">
+                                <button onclick="openOrderModal('${o.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Редактировать">✏️</button>
+                                <button onclick="deleteOrder('${o.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCrmClientsDb() {
+            const search = (document.getElementById('filter-clients-db-search')?.value || '').toLowerCase();
+            const filtered = state.clients.filter(c =>
+                c.name.toLowerCase().includes(search) ||
+                (c.contact || '').toLowerCase().includes(search) ||
+                (c.niche || '').toLowerCase().includes(search)
+            );
+
+            const grid = document.getElementById('crm-clients-db-grid');
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full bg-obsidian-800 rounded-2xl p-8 text-center border border-obsidian-700 text-xs text-slate-400">Клиенты не найдены.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(c => {
+                const clientOrders = state.orders.filter(o => o.clientId === c.id);
+                const ltv = clientOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+
+                return `
+                    <div class="studio-card p-5 flex flex-col justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2">
+                                <div>
+                                    <h4 style="color: var(--text-primary);" class="font-display font-bold text-base">${escapeHtml(c.name)}</h4>
+                                    <div style="color: var(--text-muted);" class="text-sm mt-0.5">${escapeHtml(c.contact || 'Без контакта')}</div>
+                                </div>
+                                <div class="text-right">
+                                    <div style="color: var(--success);" class="font-mono-num font-bold text-base">${formatRub(ltv)}</div>
+                                    <div style="color: var(--text-muted);" class="text-xs">Заказов: ${clientOrders.length}</div>
+                                </div>
+                            </div>
+
+                            ${c.niche ? `<div style="color: var(--text-secondary);" class="text-xs mt-3 font-medium">Ниша: ${escapeHtml(c.niche)}</div>` : ''}
+                            ${c.notes ? `<p style="color: var(--text-secondary);" class="text-sm studio-subtle p-3 mt-3">${escapeHtml(c.notes)}</p>` : ''}
+                        </div>
+
+                        <div style="border-color: var(--border-hairline);" class="pt-3.5 border-t flex items-center justify-between gap-2">
+                            <button onclick="openOrderModalForClient('${c.id}')" style="color: var(--accent-text); background-color: var(--accent-soft);" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                                + Заказ клиенту
+                            </button>
+                            <div class="flex items-center gap-1">
+                                <button onclick="openClientModal('${c.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer">✏️</button>
+                                <button onclick="deleteClientFromDb('${c.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer">🗑</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderServicesManager() {
+            const list = document.getElementById('services-manager-list');
+            list.innerHTML = state.services.map(srv => `
+                <div class="studio-subtle p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <div style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(srv.name)}</div>
+                        <div style="color: var(--success);" class="font-mono-num font-bold text-sm mt-1">${formatRub(srv.price)}</div>
+                    </div>
+                    <button onclick="deleteService('${srv.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                </div>
+            `).join('');
+        }
+
+        function handleAddService(e) {
+            e.preventDefault();
+            const name = document.getElementById('new-service-name').value.trim();
+            const price = Number(document.getElementById('new-service-price').value) || 0;
+            if (!name) return;
+            state.services.push({ id: 'srv_' + Date.now(), name, price });
+            document.getElementById('new-service-name').value = '';
+            document.getElementById('new-service-price').value = '';
+            saveState();
+            renderServicesManager();
+            showToast('Услуга добавлена в твой прайс!');
+        }
+
+        function deleteService(id) {
+            if (state.services.length <= 1) {
+                showToast('Должна остаться хотя бы одна услуга', 'error');
+                return;
+            }
+            state.services = state.services.filter(s => s.id !== id);
+            saveState();
+            renderServicesManager();
+            showToast('Услуга удалена');
+        }
+
+        // ==================== МОДАЛКА ЗАКАЗА (С АВТОПОДСТАНОВКОЙ КЛИЕНТА) ====================
+        let orderClientMode = 'existing';
+
+        function setOrderClientMode(mode) {
+            orderClientMode = mode;
+            document.getElementById('order-existing-client-box').classList.toggle('hidden', mode !== 'existing');
+            document.getElementById('order-new-client-box').classList.toggle('hidden', mode !== 'new');
+
+            const exBtn = document.getElementById('mode-existing-client');
+            const nwBtn = document.getElementById('mode-new-client');
+            exBtn.style.backgroundColor = mode === 'existing' ? 'var(--accent)' : 'transparent';
+            exBtn.style.color = mode === 'existing' ? '#FFFFFF' : 'var(--text-muted)';
+            nwBtn.style.backgroundColor = mode === 'new' ? 'var(--accent)' : 'transparent';
+            nwBtn.style.color = mode === 'new' ? '#FFFFFF' : 'var(--text-muted)';
+        }
+
+        function populateOrderModalSelects() {
+            const clientSel = document.getElementById('order-client-select');
+            clientSel.innerHTML = state.clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} ${c.contact ? `(${escapeHtml(c.contact)})` : ''}</option>`).join('');
+
+            const srvSel = document.getElementById('order-service-select');
+            srvSel.innerHTML = state.services.map(s => `<option value="${s.id}">${escapeHtml(s.name)} — ${formatRub(s.price)}</option>`).join('');
+
+            const srcSel = document.getElementById('order-source');
+            srcSel.innerHTML = state.sources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+        }
+
+        function onSelectExistingClient(clientId) {
+            const c = state.clients.find(item => item.id === clientId);
+            const preview = document.getElementById('selected-client-preview');
+            if (!c) {
+                preview.textContent = '';
+                return;
+            }
+            const pastOrders = state.orders.filter(o => o.clientId === c.id);
+            const totalSpent = pastOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            preview.textContent = `Ниша: ${c.niche || 'не указана'} • Прошлых заказов: ${pastOrders.length} на сумму ${formatRub(totalSpent)}`;
+        }
+
+        function onSelectOrderService(serviceId) {
+            const srv = state.services.find(s => s.id === serviceId);
+            if (srv) {
+                document.getElementById('order-amount').value = srv.price;
+            }
+        }
+
+        function openOrderModal(orderId = null) {
+            populateOrderModalSelects();
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (orderId) {
+                const o = state.orders.find(item => item.id === orderId);
+                document.getElementById('order-modal-title').textContent = 'Редактировать заказ';
+                document.getElementById('order-id').value = o.id;
+                setOrderClientMode('existing');
+                document.getElementById('order-client-select').value = o.clientId;
+                onSelectExistingClient(o.clientId);
+
+                const matchedSrv = state.services.find(s => s.name === o.serviceName);
+                if (matchedSrv) document.getElementById('order-service-select').value = matchedSrv.id;
+                document.getElementById('order-marketplace').value = o.marketplace;
+                document.getElementById('order-amount').value = o.amount;
+                document.getElementById('order-date').value = o.date;
+                if (!state.sources.includes(o.source)) {
+                    state.sources.push(o.source);
+                    populateOrderModalSelects();
+                }
+                document.getElementById('order-source').value = o.source;
+                document.getElementById('order-status').value = o.status;
+                document.getElementById('order-notes').value = o.notes || '';
+            } else {
+                document.getElementById('order-modal-title').textContent = 'Новый заказ (Маркетплейсы)';
+                document.getElementById('order-id').value = '';
+                if (state.clients.length > 0) {
+                    setOrderClientMode('existing');
+                    onSelectExistingClient(state.clients[0].id);
+                } else {
+                    setOrderClientMode('new');
+                }
+                document.getElementById('order-new-client-name').value = '';
+                document.getElementById('order-new-client-contact').value = '';
+                document.getElementById('order-new-client-niche').value = '';
+                if (state.services.length > 0) {
+                    document.getElementById('order-amount').value = state.services[0].price;
+                }
+                document.getElementById('order-date').value = selectedDay;
+                document.getElementById('order-status').value = 'progress';
+                document.getElementById('order-notes').value = '';
+            }
+        }
+
+        function openOrderModalForClient(clientId) {
+            openOrderModal();
+            setOrderClientMode('existing');
+            document.getElementById('order-client-select').value = clientId;
+            document.getElementById('order-source').value = 'Повторный / Сарафанка';
+            onSelectExistingClient(clientId);
+        }
+
+        function handleOrderSubmit(e) {
+            e.preventDefault();
+            const orderId = document.getElementById('order-id').value;
+            let clientId = document.getElementById('order-client-select').value;
+
+            // Если создаётся новый клиент прямо из заказа — сохраняем его в базу клиентов!
+            if (orderClientMode === 'new') {
+                const newName = document.getElementById('order-new-client-name').value.trim();
+                if (!newName) {
+                    showToast('Укажи имя нового клиента', 'error');
+                    return;
+                }
+                const newClient = {
+                    id: 'cli_' + Date.now(),
+                    name: newName,
+                    contact: document.getElementById('order-new-client-contact').value.trim(),
+                    niche: document.getElementById('order-new-client-niche').value.trim(),
+                    notes: ''
+                };
+                state.clients.unshift(newClient);
+                clientId = newClient.id;
+            }
+
+            const srvId = document.getElementById('order-service-select').value;
+            const srvObj = state.services.find(s => s.id === srvId);
+
+            const payload = {
+                id: orderId || 'ord_' + Date.now(),
+                clientId,
+                serviceName: srvObj ? srvObj.name : 'Инфографика',
+                marketplace: document.getElementById('order-marketplace').value,
+                amount: Number(document.getElementById('order-amount').value) || 0,
+                date: document.getElementById('order-date').value || selectedDay,
+                source: document.getElementById('order-source').value,
+                status: document.getElementById('order-status').value,
+                notes: document.getElementById('order-notes').value.trim()
+            };
+
+            if (orderId) {
+                const idx = state.orders.findIndex(o => o.id === orderId);
+                if (idx !== -1) state.orders[idx] = payload;
+                showToast('Заказ обновлён');
+            } else {
+                state.orders.unshift(payload);
+                showToast('Заказ сохранён, клиент в базе!');
+            }
+
+            saveState();
+            closeModal('order-modal');
+            renderAll();
+        }
+
+        function quickUpdateOrderStatus(orderId, newStatus) {
+            const ord = state.orders.find(o => o.id === orderId);
+            if (!ord) return;
+            ord.status = newStatus;
+            saveState();
+            renderAll();
+            if (newStatus === 'paid') {
+                showToast(`💰 Оплата ${formatRub(ord.amount)} учтена в рейтинге и отчётах!`);
+            } else {
+                showToast('Статус заказа обновлён');
+            }
+        }
+
+        function deleteOrder(orderId) {
+            state.orders = state.orders.filter(o => o.id !== orderId);
+            saveState();
+            renderAll();
+            showToast('Заказ удалён');
+        }
+
+        // ==================== МОДАЛКА БАЗЫ КЛИЕНТОВ ====================
+        function openClientModal(clientId = null) {
+            const modal = document.getElementById('client-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (clientId) {
+                const c = state.clients.find(item => item.id === clientId);
+                document.getElementById('client-modal-title').textContent = 'Редактировать клиента';
+                document.getElementById('db-client-id').value = c.id;
+                document.getElementById('db-client-name').value = c.name;
+                document.getElementById('db-client-contact').value = c.contact || '';
+                document.getElementById('db-client-niche').value = c.niche || '';
+                document.getElementById('db-client-notes').value = c.notes || '';
+            } else {
+                document.getElementById('client-modal-title').textContent = 'Новый клиент в базу';
+                document.getElementById('db-client-id').value = '';
+                document.getElementById('db-client-name').value = '';
+                document.getElementById('db-client-contact').value = '';
+                document.getElementById('db-client-niche').value = '';
+                document.getElementById('db-client-notes').value = '';
+            }
+        }
+
+        function handleClientSubmit(e) {
+            e.preventDefault();
+            const id = document.getElementById('db-client-id').value;
+            const payload = {
+                id: id || 'cli_' + Date.now(),
+                name: document.getElementById('db-client-name').value.trim(),
+                contact: document.getElementById('db-client-contact').value.trim(),
+                niche: document.getElementById('db-client-niche').value.trim(),
+                notes: document.getElementById('db-client-notes').value.trim()
+            };
+
+            if (id) {
+                const idx = state.clients.findIndex(c => c.id === id);
+                if (idx !== -1) state.clients[idx] = payload;
+                showToast('Карточка клиента обновлена');
+            } else {
+                state.clients.unshift(payload);
+                showToast('Клиент сохранён в базу');
+            }
+
+            saveState();
+            closeModal('client-modal');
+            renderAll();
+        }
+
+        function deleteClientFromDb(id) {
+            state.clients = state.clients.filter(c => c.id !== id);
+            saveState();
+            renderAll();
+            showToast('Клиент удалён из базы');
+        }
+
+        // ==================== ОТЧЁТЫ ПО МЕСЯЦАМ И ПО КАЖДОМУ ДНЮ ====================
+        function toggleMonthReportCollapse() {
+            monthReportCollapsed = !monthReportCollapsed;
+            document.getElementById('month-report-body').classList.toggle('hidden', monthReportCollapsed);
+            document.getElementById('toggle-month-report-btn').textContent = monthReportCollapsed ? 'Развернуть' : 'Свернуть';
+        }
+
+        function toggleDayReportCollapse() {
+            dayReportCollapsed = !dayReportCollapsed;
+            document.getElementById('day-report-body').classList.toggle('hidden', dayReportCollapsed);
+            document.getElementById('toggle-day-report-btn').textContent = dayReportCollapsed ? 'Развернуть' : 'Свернуть';
+        }
+
+        function renderReports() {
+            const monthRating = calculateMonthRating(selectedMonth);
+            document.getElementById('report-month-heading').textContent = formatMonthTitle(selectedMonth);
+            document.getElementById('report-month-rating-pill').textContent = `Рейтинг: ${monthRating.total} / 100`;
+            document.getElementById('month-report-body').classList.toggle('hidden', monthReportCollapsed);
+            document.getElementById('toggle-month-report-btn').textContent = monthReportCollapsed ? 'Развернуть' : 'Свернуть';
+            document.getElementById('day-report-body').classList.toggle('hidden', dayReportCollapsed);
+            document.getElementById('toggle-day-report-btn').textContent = dayReportCollapsed ? 'Развернуть' : 'Свернуть';
+
+            const monthOrders = state.orders.filter(o => o.date.startsWith(selectedMonth));
+            const paidSum = monthOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const investedSum = state.expenses.filter(e => e.date.startsWith(selectedMonth)).reduce((s, e) => s + Number(e.amount || 0), 0);
+            const profit = paidSum - investedSum;
+            const avgCheck = monthOrders.length > 0
+                ? Math.round(monthOrders.reduce((s, o) => s + Number(o.amount || 0), 0) / monthOrders.length)
+                : 0;
+
+            const [y, m] = selectedMonth.split('-').map(Number);
+            const prevD = new Date(y, m - 2, 1);
+            const prevYm = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
+            const prevPaid = state.orders
+                .filter(o => o.date.startsWith(prevYm) && o.status === 'paid')
+                .reduce((s, o) => s + Number(o.amount || 0), 0);
+            const diffPaid = paidSum - prevPaid;
+
+            document.getElementById('monthly-report-cards').innerHTML = `
+                <div class="studio-subtle p-4">
+                    <div style="color: var(--text-muted);" class="text-xs">Оплачено</div>
+                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${formatRub(paidSum)}</div>
+                    <div style="color: ${diffPaid >= 0 ? 'var(--success)' : 'var(--danger)'};" class="text-xs mt-1">
+                        ${diffPaid >= 0 ? '+' : ''}${formatRub(diffPaid)} к прошл.
+                    </div>
+                </div>
+                <div class="studio-subtle p-4">
+                    <div style="color: var(--text-muted);" class="text-xs">Вложения</div>
+                    <div style="color: var(--danger);" class="font-mono-num font-bold text-base mt-1">${formatRub(investedSum)}</div>
+                    <div style="color: var(--text-muted);" class="text-xs mt-1">${state.expenses.filter(e => e.date.startsWith(selectedMonth)).length} трат</div>
+                </div>
+                <div class="studio-subtle p-4">
+                    <div style="color: var(--text-muted);" class="text-xs">Прибыль</div>
+                    <div style="color: var(--success);" class="font-mono-num font-bold text-base mt-1">${formatRub(profit)}</div>
+                    <div style="color: var(--text-muted);" class="text-xs mt-1">Чистыми</div>
+                </div>
+                <div class="studio-subtle p-4">
+                    <div style="color: var(--text-muted);" class="text-xs">Заказы / Чек</div>
+                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${monthOrders.length} / ${formatRub(avgCheck)}</div>
+                    <div style="color: var(--text-muted);" class="text-xs mt-1">WB и Ozon</div>
+                </div>
+                <div class="studio-subtle p-4">
+                    <div style="color: var(--text-muted);" class="text-xs">Привлечение</div>
+                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${monthRating.totalOutreach}</div>
+                    <div style="color: var(--text-muted);" class="text-xs mt-1">Цель: ${getMonthGoal(selectedMonth).outreach}</div>
+                </div>
+                <div class="studio-subtle p-4">
+                    <div style="color: var(--text-muted);" class="text-xs">Знание и бренд</div>
+                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${monthRating.totalLessonsAndPortfolio}</div>
+                    <div style="color: var(--text-muted);" class="text-xs mt-1">За месяц</div>
+                </div>
+            `;
+
+            const sources = state.sources;
+            const totalMonthSum = monthOrders.reduce((s, o) => s + Number(o.amount || 0), 0) || 1;
+            document.getElementById('report-sources-breakdown').innerHTML = sources.map(src => {
+                const sub = monthOrders.filter(o => o.source === src);
+                const sum = sub.reduce((s, o) => s + Number(o.amount || 0), 0);
+                const pct = Math.round((sum / totalMonthSum) * 100);
+                return `
+                    <div>
+                        <div class="flex justify-between text-sm mb-1.5">
+                            <span style="color: var(--text-secondary);">${escapeHtml(src)}</span>
+                            <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${formatRub(sum)} (${pct}%)</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                            <div style="background: linear-gradient(90deg, var(--accent), #6366F1); width: ${pct}%;" class="h-full rounded-full"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const daysTotal = getDaysInMonth(selectedMonth);
+            document.getElementById('report-habits-breakdown').innerHTML = state.habits.map(h => {
+                const horizon = h.horizon || 'day';
+                let sumVal = 0;
+                let monthTarget = h.dailyGoal;
+
+                if (horizon === 'day') {
+                    Object.entries(state.dailyLogs).forEach(([dStr, log]) => {
+                        if (dStr.startsWith(selectedMonth)) sumVal += (log[h.id] || 0);
+                    });
+                    monthTarget = h.dailyGoal * daysTotal;
+                } else if (horizon === 'week') {
+                    Object.entries(state.weeklyLogs).forEach(([, wLog]) => {
+                        sumVal += (wLog[h.id] || 0);
+                    });
+                    monthTarget = h.dailyGoal * 4;
+                } else {
+                    sumVal = (state.monthlyActionLogs[selectedMonth] && state.monthlyActionLogs[selectedMonth][h.id]) || 0;
+                    monthTarget = h.dailyGoal;
+                }
+
+                const pct = Math.min(100, Math.round((sumVal / Math.max(1, monthTarget)) * 100));
+                const scopeTag = horizon === 'day' ? 'день' : horizon === 'week' ? 'неделя' : 'месяц';
+                return `
+                    <div>
+                        <div class="flex justify-between text-sm mb-1.5">
+                            <span style="color: var(--text-secondary);">${escapeHtml(h.icon)} ${escapeHtml(h.title)} <span style="color: var(--text-muted);" class="text-xs">(${scopeTag})</span></span>
+                            <span style="color: var(--success);" class="font-mono-num font-semibold">${sumVal} ${escapeHtml(h.unit)}</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                            <div style="background-color: var(--success); width: ${pct}%;" class="h-full rounded-full"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Обратный порядок дней месяца: от последнего дня / сегодняшнего вниз к 1-му числу
+            const activeOnly = document.getElementById('filter-active-days-only')?.checked || false;
+            const today = getTodayStr();
+            const startDay = selectedMonth === today.slice(0, 7)
+                ? Math.min(daysTotal, parseInt(today.split('-')[2], 10))
+                : daysTotal;
+
+            const orderedDays = [];
+            for (let d = startDay; d >= 1; d--) orderedDays.push(d);
+            if (startDay < daysTotal) {
+                for (let d = daysTotal; d > startDay; d--) orderedDays.push(d);
+            }
+
+            const tbody = document.getElementById('daily-report-table-body');
+            let rowsHtml = '';
+
+            orderedDays.forEach(d => {
+                const dayStr = `${selectedMonth}-${String(d).padStart(2, '0')}`;
+                const dayOrders = state.orders.filter(o => o.date === dayStr);
+                const dayPaid = dayOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+                const dayExp = state.expenses.filter(e => e.date === dayStr).reduce((s, e) => s + Number(e.amount || 0), 0);
+                const log = state.dailyLogs[dayStr] || {};
+                const rating = calculateDayRating(dayStr);
+                const isToday = dayStr === today;
+
+                const actionsBadges = state.habits
+                    .filter(h => (h.horizon || 'day') === 'day' && (log[h.id] || 0) > 0)
+                    .map(h => `<span class="studio-subtle inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium">${escapeHtml(h.icon)} ${log[h.id]}</span>`)
+                    .join(' ');
+
+                const hasActivity = dayPaid > 0 || dayOrders.length > 0 || dayExp > 0 || actionsBadges.length > 0;
+                if (activeOnly && !hasActivity) return;
+
+                rowsHtml += `
+                    <tr onclick="jumpToDayInCommand('${dayStr}')" style="${isToday ? 'background-color: var(--accent-soft);' : ''}" class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition cursor-pointer">
+                        <td style="color: var(--text-primary);" class="py-3.5 px-3 font-mono-num font-semibold whitespace-nowrap">
+                            ${formatDayRu(dayStr)} ${isToday ? '<span style="background-color: var(--accent); color: #fff;" class="ml-1.5 text-[10px] font-sans px-2 py-0.5 rounded-full">сегодня</span>' : ''}
+                        </td>
+                        <td style="color: ${dayPaid > 0 ? 'var(--success)' : 'var(--text-muted)'};" class="py-3.5 px-3 font-mono-num font-semibold">
+                            ${dayPaid > 0 ? '+' + formatRub(dayPaid) : '0 ₽'}
+                        </td>
+                        <td style="color: ${dayExp > 0 ? 'var(--danger)' : 'var(--text-muted)'};" class="py-3.5 px-3 font-mono-num font-semibold">
+                            ${dayExp > 0 ? '−' + formatRub(dayExp) : '0 ₽'}
+                        </td>
+                        <td class="py-3.5 px-3">
+                            <div class="flex flex-wrap gap-1.5">${actionsBadges || '<span style="color: var(--text-muted);">—</span>'}</div>
+                        </td>
+                        <td style="color: var(--text-primary);" class="py-3.5 px-3 font-mono-num font-semibold">
+                            ${rating.total} / 100
+                        </td>
+                        <td style="color: var(--accent-text);" class="py-3.5 px-3 text-right font-semibold">
+                            →
+                        </td>
+                    </tr>
+                `;
+            });
+
+            tbody.innerHTML = rowsHtml || `<tr><td colspan="6" style="color: var(--text-muted);" class="py-8 text-center">Нет записей за выбранный месяц</td></tr>`;
+        }
+
+        // ==================== ВЛОЖЕНИЯ И ЗАМЕТКИ ====================
+        function renderVault() {
+            document.getElementById('exp-date').value = selectedDay;
+
+            const monthExp = state.expenses.filter(e => e.date.startsWith(selectedMonth));
+            const expList = document.getElementById('vault-expenses-list');
+            if (monthExp.length === 0) {
+                expList.innerHTML = `<div style="color: var(--text-muted);" class="text-sm py-6 text-center">Расходов за месяц нет</div>`;
+            } else {
+                expList.innerHTML = monthExp.map(e => `
+                    <div class="studio-subtle p-4 flex items-center justify-between gap-3">
+                        <div>
+                            <div style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(e.title)}</div>
+                            <div style="color: var(--text-muted);" class="text-xs mt-1">
+                                ${escapeHtml(e.category)} · ${formatDayRu(e.date)} ${e.result ? `· <span style="color: var(--success);">${escapeHtml(e.result)}</span>` : ''}
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span style="color: var(--danger);" class="font-mono-num font-bold text-sm">−${formatRub(e.amount)}</span>
+                            <button onclick="deleteExpense('${e.id}')" style="color: var(--text-muted);" class="hover:opacity-80 text-xs cursor-pointer">🗑</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const tagFilter = document.getElementById('filter-vault-tag')?.value || 'all';
+            const notes = state.notes.filter(n => tagFilter === 'all' || n.tag === tagFilter);
+            const notesList = document.getElementById('vault-notes-list');
+            if (notes.length === 0) {
+                notesList.innerHTML = `<div style="color: var(--text-muted);" class="text-sm py-6 text-center">Заметок нет</div>`;
+            } else {
+                notesList.innerHTML = notes.map(n => `
+                    <div class="studio-subtle p-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span style="background-color: var(--accent-soft); color: var(--accent-text);" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(n.tag)}</span>
+                                <span style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(n.title)}</span>
+                            </div>
+                            <button onclick="deleteNote('${n.id}')" style="color: var(--text-muted);" class="hover:opacity-80 text-xs cursor-pointer">✕</button>
+                        </div>
+                        <p style="color: var(--text-secondary);" class="text-sm mt-2.5 whitespace-pre-line">${escapeHtml(n.content)}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function handleAddExpense(e) {
+            e.preventDefault();
+            state.expenses.unshift({
+                id: 'exp_' + Date.now(),
+                title: document.getElementById('exp-title').value.trim(),
+                amount: Number(document.getElementById('exp-amount').value) || 0,
+                category: document.getElementById('exp-category').value,
+                date: document.getElementById('exp-date').value || selectedDay,
+                result: document.getElementById('exp-result').value.trim()
+            });
+            document.getElementById('exp-title').value = '';
+            document.getElementById('exp-amount').value = '';
+            document.getElementById('exp-result').value = '';
+            saveState();
+            renderAll();
+            showToast('Вложение записано');
+        }
+
+        function deleteExpense(id) {
+            state.expenses = state.expenses.filter(e => e.id !== id);
+            saveState();
+            renderAll();
+            showToast('Расход удалён');
+        }
+
+        function handleAddNote() {
+            const title = document.getElementById('note-title').value.trim() || 'Фишка по дизайну';
+            const tag = document.getElementById('note-tag').value;
+            const content = document.getElementById('note-content').value.trim();
+            if (!content) {
+                showToast('Напиши текст заметки', 'error');
+                return;
+            }
+            state.notes.unshift({
+                id: 'not_' + Date.now(),
+                title,
+                tag,
+                content,
+                date: selectedDay
+            });
+            document.getElementById('note-title').value = '';
+            document.getElementById('note-content').value = '';
+            saveState();
+            renderVault();
+            showToast('Сохранено в базу знаний!');
+        }
+
+        function deleteNote(id) {
+            state.notes = state.notes.filter(n => n.id !== id);
+            saveState();
+            renderVault();
+            showToast('Заметка удалена');
+        }
+
+        // ==================== УПРАВЛЕНИЕ МОДАЛКАМИ И БЭКАПОМ ====================
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function openSettingsModal() {
+            const el = document.getElementById('settings-modal');
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function exportData() {
+            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `mp-studio-backup-${getTodayStr()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('Резервная копия скачана');
+        }
+
+        function importData(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (parsed && Array.isArray(parsed.orders) && Array.isArray(parsed.clients)) {
+                        state = parsed;
+                        saveState();
+                        renderAll();
+                        closeModal('settings-modal');
+                        showToast('Данные восстановлены!');
+                    } else {
+                        showToast('Неподходящий формат файла', 'error');
+                    }
+                } catch (err) {
+                    showToast('Ошибка при чтении JSON', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetToEmptyWorkspace() {
+            state = {
+                sources: [...DEFAULT_SOURCES],
+                services: [
+                    { id: 'srv_1', name: 'Только обложка (главный слайд)', price: 1500 },
+                    { id: 'srv_2', name: 'Обложка + 7 слайдов', price: 6500 },
+                    { id: 'srv_3', name: 'Обложка + 8 слайдов', price: 7200 },
+                    { id: 'srv_4', name: 'Обложка + 10 слайдов', price: 8500 },
+                    { id: 'srv_5', name: 'Рич-контент (Ozon / WB)', price: 5000 },
+                    { id: 'srv_6', name: 'Видеообложка', price: 3000 }
+                ],
+                habits: [
+                    { id: 'hab_outreach', title: 'Рассылки / отклики клиентам', horizon: 'day', category: 'leadgen', dailyGoal: 10, unit: 'шт.', icon: '📨' },
+                    { id: 'hab_lessons', title: 'Уроки и разборы в портфолио', horizon: 'day', category: 'growth', dailyGoal: 2, unit: 'шт.', icon: '🎓' },
+                    { id: 'hab_weekly_cases', title: 'Кейсы и посты в личный бренд', horizon: 'week', category: 'growth', dailyGoal: 3, unit: 'шт.', icon: '✨' },
+                    { id: 'hab_monthly_outreach', title: 'Холодные касания селлеров за месяц', horizon: 'month', category: 'leadgen', dailyGoal: 150, unit: 'шт.', icon: '🚀' }
+                ],
+                weeklyLogs: {},
+                monthlyActionLogs: {},
+                monthlyGoals: {
+                    [selectedMonth]: { money: 80000, outreach: 250, lessons: 30 }
+                },
+                clients: [],
+                orders: [],
+                expenses: [],
+                dailyLogs: {},
+                notes: []
+            };
+            saveState();
+            renderAll();
+            closeModal('settings-modal');
+            showToast('Демо-данные очищены. Услуги, источники и базовые привычки оставлены!');
+        }
+
+        // ==================== ОБЩИЙ РЕНДЕР ====================
+        function renderAll() {
+            document.getElementById('global-month-label').textContent = formatMonthTitle(selectedMonth);
+            document.getElementById('global-day-picker').value = selectedDay;
+            document.getElementById('nav-orders-count').textContent = state.orders.length;
+
+            renderCommandCenter();
+            renderCrm();
+            renderReports();
+            renderVault();
+        }
+
+        window.onload = function() {
+            applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+            switchSection('command');
+        };
+    </script>
+</body>
+</html>
