@@ -193,21 +193,11 @@
                     <span>💡</span>
                     <span>Вложения и заметки</span>
                 </button>
+                <button onclick="switchSection('outreach')" data-nav="outreach" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                    <span>📨</span>
+                    <span>Рассылки</span>
+                </button>
             </nav>
-
-            <!-- Живой импульс студии в сайдбаре -->
-            <div class="hidden lg:block px-4 pb-4">
-                <div class="studio-subtle p-3.5 space-y-2">
-                    <div class="flex items-center justify-between text-xs font-semibold">
-                        <span style="color: var(--text-secondary);">Темп недели</span>
-                        <span id="sidebar-week-pct" style="color: var(--accent-text);" class="font-mono-num">0%</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                        <div id="sidebar-week-bar" style="background: linear-gradient(90deg, var(--accent), var(--success)); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
-                    </div>
-                    <div id="sidebar-week-label" style="color: var(--text-muted);" class="text-[11px] font-mono-num">Неделя 0/0</div>
-                </div>
-            </div>
         </div>
 
         <!-- Действия снизу (Десктоп) -->
@@ -232,9 +222,9 @@
 
             <div class="flex items-center gap-2.5">
                 <div class="studio-subtle flex items-center gap-1.5 px-2.5 py-1.5">
-                    <button onclick="shiftSelectedDay(-1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">◀</button>
+                    <button type="button" onclick="shiftSelectedDay(-1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">◀</button>
                     <input type="date" id="global-day-picker" onchange="onGlobalDayChange(this.value)" style="color: var(--text-primary);" class="bg-transparent text-xs sm:text-sm font-mono-num font-semibold focus:outline-none cursor-pointer">
-                    <button onclick="shiftSelectedDay(1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">▶</button>
+                    <button type="button" onclick="shiftSelectedDay(1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">▶</button>
                 </div>
 
                 <button onclick="openOrderModal()" style="background-color: var(--accent);" class="lg:hidden px-3.5 py-2 rounded-xl text-white text-xs font-semibold cursor-pointer">
@@ -292,21 +282,26 @@
                             </div>
                         </div>
 
-                        <div id="rating-breakdown-bars" style="border-color: var(--border-hairline); color: var(--text-secondary);" class="pt-4 border-t space-y-3 text-xs sm:text-sm">
-                            <!-- Заполняется JS -->
-                        </div>
+                        <div id="rating-breakdown-bars" style="border-color: var(--border-hairline); color: var(--text-secondary);" class="pt-4 border-t space-y-3 text-xs sm:text-sm"></div>
                     </div>
 
-                    <!-- Цель месяца и план на день (7 колонок) -->
-                    <div class="lg:col-span-7 studio-card studio-card-featured p-6 flex flex-col justify-between gap-6">
-                        <div class="flex items-start justify-between gap-3">
+                    <!-- Цель месяца, прогноз и быстрый калькулятор декомпозиции (7 колонок) -->
+                    <div class="lg:col-span-7 studio-card studio-card-featured p-6 flex flex-col justify-between gap-5">
+                        <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
                                 <div style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Цель месяца</div>
                                 <h2 id="goal-card-title" style="color: var(--text-primary);" class="font-display font-bold text-lg mt-1">Ноябрь 2026</h2>
                             </div>
-                            <button onclick="openGoalModal()" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
-                                Изменить цель
-                            </button>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <div class="studio-subtle px-3 py-1.5 flex items-center gap-2" title="Прогноз выручки к концу месяца с учётом текущего темпа и заказов в работе">
+                                    <span style="color: var(--text-muted);" class="text-xs">Прогноз:</span>
+                                    <span id="goal-month-forecast" style="color: var(--accent-text);" class="font-mono-num text-xs sm:text-sm font-bold">0 ₽</span>
+                                    <span id="goal-forecast-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">0%</span>
+                                </div>
+                                <button onclick="openGoalModal()" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                                    Изменить цель
+                                </button>
+                            </div>
                         </div>
 
                         <div class="studio-subtle p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
@@ -319,7 +314,7 @@
                                     <span id="goal-money-pct" style="color: var(--success);" class="absolute font-mono-num text-xs font-extrabold">0%</span>
                                 </div>
                                 <div>
-                                    <div style="color: var(--text-muted);" class="text-xs font-medium">Накоплено оплатами</div>
+                                    <div style="color: var(--text-muted);" class="text-xs font-medium">Получено на счёт (оплаты и авансы)</div>
                                     <div class="flex items-baseline gap-2 mt-0.5 flex-wrap">
                                         <span id="goal-money-current" style="color: var(--text-primary);" class="font-display font-extrabold text-2xl sm:text-3xl">0 ₽</span>
                                         <span id="goal-money-target" style="color: var(--text-muted);" class="text-xs sm:text-sm font-mono-num">из 80 000 ₽</span>
@@ -357,6 +352,29 @@
                                 <div id="plan-outreach-status" style="color: var(--text-muted);" class="text-xs mt-1">0 из 0 за месяц</div>
                             </div>
                         </div>
+
+                        <!-- Быстрый калькулятор декомпозиции -->
+                        <div class="studio-subtle p-4 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <span style="color: var(--text-primary);" class="text-xs font-bold uppercase tracking-wider">🧮 Калькулятор декомпозиции цели</span>
+                                <span id="decomp-conv-hint" style="color: var(--text-muted);" class="text-xs font-mono-num">Конверсия из касания: 2.0%</span>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label style="color: var(--text-muted);" class="block text-[11px] mb-1">Средний чек (₽)</label>
+                                    <input type="number" id="decomp-avg-check" min="500" step="500" oninput="renderDecompositionCalculator()" class="studio-input w-full px-3 py-1.5 text-xs font-mono-num">
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted);" class="block text-[11px] mb-1">Конверсия в заказ (%)</label>
+                                    <input type="number" id="decomp-conv-pct" min="0.1" max="100" step="0.5" value="2" oninput="renderDecompositionCalculator()" class="studio-input w-full px-3 py-1.5 text-xs font-mono-num">
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-muted);" class="block text-[11px] mb-1">Рабочих дней в месяце</label>
+                                    <input type="number" id="decomp-work-days" min="1" max="31" step="1" value="22" oninput="renderDecompositionCalculator()" class="studio-input w-full px-3 py-1.5 text-xs font-mono-num">
+                                </div>
+                            </div>
+                            <div id="decomp-summary-line" style="color: var(--text-secondary);" class="text-xs pt-1 flex flex-wrap items-center justify-between gap-2"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -388,12 +406,10 @@
                             </button>
                         </div>
 
-                        <div id="command-habits-list" class="space-y-3">
-                            <!-- Рендерится JS -->
-                        </div>
+                        <div id="command-habits-list" class="space-y-3"></div>
                     </div>
 
-                    <!-- Активные заказы (5 колонок) -->
+                    <!-- Активные заказы с дедлайнами (5 колонок) -->
                     <div class="lg:col-span-5 studio-card p-6 flex flex-col justify-between gap-5">
                         <div>
                             <div class="flex items-center justify-between mb-5">
@@ -401,9 +417,7 @@
                                 <button onclick="switchSection('crm')" style="color: var(--accent-text);" class="text-sm font-semibold hover:underline cursor-pointer">Все →</button>
                             </div>
 
-                            <div id="command-active-orders" class="space-y-3">
-                                <!-- Рендерится JS -->
-                            </div>
+                            <div id="command-active-orders" class="space-y-3"></div>
                         </div>
 
                         <button onclick="openOrderModal()" class="w-full py-2.5 rounded-xl studio-subtle text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
@@ -446,13 +460,14 @@
 
                 <!-- Заказы -->
                 <div id="crm-view-orders" class="space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                         <input type="text" id="filter-order-search" oninput="renderCrmOrders()" placeholder="Поиск по клиенту или товару..." class="studio-input px-3.5 py-2.5">
 
                         <select id="filter-order-status" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
                             <option value="all">Все статусы</option>
                             <option value="lead">Переговоры</option>
                             <option value="progress">В работе</option>
+                            <option value="deposit50">Предоплата 50%</option>
                             <option value="review">На правках</option>
                             <option value="paid">Оплачен</option>
                         </select>
@@ -464,15 +479,19 @@
                             <option value="WB + Ozon">WB + Ozon</option>
                         </select>
 
+                        <select id="filter-order-deadline" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
+                            <option value="all">Все дедлайны</option>
+                            <option value="burning">🔥 Горящие (≤ 1 дня)</option>
+                            <option value="overdue">⚠️ Просрочены</option>
+                        </select>
+
                         <select id="filter-order-period" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
                             <option value="selected_month">Выбранный месяц</option>
                             <option value="all_time">За всё время</option>
                         </select>
                     </div>
 
-                    <div id="crm-orders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        <!-- Карточки заказов -->
-                    </div>
+                    <div id="crm-orders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
                 </div>
 
                 <!-- База клиентов -->
@@ -482,9 +501,7 @@
                         <input type="text" id="filter-clients-db-search" oninput="renderCrmClientsDb()" placeholder="Имя, контакт или ниша..." class="studio-input sm:w-72 px-3.5 py-2.5">
                     </div>
 
-                    <div id="crm-clients-db-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        <!-- Карточки клиентов -->
-                    </div>
+                    <div id="crm-clients-db-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
                 </div>
 
                 <!-- Услуги и прайс -->
@@ -508,13 +525,11 @@
 
                     <div class="lg:col-span-8 studio-card p-6">
                         <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Прайс-лист услуг</h3>
-                        <div id="services-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <!-- Список услуг -->
-                        </div>
+                        <div id="services-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
                     </div>
                 </div>
 
-                <!-- Источники заказов -->
+                <!-- Источники заказов (органические + платные из вложений) -->
                 <div id="crm-view-sources" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-4 studio-card p-6 h-fit">
                         <h3 id="source-form-title" style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новый источник</h3>
@@ -535,10 +550,17 @@
                         </form>
                     </div>
 
-                    <div class="lg:col-span-8 studio-card p-6">
-                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Список источников заказов</h3>
-                        <div id="sources-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                            <!-- Список источников -->
+                    <div class="lg:col-span-8 studio-card p-6 space-y-5">
+                        <div>
+                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-3">Каналы поиска клиентов</h3>
+                            <div id="sources-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+                        </div>
+                        <div style="border-color: var(--border-hairline);" class="pt-4 border-t">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 style="color: var(--text-primary);" class="font-display font-bold text-sm">Платные каналы из «Вложений»</h4>
+                                <button type="button" onclick="switchSection('vault')" style="color: var(--accent-text);" class="text-xs font-semibold hover:underline cursor-pointer">Управление вложениями →</button>
+                            </div>
+                            <div id="sources-paid-channels-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                         </div>
                     </div>
                 </div>
@@ -548,6 +570,29 @@
             <!-- РАЗДЕЛ 3: ОТЧЁТЫ ПО ДНЯМ И МЕСЯЦАМ                                     -->
             <!-- ===================================================================== -->
             <section id="section-reports" class="app-section hidden space-y-6">
+
+                <!-- Сквозные показатели базы: LTV клиентов + Концентрация и постоянники за выбранный месяц -->
+                <div class="studio-card p-6 space-y-6">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 style="color: var(--text-primary);" class="font-display font-bold text-lg">LTV и концентрация клиентов</h2>
+                            <p style="color: var(--text-muted);" class="text-xs mt-0.5">LTV считается по базе, а концентрация и постоянники — за выбранный месяц (<span id="conc-month-label">Ноябрь 2026</span>)</p>
+                        </div>
+                        <span id="ltv-base-summary-pill" style="background-color: var(--accent-soft); color: var(--accent-text);" class="px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                            Клиентов с оплатами: 0
+                        </span>
+                    </div>
+
+                    <div id="reports-ltv-overview-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                    <div style="border-color: var(--border-hairline);" class="pt-5 border-t space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm">LTV по источникам привлечения</h3>
+                            <span style="color: var(--text-muted);" class="text-xs">Выручка · Заказы · Срок жизни на 1 клиента</span>
+                        </div>
+                        <div id="reports-ltv-sources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+                    </div>
+                </div>
 
                 <!-- Сворачиваемый отчёт за месяц -->
                 <div class="studio-card p-6 space-y-6">
@@ -564,11 +609,9 @@
                     </div>
 
                     <div id="month-report-body" class="space-y-6">
-                        <div id="monthly-report-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
-                            <!-- Карточки сводки месяца -->
-                        </div>
+                        <div id="monthly-report-cards" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5"></div>
 
-                        <div style="border-color: var(--border-hairline);" class="pt-6 border-t grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <div style="border-color: var(--border-hairline);" class="pt-6 border-t grid grid-cols-1 lg:grid-cols-3 gap-7">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
                                     <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm">Источники заказов</h3>
@@ -576,21 +619,26 @@
                                         Настроить
                                     </button>
                                 </div>
-                                <div id="report-sources-breakdown" class="space-y-3">
-                                    <!-- Источники -->
-                                </div>
+                                <div id="report-sources-breakdown" class="space-y-3"></div>
                             </div>
+
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm">Выручка по услугам (за месяц)</h3>
+                                    <span style="color: var(--text-muted);" class="text-xs">% от выручки</span>
+                                </div>
+                                <div id="report-services-breakdown" class="space-y-3"></div>
+                            </div>
+
                             <div>
                                 <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm mb-4">Действия за месяц</h3>
-                                <div id="report-habits-breakdown" class="space-y-3">
-                                    <!-- Привычки -->
-                                </div>
+                                <div id="report-habits-breakdown" class="space-y-3"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Сворачиваемый отчёт по дням месяца (в обратном порядке дат) -->
+                <!-- Сворачиваемый отчёт по дням месяца -->
                 <div class="studio-card p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">По дням месяца</h3>
@@ -617,75 +665,128 @@
                                     <th class="py-3 px-3 text-right"></th>
                                 </tr>
                             </thead>
-                            <tbody id="daily-report-table-body" style="border-color: var(--border-hairline);" class="divide-y text-sm">
-                                <!-- Дни -->
-                            </tbody>
+                            <tbody id="daily-report-table-body" style="border-color: var(--border-hairline);" class="divide-y text-sm"></tbody>
                         </table>
                     </div>
                 </div>
             </section>
 
             <!-- ===================================================================== -->
-            <!-- РАЗДЕЛ 4: ВЛОЖЕНИЯ И ЗАМЕТКИ                                          -->
+            <!-- РАЗДЕЛ 4: ВЛОЖЕНИЯ (ROI & CAC) И ЗАМЕТКИ                              -->
             <!-- ===================================================================== -->
-            <section id="section-vault" class="app-section hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <section id="section-outreach" class="app-section hidden space-y-6"></section>
 
-                <!-- Вложения (6 колонок) -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="studio-card p-6">
-                        <h2 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новое вложение</h2>
-                        <form onsubmit="handleAddExpense(event)" class="space-y-3.5">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Название</label>
-                                    <input type="text" id="exp-title" required placeholder="Посев в ТГ селлеров" class="studio-input w-full px-3.5 py-2">
-                                </div>
-                                <div>
-                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Сумма (₽)</label>
-                                    <input type="number" id="exp-amount" required min="1" placeholder="2000" class="studio-input w-full px-3.5 py-2 font-mono-num">
-                                </div>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                <div>
-                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Категория</label>
-                                    <select id="exp-category" class="studio-input w-full px-3.5 py-2 cursor-pointer">
-                                        <option value="Реклама и трафик">Реклама и трафик</option>
-                                        <option value="Биржи и отклики">Биржи и отклики</option>
-                                        <option value="Нейросети и софт">Нейросети и софт</option>
-                                        <option value="Обучение">Обучение</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Дата</label>
-                                    <input type="date" id="exp-date" required class="studio-input w-full px-3.5 py-2">
-                                </div>
-                            </div>
-                            <div>
-                                <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Результат</label>
-                                <input type="text" id="exp-result" placeholder="Например: 3 заявки, 1 оплаченный заказ" class="studio-input w-full px-3.5 py-2">
-                            </div>
-                            <button type="submit" style="background-color: var(--danger);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
-                                Записать расход
-                            </button>
-                        </form>
-                    </div>
+        <section id="section-vault" class="app-section hidden space-y-6">
 
-                    <div class="studio-card p-6">
-                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Расходы за месяц</h3>
-                        <div id="vault-expenses-list" class="space-y-3">
-                            <!-- Расходы -->
+                <!-- Блок ROI и CAC по платным каналам поиска клиентов -->
+                <div class="studio-card p-6 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h2 style="color: var(--text-primary);" class="font-display font-bold text-lg">ROI и CAC платных каналов поиска</h2>
+                            <p style="color: var(--text-muted);" class="text-xs mt-0.5">Верхняя сводка — за выбранный месяц (<span id="vault-month-label">Ноябрь 2026</span>), карточки по каналам — накопительно за всё время. Нажмите на канал, чтобы посмотреть статистику по офферам</p>
                         </div>
+                        <span id="vault-roi-total-badge" style="background-color: var(--success-soft); color: var(--success);" class="px-3.5 py-1.5 rounded-full text-xs font-semibold font-mono-num">
+                            ROI за месяц: 0%
+                        </span>
                     </div>
+
+                    <div id="vault-roi-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+                    <div id="vault-roi-channels-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- Заметки (6 колонок) -->
-                <div class="lg:col-span-6 space-y-6">
-                    <div class="studio-card p-6">
-                        <h2 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новая заметка</h2>
-                        <div class="space-y-3.5">
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                                <input type="text" id="note-title" placeholder="Заголовок..." class="studio-input sm:col-span-2 px-3.5 py-2">
-                                <select id="note-tag" class="studio-input px-3 py-2 cursor-pointer">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Вложения (6 колонок) -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="studio-card p-6">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <h2 id="exp-form-title" style="color: var(--text-primary);" class="font-display font-bold text-base">Новое вложение в поиск / студию</h2>
+                                <button type="button" id="exp-cancel-edit-btn" onclick="resetExpenseForm()" class="hidden studio-subtle px-2.5 py-1 text-xs font-semibold cursor-pointer" style="color: var(--text-secondary);">
+                                    Отмена правки
+                                </button>
+                            </div>
+                            <form onsubmit="handleExpenseSubmit(event)" class="space-y-3.5">
+                                <input type="hidden" id="exp-edit-id">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Название</label>
+                                        <input type="text" id="exp-title" required placeholder="Посев в ТГ селлеров" class="studio-input w-full px-3.5 py-2">
+                                    </div>
+                                    <div>
+                                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Сумма (₽)</label>
+                                        <input type="number" id="exp-amount" required min="1" placeholder="2000" class="studio-input w-full px-3.5 py-2 font-mono-num">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Платный канал (для ROI & CAC)</label>
+                                        <input type="text" id="exp-channel" list="paid-channels-datalist" placeholder="Например: ТГ-посевы WB или Авито" class="studio-input w-full px-3.5 py-2">
+                                        <datalist id="paid-channels-datalist"></datalist>
+                                    </div>
+                                    <div>
+                                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Какой оффер использовался</label>
+                                        <input type="text" id="exp-offer" list="offers-datalist" placeholder="Например: Бесплатный разбор обложки" class="studio-input w-full px-3.5 py-2">
+                                        <datalist id="offers-datalist"></datalist>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div>
+                                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Категория</label>
+                                        <select id="exp-category" class="studio-input w-full px-3.5 py-2 cursor-pointer">
+                                            <option value="Платный поиск клиентов">Платный поиск клиентов</option>
+                                            <option value="Реклама и трафик">Реклама и трафик</option>
+                                            <option value="Биржи и отклики">Биржи и отклики</option>
+                                            <option value="Нейросети и софт">Нейросети и софт</option>
+                                            <option value="Обучение">Обучение</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Дата</label>
+                                        <input type="date" id="exp-date" required class="studio-input w-full px-3.5 py-2">
+                                    </div>
+                                </div>
+                                <div>
+                                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Результат / заметка</label>
+                                    <input type="text" id="exp-result" placeholder="Например: 3 заявки, 1 оплаченный заказ" class="studio-input w-full px-3.5 py-2">
+                                </div>
+                                <button type="submit" id="exp-submit-btn" style="background-color: var(--danger);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                    Записать вложение
+                                </button>
+                            </form>
+                        </div>
+
+                        <div class="studio-card p-6">
+                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Вложения за месяц</h3>
+                            <div id="vault-expenses-list" class="space-y-3"></div>
+                        </div>
+                    </div>
+
+                    <!-- Заметки (6 колонок) -->
+                    <div class="lg:col-span-6 space-y-6">
+                        <div class="studio-card p-6">
+                            <h2 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новая заметка</h2>
+                            <div class="space-y-3.5">
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <input type="text" id="note-title" placeholder="Заголовок..." class="studio-input sm:col-span-2 px-3.5 py-2">
+                                    <select id="note-tag" class="studio-input px-3 py-2 cursor-pointer">
+                                        <option value="#инфографика">#инфографика</option>
+                                        <option value="#типографика">#типографика</option>
+                                        <option value="#нейросети">#нейросети</option>
+                                        <option value="#рассылки">#рассылки</option>
+                                        <option value="#уроки">#уроки</option>
+                                    </select>
+                                </div>
+                                <textarea id="note-content" rows="3" placeholder="Приём из урока, шрифтовая пара, скрипт..." class="studio-input w-full p-3.5 resize-none"></textarea>
+                                <button onclick="handleAddNote()" style="background-color: var(--accent);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                    Сохранить заметку
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="studio-card p-6">
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Заметки</h3>
+                                <select id="filter-vault-tag" onchange="renderVault()" class="studio-input px-3 py-1.5 text-xs cursor-pointer">
+                                    <option value="all">Все теги</option>
                                     <option value="#инфографика">#инфографика</option>
                                     <option value="#типографика">#типографика</option>
                                     <option value="#нейросети">#нейросети</option>
@@ -693,27 +794,7 @@
                                     <option value="#уроки">#уроки</option>
                                 </select>
                             </div>
-                            <textarea id="note-content" rows="3" placeholder="Приём из урока, шрифтовая пара, скрипт..." class="studio-input w-full p-3.5 resize-none"></textarea>
-                            <button onclick="handleAddNote()" style="background-color: var(--accent);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
-                                Сохранить заметку
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="studio-card p-6">
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Заметки</h3>
-                            <select id="filter-vault-tag" onchange="renderVault()" class="studio-input px-3 py-1.5 text-xs cursor-pointer">
-                                <option value="all">Все теги</option>
-                                <option value="#инфографика">#инфографика</option>
-                                <option value="#типографика">#типографика</option>
-                                <option value="#нейросети">#нейросети</option>
-                                <option value="#рассылки">#рассылки</option>
-                                <option value="#уроки">#уроки</option>
-                            </select>
-                        </div>
-                        <div id="vault-notes-list" class="space-y-3">
-                            <!-- Заметки -->
+                            <div id="vault-notes-list" class="space-y-3"></div>
                         </div>
                     </div>
                 </div>
@@ -724,6 +805,20 @@
     <!-- ===================================================================== -->
     <!-- МОДАЛЬНЫЕ ОКНА                                                        -->
     <!-- ===================================================================== -->
+
+    <!-- МОДАЛКА 0: СТАТИСТИКА ОФФЕРОВ ПО КАНАЛУ -->
+    <div id="channel-offers-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+        <div class="studio-card max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <div style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Разбивка по офферам канала (за всё время)</div>
+                    <h3 id="channel-offers-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg mt-0.5">Канал</h3>
+                </div>
+                <button onclick="closeModal('channel-offers-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer text-base px-2 py-1">✕</button>
+            </div>
+            <div id="channel-offers-modal-body" class="space-y-3"></div>
+        </div>
+    </div>
 
     <!-- МОДАЛКА 1: ЗАКАЗ -->
     <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
@@ -774,31 +869,42 @@
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
                     <div>
                         <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Сумма (₽)</label>
                         <input type="number" id="order-amount" required min="0" class="studio-input w-full px-3.5 py-2 font-mono-num">
                     </div>
                     <div>
-                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Дата</label>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Дата заказа</label>
                         <input type="date" id="order-date" required class="studio-input w-full px-3.5 py-2">
+                    </div>
+                    <div>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">⏰ Дедлайн</label>
+                        <input type="date" id="order-deadline" class="studio-input w-full px-3.5 py-2">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div>
-                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Источник</label>
-                        <select id="order-source" class="studio-input w-full px-3.5 py-2 cursor-pointer"></select>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Источник (вкл. платные)</label>
+                        <select id="order-source" onchange="syncOrderOfferSuggestions()" class="studio-input w-full px-3.5 py-2 cursor-pointer"></select>
                     </div>
                     <div>
-                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Статус</label>
-                        <select id="order-status" class="studio-input w-full px-3.5 py-2 cursor-pointer">
-                            <option value="lead">Переговоры</option>
-                            <option value="progress">В работе</option>
-                            <option value="review">На правках</option>
-                            <option value="paid">Оплачен</option>
-                        </select>
+                        <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Оффер, с которого пришёл</label>
+                        <input type="text" id="order-offer" list="order-offers-datalist" placeholder="Например: Бесплатный разбор обложки" class="studio-input w-full px-3.5 py-2">
+                        <datalist id="order-offers-datalist"></datalist>
                     </div>
+                </div>
+
+                <div>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Этап / оплата</label>
+                    <select id="order-status" class="studio-input w-full px-3.5 py-2 cursor-pointer">
+                        <option value="lead">Переговоры</option>
+                        <option value="progress">В работе</option>
+                        <option value="deposit50">Предоплата 50% (в работе)</option>
+                        <option value="review">На правках</option>
+                        <option value="paid">Оплачен (100%)</option>
+                    </select>
                 </div>
 
                 <div>
@@ -866,7 +972,7 @@
                     <input type="number" id="goal-input-outreach" required min="0" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
                 </div>
                 <div>
-                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Уроки и практика (шт.)</label>
+                    <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Уроки, кейсы и практика (шт.)</label>
                     <input type="number" id="goal-input-lessons" required min="0" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
@@ -971,11 +1077,23 @@
         const ORDER_STATUS_META = {
             lead: { label: 'Переговоры', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-300' },
             progress: { label: 'В работе', badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-300' },
+            deposit50: { label: 'Предоплата 50%', badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' },
             review: { label: 'На правках', badge: 'bg-purple-500/15 text-purple-600 dark:text-purple-300' },
             paid: { label: 'Оплачен', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' }
         };
 
-        // ==================== ТЕМА (СВЕТЛАЯ ПО УМОЛЧАНИЮ + ТЁМНАЯ) ====================
+        function getReceivedAmount(order) {
+            const amt = Number(order.amount || 0);
+            if (order.status === 'paid') return amt;
+            if (order.status === 'deposit50') return Math.round(amt * 0.5);
+            return 0;
+        }
+
+        function getRemainingAmount(order) {
+            return Math.max(0, Number(order.amount || 0) - getReceivedAmount(order));
+        }
+
+        // ==================== ТЕМА ====================
         function applyTheme(theme) {
             const isDark = theme === 'dark';
             document.documentElement.classList.toggle('dark', isDark);
@@ -998,9 +1116,14 @@
             return local.toISOString().split('T')[0];
         }
 
+        function addDaysStr(ymd, deltaDays) {
+            const [y, m, d] = ymd.split('-').map(Number);
+            const dt = new Date(Date.UTC(y, m - 1, d + deltaDays));
+            return dt.toISOString().split('T')[0];
+        }
+
         const DEFAULT_SOURCES = [
             'Рассылка в ТГ',
-            'Реклама',
             'Биржа Kwork / FL',
             'Behance / Pinterest',
             'Повторный / Сарафанка'
@@ -1017,6 +1140,7 @@
             const day1 = `${monthKey}-03`;
             const day2 = `${monthKey}-10`;
             const day3 = `${monthKey}-16`;
+            const weekInfo = getWeekInfo(today);
 
             return {
                 sources: [...DEFAULT_SOURCES],
@@ -1034,8 +1158,12 @@
                     { id: 'hab_weekly_cases', title: 'Кейсы и посты в личный бренд', horizon: 'week', category: 'growth', dailyGoal: 3, unit: 'шт.', icon: '✨' },
                     { id: 'hab_monthly_outreach', title: 'Холодные касания селлеров за месяц', horizon: 'month', category: 'leadgen', dailyGoal: 150, unit: 'шт.', icon: '🚀' }
                 ],
-                weeklyLogs: {},
-                monthlyActionLogs: {},
+                weeklyLogs: {
+                    [weekInfo.key]: { hab_weekly_cases: 2 }
+                },
+                monthlyActionLogs: {
+                    [monthKey]: { hab_monthly_outreach: 85 }
+                },
                 monthlyGoals: {
                     [monthKey]: { money: 80000, outreach: 250, lessons: 30 },
                     [prevMonthKey]: { money: 50000, outreach: 200, lessons: 25 }
@@ -1060,7 +1188,7 @@
                         name: 'Дмитрий (Автотовары «ProDrive»)',
                         contact: '+7 916 555-32-10',
                         niche: 'Автоаксессуары',
-                        notes: 'Пришёл с рассылки в ТГ, планирует завести ещё 4 артикула.'
+                        notes: 'Пришёл с платного посева в ТГ, планирует завести ещё 4 артикула.'
                     }
                 ],
                 orders: [
@@ -1071,7 +1199,9 @@
                         marketplace: 'Wildberries',
                         amount: 6500,
                         date: day1,
+                        deadline: day1,
                         source: 'Рассылка в ТГ',
+                        offer: 'Бесплатный разбор обложки за отзыв',
                         status: 'paid',
                         notes: 'Протеин шоколадный 900г. Сделали инфографику с таблицей БЖУ.'
                     },
@@ -1082,7 +1212,9 @@
                         marketplace: 'Ozon',
                         amount: 8500,
                         date: day2,
+                        deadline: day2,
                         source: 'Behance / Pinterest',
+                        offer: '',
                         status: 'paid',
                         notes: 'Набор сывороток для лица. Сделали 10 слайдов + адаптацию под WB.'
                     },
@@ -1093,7 +1225,9 @@
                         marketplace: 'Wildberries',
                         amount: 5000,
                         date: today,
+                        deadline: addDaysStr(today, 4),
                         source: 'Повторный / Сарафанка',
+                        offer: '',
                         status: 'paid',
                         notes: 'Повторный заказ от Максима на рич-контент для витамина D3.'
                     },
@@ -1104,9 +1238,11 @@
                         marketplace: 'WB + Ozon',
                         amount: 7200,
                         date: today,
-                        source: 'Реклама',
-                        status: 'progress',
-                        notes: 'Видеорегистратор 4K. Готова обложка, верстаю слайды с характеристиками.'
+                        deadline: addDaysStr(today, 1),
+                        source: 'ТГ-посевы WB',
+                        offer: 'Бесплатный разбор обложки за отзыв',
+                        status: 'deposit50',
+                        notes: 'Видеорегистратор 4K. Внесена предоплата 50% (3 600 ₽), сдавать завтра.'
                     },
                     {
                         id: 'ord_prev_1',
@@ -1115,7 +1251,9 @@
                         marketplace: 'Wildberries',
                         amount: 6500,
                         date: `${prevMonthKey}-14`,
+                        deadline: `${prevMonthKey}-17`,
                         source: 'Биржа Kwork / FL',
+                        offer: '',
                         status: 'paid',
                         notes: 'Первый тестовый заказ от Алины в прошлом месяце.'
                     }
@@ -1123,15 +1261,19 @@
                 expenses: [
                     {
                         id: 'exp_1',
-                        title: 'Реклама в чате селлеров WB',
+                        title: 'Посев в чате селлеров WB',
+                        channel: 'ТГ-посевы WB',
+                        offer: 'Бесплатный разбор обложки за отзыв',
                         amount: 1800,
-                        category: 'Реклама и трафик',
+                        category: 'Платный поиск клиентов',
                         date: day2,
-                        result: 'Пришло 4 лида, 1 заказ на 7 200 ₽'
+                        result: 'Пришёл клиент Дмитрий, заказ на 7 200 ₽'
                     },
                     {
                         id: 'exp_2',
                         title: 'Подписка на нейросеть для генерации студийных фонов',
+                        channel: '',
+                        offer: '',
                         amount: 1100,
                         category: 'Нейросети и софт',
                         date: day1,
@@ -1139,10 +1281,10 @@
                     }
                 ],
                 dailyLogs: {
-                    [day1]: { hab_outreach: 10, hab_lessons: 2, hab_portfolio: 2 },
-                    [day2]: { hab_outreach: 12, hab_lessons: 1, hab_portfolio: 3 },
-                    [day3]: { hab_outreach: 8, hab_lessons: 2, hab_portfolio: 1 },
-                    [today]: { hab_outreach: 7, hab_lessons: 2, hab_portfolio: 2 }
+                    [day1]: { hab_outreach: 10, hab_lessons: 2 },
+                    [day2]: { hab_outreach: 12, hab_lessons: 1 },
+                    [day3]: { hab_outreach: 8, hab_lessons: 2 },
+                    [today]: { hab_outreach: 7, hab_lessons: 2 }
                 },
                 notes: [
                     {
@@ -1185,6 +1327,20 @@
                     category: h.category === 'portfolio' ? 'growth' : (h.category || 'leadgen')
                 }))
                 : base.habits;
+            merged.orders = Array.isArray(merged.orders)
+                ? merged.orders.map(o => ({
+                    ...o,
+                    deadline: o.deadline || o.date || getTodayStr(),
+                    offer: o.offer || ''
+                }))
+                : base.orders;
+            merged.expenses = Array.isArray(merged.expenses)
+                ? merged.expenses.map(e => ({
+                    ...e,
+                    channel: e.channel || '',
+                    offer: e.offer || ''
+                }))
+                : base.expenses;
             merged.weeklyLogs = merged.weeklyLogs && typeof merged.weeklyLogs === 'object' ? merged.weeklyLogs : {};
             merged.monthlyActionLogs = merged.monthlyActionLogs && typeof merged.monthlyActionLogs === 'object' ? merged.monthlyActionLogs : {};
             return merged;
@@ -1205,6 +1361,98 @@
             } catch (e) {
                 showToast('Ошибка сохранения в localStorage', 'error');
             }
+        }
+
+        // ==================== ПЛАТНЫЕ КАНАЛЫ (ИЗ ВЛОЖЕНИЙ) + ВСЕ ИСТОЧНИКИ ====================
+        function getPaidChannels() {
+            const set = new Set();
+            state.expenses.forEach(e => {
+                if (e.channel && e.channel.trim()) {
+                    set.add(e.channel.trim());
+                }
+            });
+            return Array.from(set);
+        }
+
+        function getAllSelectableSources() {
+            const combined = [...state.sources];
+            getPaidChannels().forEach(ch => {
+                if (!combined.includes(ch)) combined.push(ch);
+            });
+            return combined;
+        }
+
+        // ==================== ДЕДЛАЙНЫ И ЦВЕТОВАЯ ПОДСВЕТКА ====================
+        function getDeadlineMeta(deadlineStr, status) {
+            if (!deadlineStr) return null;
+            if (status === 'paid') {
+                return { label: `Сдано до ${formatDayShort(deadlineStr)}`, tone: 'neutral', daysLeft: 999 };
+            }
+            const today = getTodayStr();
+            const [ty, tm, td] = today.split('-').map(Number);
+            const [dy, dm, dd] = deadlineStr.split('-').map(Number);
+            const tUtc = Date.UTC(ty, tm - 1, td);
+            const dUtc = Date.UTC(dy, dm - 1, dd);
+            const diffDays = Math.round((dUtc - tUtc) / 86400000);
+
+            if (diffDays < 0) {
+                return {
+                    label: `Просрочен на ${Math.abs(diffDays)} дн. (${formatDayShort(deadlineStr)})`,
+                    tone: 'overdue',
+                    daysLeft: diffDays
+                };
+            }
+            if (diffDays === 0) {
+                return {
+                    label: `Дедлайн сегодня (${formatDayShort(deadlineStr)})`,
+                    tone: 'burning',
+                    daysLeft: 0
+                };
+            }
+            if (diffDays === 1) {
+                return {
+                    label: `Сдавать завтра (${formatDayShort(deadlineStr)})`,
+                    tone: 'burning',
+                    daysLeft: 1
+                };
+            }
+            if (diffDays <= 2) {
+                return {
+                    label: `Осталось ${diffDays} дн. (${formatDayShort(deadlineStr)})`,
+                    tone: 'soon',
+                    daysLeft: diffDays
+                };
+            }
+            return {
+                label: `В запасе ${diffDays} дн. (${formatDayShort(deadlineStr)})`,
+                tone: 'safe',
+                daysLeft: diffDays
+            };
+        }
+
+        function getDeadlineCardStyle(meta) {
+            if (!meta || meta.tone === 'neutral') return '';
+            if (meta.tone === 'overdue') {
+                return 'border-color: rgba(220, 38, 38, 0.55); box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.18);';
+            }
+            if (meta.tone === 'burning' || meta.tone === 'soon') {
+                return 'border-color: rgba(217, 119, 6, 0.55); box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.16);';
+            }
+            return 'border-color: rgba(5, 150, 105, 0.45);';
+        }
+
+        function getDeadlineBadgeHtml(meta) {
+            if (!meta) return '';
+            if (meta.tone === 'overdue') {
+                return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">⚠️ ${escapeHtml(meta.label)}</span>`;
+            }
+            if (meta.tone === 'burning' || meta.tone === 'soon') {
+                return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">🔥 ${escapeHtml(meta.label)}</span>`;
+            }
+            if (meta.tone === 'safe') {
+                return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">🟢 ${escapeHtml(meta.label)}</span>`;
+            }
+            return `<span style="color: var(--text-muted);" class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full studio-subtle">📅 ${escapeHtml(meta.label)}</span>`;
         }
 
         // ==================== УВЕДОМЛЕНИЯ ====================
@@ -1234,11 +1482,13 @@
         }
 
         function formatDayRu(ymd) {
+            if (!ymd) return '—';
             const [y, m, d] = ymd.split('-');
             return `${parseInt(d, 10)} ${MONTHS_GENITIVE[parseInt(m, 10) - 1]} ${y}`;
         }
 
         function formatDayShort(ymd) {
+            if (!ymd) return '—';
             if (ymd === getTodayStr()) return 'сегодня';
             const [, m, d] = ymd.split('-');
             return `${d}.${m}`;
@@ -1249,7 +1499,6 @@
             return new Date(y, m, 0).getDate();
         }
 
-        // Возвращает ключ недели вида "2026-W47" и границы понедельник..воскресенье
         function getWeekInfo(ymd) {
             const [y, m, d] = ymd.split('-').map(Number);
             const date = new Date(Date.UTC(y, m - 1, d));
@@ -1283,9 +1532,10 @@
 
             const titles = {
                 command: ['Обзор и фокус', 'Рейтинг, цель месяца и задачи на день'],
-                crm: ['Заказы и клиенты', 'Карточки WB и Ozon, база клиентов и услуги'],
-                reports: ['Отчёты', 'Итоги месяца и детализация по дням'],
-                vault: ['Вложения и заметки', 'Расходы на продвижение и база знаний']
+                crm: ['Заказы и клиенты', 'Карточки WB и Ozon, дедлайны, предоплаты и база клиентов'],
+                reports: ['Отчёты', 'Итоги месяца, услуги, LTV и детализация по дням'],
+                vault: ['Вложения и заметки', 'ROI и CAC платных каналов, расходы и база знаний'],
+                outreach: ['Рассылки', 'Офферы × чаты: ответы, тёплые лиды и заказы']
             };
 
             document.getElementById('header-section-title').textContent = titles[sec][0];
@@ -1311,7 +1561,6 @@
             const [y, m] = selectedMonth.split('-').map(Number);
             const d = new Date(y, m - 1 + delta, 1);
             selectedMonth = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            // Синхронизируем выбранный день с новым месяцем
             if (!selectedDay.startsWith(selectedMonth)) {
                 const today = getTodayStr();
                 selectedDay = today.startsWith(selectedMonth) ? today : `${selectedMonth}-01`;
@@ -1320,9 +1569,8 @@
         }
 
         function shiftSelectedDay(delta) {
-            const d = new Date(selectedDay);
-            d.setDate(d.getDate() + delta);
-            selectedDay = d.toISOString().split('T')[0];
+            const nextDay = addDaysStr(selectedDay, delta);
+            selectedDay = nextDay;
             selectedMonth = selectedDay.slice(0, 7);
             renderAll();
         }
@@ -1361,12 +1609,30 @@
             return (state.monthlyActionLogs[mKey] && state.monthlyActionLogs[mKey][habit.id]) || 0;
         }
 
-        /**
-         * Расчёт рейтинга за конкретный день (0..100 баллов):
-         * - 45% Выручка
-         * - 35% Привлечение клиентов
-         * - 20% Знание и личный бренд
-         */
+        function getWeeklyLogsSumForMonth(ym) {
+            const daysInM = getDaysInMonth(ym);
+            const seenWeeks = new Set();
+            for (let d = 1; d <= daysInM; d++) {
+                const dayStr = `${ym}-${String(d).padStart(2, '0')}`;
+                seenWeeks.add(getWeekInfo(dayStr).key);
+            }
+
+            let leadSum = 0;
+            let growthSum = 0;
+            const weekHabits = state.habits.filter(h => h.horizon === 'week');
+
+            seenWeeks.forEach(wKey => {
+                const wLog = state.weeklyLogs[wKey] || {};
+                weekHabits.forEach(h => {
+                    const val = Number(wLog[h.id] || 0);
+                    if (h.category === 'leadgen') leadSum += val;
+                    else growthSum += val;
+                });
+            });
+
+            return { leadSum, growthSum };
+        }
+
         function calculateDayRating(dayStr) {
             const ym = dayStr.slice(0, 7);
             const goal = getMonthGoal(ym);
@@ -1374,11 +1640,10 @@
             const dailyMoneyTarget = Math.max(1000, goal.money / daysInMonth);
 
             const dayOrders = state.orders.filter(o => o.date === dayStr);
-            const dayPaid = dayOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
-            const dayNewPipeline = dayOrders.filter(o => o.status !== 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
-            const effectiveDayMoney = dayPaid + dayNewPipeline * 0.5;
-            const moneyRatio = Math.min(1, effectiveDayMoney / dailyMoneyTarget);
-            const moneyScore = moneyRatio * 45;
+            const dayReceived = dayOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
+            const dayUnpaidPipeline = dayOrders.reduce((s, o) => s + getRemainingAmount(o), 0);
+            const effectiveDayMoney = dayReceived + dayUnpaidPipeline * 0.35;
+            const moneyScore = Math.min(1, effectiveDayMoney / dailyMoneyTarget) * 45;
 
             const dayHabits = state.habits.filter(h => (h.horizon || 'day') === 'day');
             const leadHabits = dayHabits.filter(h => h.category === 'leadgen');
@@ -1409,14 +1674,12 @@
         function calculateMonthRating(ym) {
             const goal = getMonthGoal(ym);
             const monthOrders = state.orders.filter(o => o.date.startsWith(ym));
-            const paidSum = monthOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
-            const pipelineSum = monthOrders.filter(o => o.status !== 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const receivedSum = monthOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
+            const remainingSum = monthOrders.reduce((s, o) => s + getRemainingAmount(o), 0);
 
-            // 1. Выручка (45%)
-            const moneyProgress = Math.min(1, (paidSum + pipelineSum * 0.4) / Math.max(1, goal.money));
+            const moneyProgress = Math.min(1, (receivedSum + remainingSum * 0.35) / Math.max(1, goal.money));
             const moneyPts = moneyProgress * 45;
 
-            // 2. Привлечение клиентов (35%) и 3. Знание и личный бренд (20%)
             let totalOutreach = 0;
             let totalLessonsAndPortfolio = 0;
 
@@ -1430,6 +1693,10 @@
                     });
                 }
             });
+
+            const weeklyMonth = getWeeklyLogsSumForMonth(ym);
+            totalOutreach += weeklyMonth.leadSum;
+            totalLessonsAndPortfolio += weeklyMonth.growthSum;
 
             if (state.monthlyActionLogs[ym]) {
                 state.habits.forEach(h => {
@@ -1461,7 +1728,9 @@
                 leadPts: Math.round(leadPts),
                 growthPts: Math.round(growthPts),
                 totalOutreach,
-                totalLessonsAndPortfolio
+                totalLessonsAndPortfolio,
+                weeklyGrowthSum: weeklyMonth.growthSum,
+                weeklyLeadSum: weeklyMonth.leadSum
             };
         }
 
@@ -1470,31 +1739,48 @@
             renderCommandCenter();
         }
 
+        // ==================== КАЛЬКУЛЯТОР ДЕКОМПОЗИЦИИ ====================
+        function renderDecompositionCalculator() {
+            const goal = getMonthGoal(selectedMonth);
+            const monthOrders = state.orders.filter(o => o.date.startsWith(selectedMonth));
+            const receivedSum = monthOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
+            const moneyLeft = Math.max(0, goal.money - receivedSum);
+
+            const checkInput = document.getElementById('decomp-avg-check');
+            if (checkInput && !checkInput.dataset.touched) {
+                const defaultCheck = monthOrders.length > 0
+                    ? Math.round(monthOrders.reduce((s, o) => s + Number(o.amount || 0), 0) / monthOrders.length)
+                    : 6500;
+                checkInput.value = defaultCheck;
+            }
+
+            const avgCheck = Math.max(500, Number(checkInput?.value || 6500));
+            const convPct = Math.max(0.1, Number(document.getElementById('decomp-conv-pct')?.value || 2));
+            const workDays = Math.max(1, Number(document.getElementById('decomp-work-days')?.value || 22));
+
+            const ordersNeeded = Math.ceil(moneyLeft / avgCheck);
+            const touchesNeeded = Math.ceil(ordersNeeded / (convPct / 100));
+            const touchesPerWorkDay = Math.ceil(touchesNeeded / workDays);
+
+            const hintEl = document.getElementById('decomp-conv-hint');
+            if (hintEl) hintEl.textContent = `Нужно заказов: ${ordersNeeded} шт. · Касаний всего: ${touchesNeeded}`;
+
+            const summaryEl = document.getElementById('decomp-summary-line');
+            if (summaryEl) {
+                summaryEl.innerHTML = moneyLeft === 0
+                    ? `<span style="color: var(--success); font-weight: 600;">Цель месяца уже закрыта по деньгам!</span>`
+                    : `<span>При чеке <strong>${formatRub(avgCheck)}</strong> и конверсии <strong>${convPct}%</strong> нужно делать ≈ <strong style="color: var(--accent-text);">${touchesPerWorkDay} касаний / раб. день</strong> (${workDays} дн.).</span>`;
+            }
+        }
+
         // ==================== РЕНДЕР: КОМАНДНЫЙ ЦЕНТР ====================
         function renderCommandCenter() {
             const goal = getMonthGoal(selectedMonth);
             const dayRating = calculateDayRating(selectedDay);
             const monthRating = calculateMonthRating(selectedMonth);
-
-            // Темп недели в сайдбаре
             const weekInfo = getWeekInfo(selectedDay);
-            const weekHabits = state.habits.filter(h => h.horizon === 'week');
-            const wLog = state.weeklyLogs[weekInfo.key] || {};
-            let wDone = 0;
-            let wTarget = 0;
-            weekHabits.forEach(h => {
-                wDone += Math.min(h.dailyGoal, wLog[h.id] || 0);
-                wTarget += h.dailyGoal;
-            });
-            const weekPct = wTarget > 0 ? Math.min(100, Math.round((wDone / wTarget) * 100)) : 0;
-            const sbPct = document.getElementById('sidebar-week-pct');
-            const sbBar = document.getElementById('sidebar-week-bar');
-            const sbLbl = document.getElementById('sidebar-week-label');
-            if (sbPct) sbPct.textContent = `${weekPct}%`;
-            if (sbBar) sbBar.style.width = `${weekPct}%`;
-            if (sbLbl) sbLbl.textContent = weekHabits.length > 0 ? `${weekInfo.label} · ${wDone}/${wTarget}` : `${weekInfo.label}`;
+            const today = getTodayStr();
 
-            // Обновление рейтинга
             document.getElementById('hero-day-short').textContent = formatDayShort(selectedDay);
             document.getElementById('hero-day-score').textContent = dayRating.total;
             document.getElementById('hero-day-bar').style.width = `${dayRating.total}%`;
@@ -1503,7 +1789,6 @@
             document.getElementById('hero-month-bar').style.width = `${monthRating.total}%`;
             document.getElementById('hero-grade-badge').textContent = monthRating.grade;
 
-            // Три главных направления
             const moneyPctShare = Math.min(100, Math.round((monthRating.moneyPts / 45) * 100));
             const leadPctShare = Math.min(100, Math.round((monthRating.leadPts / 35) * 100));
             const growthPctShare = Math.min(100, Math.round((monthRating.growthPts / 20) * 100));
@@ -1511,7 +1796,7 @@
             document.getElementById('rating-breakdown-bars').innerHTML = `
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">
-                        <span>Выручка (45%)</span>
+                        <span>Выручка и предоплаты (45%)</span>
                         <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.moneyPts} / 45</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
@@ -1529,7 +1814,7 @@
                 </div>
                 <div class="space-y-1">
                     <div class="flex items-center justify-between">
-                        <span>Знание и личный бренд (20%)</span>
+                        <span>Знание, кейсы и бренд (20%)</span>
                         <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.growthPts} / 20</span>
                     </div>
                     <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
@@ -1538,36 +1823,55 @@
                 </div>
             `;
 
-            // Финансы и цель месяца
             const monthOrders = state.orders.filter(o => o.date.startsWith(selectedMonth));
-            const paidSum = monthOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const receivedSum = monthOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
+            const moneyPct = Math.min(100, Math.round((receivedSum / Math.max(1, goal.money)) * 100));
 
             document.getElementById('goal-card-title').textContent = formatMonthTitle(selectedMonth);
-            document.getElementById('goal-money-current').textContent = formatRub(paidSum);
+            document.getElementById('goal-money-current').textContent = formatRub(receivedSum);
             document.getElementById('goal-money-target').textContent = `из ${formatRub(goal.money)}`;
-            const moneyPct = Math.min(100, Math.round((paidSum / Math.max(1, goal.money)) * 100));
             document.getElementById('goal-money-pct').textContent = `${moneyPct}%`;
             document.getElementById('goal-money-bar').style.width = `${moneyPct}%`;
-            document.getElementById('goal-ring-sub').textContent = `${formatRub(paidSum)} / ${formatRub(goal.money)}`;
+
             const ringEl = document.getElementById('goal-ring-circle');
+            const ringSubEl = document.getElementById('goal-ring-sub');
             if (ringEl) {
                 const circumference = 2 * Math.PI * 26;
-                ringEl.style.strokeDasharray = `${circumference}`;
-                ringEl.style.strokeDashoffset = `${circumference - (circumference * moneyPct) / 100}`;
+                ringEl.style.strokeDashoffset = circumference * (1 - moneyPct / 100);
+            }
+            if (ringSubEl) {
+                ringSubEl.textContent = `${Math.round(receivedSum / 1000)}к / ${Math.round(goal.money / 1000)}к ₽`;
             }
 
-            // Динамический расчёт оставшегося дневного плана
-            const today = getTodayStr();
             const daysTotal = getDaysInMonth(selectedMonth);
             let daysRemaining = daysTotal;
+            let daysElapsed = daysTotal;
             if (selectedMonth === today.slice(0, 7)) {
                 const curDayNum = parseInt(today.split('-')[2], 10);
                 daysRemaining = Math.max(1, daysTotal - curDayNum + 1);
+                daysElapsed = Math.max(1, curDayNum);
             } else if (selectedMonth < today.slice(0, 7)) {
                 daysRemaining = 0;
+                daysElapsed = daysTotal;
+            } else {
+                daysElapsed = 1;
             }
 
-            const moneyLeft = Math.max(0, goal.money - paidSum);
+            const remainingPipelineSum = monthOrders.reduce((s, o) => s + getRemainingAmount(o), 0);
+            const runRateForecast = selectedMonth < today.slice(0, 7)
+                ? receivedSum
+                : Math.round((receivedSum / daysElapsed) * daysTotal + remainingPipelineSum * 0.75);
+            const forecastPct = Math.round((runRateForecast / Math.max(1, goal.money)) * 100);
+            const forecastEl = document.getElementById('goal-month-forecast');
+            const forecastBadgeEl = document.getElementById('goal-forecast-badge');
+            if (forecastEl) forecastEl.textContent = formatRub(runRateForecast);
+            if (forecastBadgeEl) {
+                forecastBadgeEl.textContent = `${forecastPct}% от цели`;
+                forecastBadgeEl.style.backgroundColor = forecastPct >= 100 ? 'var(--success-soft)' : 'var(--accent-soft)';
+                forecastBadgeEl.style.color = forecastPct >= 100 ? 'var(--success)' : 'var(--accent-text)';
+            }
+
+            const moneyLeft = Math.max(0, goal.money - receivedSum);
             const dailyMoneyNeed = daysRemaining > 0 ? Math.ceil(moneyLeft / daysRemaining) : moneyLeft;
             const avgOrderPrice = monthOrders.length > 0
                 ? Math.round(monthOrders.reduce((s, o) => s + Number(o.amount || 0), 0) / monthOrders.length)
@@ -1584,7 +1888,8 @@
             document.getElementById('plan-daily-outreach').textContent = `${dailyOutreachNeed} шт.`;
             document.getElementById('plan-outreach-status').textContent = `${monthRating.totalOutreach} из ${goal.outreach} за месяц`;
 
-            // Вкладки горизонта действий: День / Неделя / Месяц
+            renderDecompositionCalculator();
+
             ['day', 'week', 'month'].forEach(hKey => {
                 const btn = document.getElementById(`horizon-tab-${hKey}`);
                 if (!btn) return;
@@ -1647,23 +1952,30 @@
                 }).join('');
             }
 
-            // Активные заказы
-            const activeOrders = state.orders.filter(o => o.status !== 'paid').slice(0, 4);
+            const activeOrders = state.orders
+                .filter(o => o.status !== 'paid')
+                .sort((a, b) => (a.deadline || '9999-12-31').localeCompare(b.deadline || '9999-12-31'))
+                .slice(0, 4);
+
             const activeBox = document.getElementById('command-active-orders');
             if (activeOrders.length === 0) {
                 activeBox.innerHTML = `<div style="color: var(--text-muted);" class="text-sm py-8 text-center studio-subtle">Нет заказов в работе</div>`;
             } else {
                 activeBox.innerHTML = activeOrders.map(o => {
                     const client = state.clients.find(c => c.id === o.clientId);
-                    const st = ORDER_STATUS_META[o.status];
+                    const st = ORDER_STATUS_META[o.status] || ORDER_STATUS_META.progress;
+                    const dlMeta = getDeadlineMeta(o.deadline, o.status);
+                    const received = getReceivedAmount(o);
                     return `
-                        <div class="studio-subtle p-4 flex items-center justify-between gap-3">
+                        <div style="${getDeadlineCardStyle(dlMeta)}" class="studio-subtle p-4 flex items-center justify-between gap-3">
                             <div class="min-w-0">
                                 <div style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(client ? client.name : 'Клиент')}</div>
                                 <div style="color: var(--text-muted);" class="text-xs truncate mt-0.5">${escapeHtml(o.serviceName)} · ${escapeHtml(o.marketplace)}</div>
+                                <div class="mt-1.5">${getDeadlineBadgeHtml(dlMeta)}</div>
                             </div>
                             <div class="text-right shrink-0">
                                 <div style="color: var(--text-primary);" class="font-mono-num font-bold text-sm">${formatRub(o.amount)}</div>
+                                ${received > 0 && o.status !== 'paid' ? `<div style="color: var(--success);" class="text-[11px] font-mono-num mt-0.5">На счёте: ${formatRub(received)}</div>` : ''}
                                 <span class="inline-block mt-1 text-xs font-medium px-2.5 py-0.5 rounded-full ${st.badge}">${st.label}</span>
                             </div>
                         </div>
@@ -1820,26 +2132,44 @@
             renderSourcesManager();
         }
 
-        // Управление источниками заказов (добавление, редактирование, удаление)
         function renderSourcesManager() {
             const list = document.getElementById('sources-manager-list');
-            if (!list) return;
-            list.innerHTML = state.sources.map(src => {
-                const ordersCount = state.orders.filter(o => o.source === src).length;
-                const encoded = encodeURIComponent(src);
-                return `
-                    <div class="studio-subtle p-4 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(src)}</div>
-                            <div style="color: var(--text-muted);" class="text-xs mt-0.5">Заказов: ${ordersCount}</div>
+            if (list) {
+                list.innerHTML = state.sources.map(src => {
+                    const ordersCount = state.orders.filter(o => o.source === src).length;
+                    const encoded = encodeURIComponent(src);
+                    return `
+                        <div class="studio-subtle p-4 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(src)}</div>
+                                <div style="color: var(--text-muted);" class="text-xs mt-0.5">Заказов: ${ordersCount}</div>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button type="button" onclick="startEditSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Переименовать">✏️</button>
+                                <button type="button" onclick="deleteSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            <button type="button" onclick="startEditSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Переименовать">✏️</button>
-                            <button type="button" onclick="deleteSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+                    `;
+                }).join('');
+            }
+
+            const paidList = document.getElementById('sources-paid-channels-list');
+            if (paidList) {
+                const paidChannels = getPaidChannels();
+                if (paidChannels.length === 0) {
+                    paidList.innerHTML = `<div style="color: var(--text-muted);" class="text-xs py-2">Укажите «Платный канал» при добавлении вложения, и он появится здесь и в списке источников заказа.</div>`;
+                } else {
+                    paidList.innerHTML = paidChannels.map(ch => {
+                        const ordersCount = state.orders.filter(o => o.source === ch).length;
+                        return `
+                            <div class="studio-subtle p-3.5 flex items-center justify-between gap-2">
+                                <span style="color: var(--text-primary);" class="text-xs font-semibold truncate">💳 ${escapeHtml(ch)}</span>
+                                <span style="background-color: var(--accent-soft); color: var(--accent-text);" class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-full shrink-0">${ordersCount} зак.</span>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
         }
 
         function startEditSource(name) {
@@ -1906,46 +2236,68 @@
             const search = (document.getElementById('filter-order-search')?.value || '').toLowerCase();
             const statusF = document.getElementById('filter-order-status')?.value || 'all';
             const mpF = document.getElementById('filter-order-mp')?.value || 'all';
+            const dlF = document.getElementById('filter-order-deadline')?.value || 'all';
             const periodF = document.getElementById('filter-order-period')?.value || 'selected_month';
 
             const filtered = state.orders.filter(o => {
                 const client = state.clients.find(c => c.id === o.clientId);
                 const clientName = client ? client.name.toLowerCase() : '';
-                const matchSearch = clientName.includes(search) || o.serviceName.toLowerCase().includes(search) || (o.notes || '').toLowerCase().includes(search);
+                const matchSearch = clientName.includes(search) || o.serviceName.toLowerCase().includes(search) || (o.notes || '').toLowerCase().includes(search) || (o.offer || '').toLowerCase().includes(search);
                 const matchStatus = statusF === 'all' || o.status === statusF;
                 const matchMp = mpF === 'all' || o.marketplace === mpF;
                 const matchPeriod = periodF === 'all_time' || o.date.startsWith(selectedMonth);
-                return matchSearch && matchStatus && matchMp && matchPeriod;
+
+                const dlMeta = getDeadlineMeta(o.deadline, o.status);
+                let matchDl = true;
+                if (dlF === 'burning') matchDl = Boolean(dlMeta && (dlMeta.tone === 'burning' || dlMeta.tone === 'soon'));
+                if (dlF === 'overdue') matchDl = Boolean(dlMeta && dlMeta.tone === 'overdue');
+
+                return matchSearch && matchStatus && matchMp && matchPeriod && matchDl;
             });
 
             const grid = document.getElementById('crm-orders-grid');
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-obsidian-800 rounded-2xl p-8 text-center border border-obsidian-700 text-xs text-slate-400">Заказов по выбранным фильтрам пока нет.</div>`;
+                grid.innerHTML = `<div style="color: var(--text-muted);" class="col-span-full studio-card p-8 text-center text-sm">Заказов по выбранным фильтрам пока нет.</div>`;
                 return;
             }
 
             grid.innerHTML = filtered.map(o => {
                 const client = state.clients.find(c => c.id === o.clientId);
-                const st = ORDER_STATUS_META[o.status];
+                const st = ORDER_STATUS_META[o.status] || ORDER_STATUS_META.progress;
+                const dlMeta = getDeadlineMeta(o.deadline, o.status);
+                const received = getReceivedAmount(o);
+                const remaining = getRemainingAmount(o);
+
                 return `
-                    <div class="studio-card p-5 flex flex-col justify-between gap-4">
+                    <div style="${getDeadlineCardStyle(dlMeta)}" class="studio-card p-5 flex flex-col justify-between gap-4">
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-2 flex-wrap">
                                     <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${st.badge}">${st.label}</span>
                                     <span style="color: var(--text-muted);" class="text-xs font-medium">${escapeHtml(o.marketplace)}</span>
                                 </div>
                                 <span style="color: var(--text-primary);" class="font-mono-num font-bold text-base">${formatRub(o.amount)}</span>
                             </div>
 
-                            <h4 style="color: var(--text-primary);" class="font-display font-bold text-base mt-3.5">${escapeHtml(o.serviceName)}</h4>
+                            ${received > 0 || remaining > 0 ? `
+                                <div class="mt-2 flex items-center justify-between text-xs font-mono-num studio-subtle px-3 py-1.5">
+                                    <span style="color: var(--success);">Получено: ${formatRub(received)}</span>
+                                    <span style="color: var(--text-muted);">Остаток: ${formatRub(remaining)}</span>
+                                </div>
+                            ` : ''}
+
+                            <h4 style="color: var(--text-primary);" class="font-display font-bold text-base mt-3">${escapeHtml(o.serviceName)}</h4>
                             <div style="color: var(--text-secondary);" class="text-sm font-medium mt-1">
                                 ${escapeHtml(client ? client.name : 'Клиент')}
                                 ${client && client.contact ? `<span style="color: var(--text-muted);" class="font-normal">· ${escapeHtml(client.contact)}</span>` : ''}
                             </div>
 
+                            <div class="mt-2.5 flex flex-wrap items-center gap-2">
+                                ${getDeadlineBadgeHtml(dlMeta)}
+                            </div>
+
                             <div style="color: var(--text-muted);" class="text-xs mt-2">
-                                ${formatDayRu(o.date)} · ${escapeHtml(o.source)}
+                                Создан: ${formatDayRu(o.date)} · ${escapeHtml(o.source)}${o.offer ? ` · <span style="color: var(--accent-text); font-weight: 600;">Оффер: ${escapeHtml(o.offer)}</span>` : ''}
                             </div>
 
                             ${o.notes ? `<p style="color: var(--text-secondary);" class="text-sm studio-subtle p-3 mt-3">${escapeHtml(o.notes)}</p>` : ''}
@@ -1955,8 +2307,9 @@
                             <select onchange="quickUpdateOrderStatus('${o.id}', this.value)" class="studio-input px-3 py-1.5 text-xs font-medium cursor-pointer">
                                 <option value="lead" ${o.status === 'lead' ? 'selected' : ''}>Переговоры</option>
                                 <option value="progress" ${o.status === 'progress' ? 'selected' : ''}>В работе</option>
+                                <option value="deposit50" ${o.status === 'deposit50' ? 'selected' : ''}>Предоплата 50%</option>
                                 <option value="review" ${o.status === 'review' ? 'selected' : ''}>На правках</option>
-                                <option value="paid" ${o.status === 'paid' ? 'selected' : ''}>Оплачен</option>
+                                <option value="paid" ${o.status === 'paid' ? 'selected' : ''}>Оплачен (100%)</option>
                             </select>
 
                             <div class="flex items-center gap-1">
@@ -1979,13 +2332,13 @@
 
             const grid = document.getElementById('crm-clients-db-grid');
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full bg-obsidian-800 rounded-2xl p-8 text-center border border-obsidian-700 text-xs text-slate-400">Клиенты не найдены.</div>`;
+                grid.innerHTML = `<div style="color: var(--text-muted);" class="col-span-full studio-card p-8 text-center text-sm">Клиенты не найдены.</div>`;
                 return;
             }
 
             grid.innerHTML = filtered.map(c => {
                 const clientOrders = state.orders.filter(o => o.clientId === c.id);
-                const ltv = clientOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+                const ltv = clientOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
 
                 return `
                     <div class="studio-card p-5 flex flex-col justify-between gap-4">
@@ -2056,7 +2409,7 @@
             showToast('Услуга удалена');
         }
 
-        // ==================== МОДАЛКА ЗАКАЗА (С АВТОПОДСТАНОВКОЙ КЛИЕНТА) ====================
+        // ==================== МОДАЛКА ЗАКАЗА ====================
         let orderClientMode = 'existing';
 
         function setOrderClientMode(mode) {
@@ -2072,6 +2425,27 @@
             nwBtn.style.color = mode === 'new' ? '#FFFFFF' : 'var(--text-muted)';
         }
 
+        function syncOrderOfferSuggestions() {
+            const srcVal = (document.getElementById('order-source')?.value || '').trim();
+            const dl = document.getElementById('order-offers-datalist');
+            if (!dl) return;
+
+            const channelOffers = state.expenses
+                .filter(e => (e.channel || '').trim() === srcVal && (e.offer || '').trim())
+                .map(e => e.offer.trim());
+
+            const allOffers = state.expenses
+                .map(e => (e.offer || '').trim())
+                .filter(Boolean);
+
+            const orderOffers = state.orders
+                .map(o => (o.offer || '').trim())
+                .filter(Boolean);
+
+            const ordered = Array.from(new Set([...channelOffers, ...allOffers, ...orderOffers]));
+            dl.innerHTML = ordered.map(off => `<option value="${escapeHtml(off)}"></option>`).join('');
+        }
+
         function populateOrderModalSelects() {
             const clientSel = document.getElementById('order-client-select');
             clientSel.innerHTML = state.clients.map(c => `<option value="${c.id}">${escapeHtml(c.name)} ${c.contact ? `(${escapeHtml(c.contact)})` : ''}</option>`).join('');
@@ -2080,7 +2454,9 @@
             srvSel.innerHTML = state.services.map(s => `<option value="${s.id}">${escapeHtml(s.name)} — ${formatRub(s.price)}</option>`).join('');
 
             const srcSel = document.getElementById('order-source');
-            srcSel.innerHTML = state.sources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            const allSources = getAllSelectableSources();
+            srcSel.innerHTML = allSources.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            syncOrderOfferSuggestions();
         }
 
         function onSelectExistingClient(clientId) {
@@ -2091,7 +2467,7 @@
                 return;
             }
             const pastOrders = state.orders.filter(o => o.clientId === c.id);
-            const totalSpent = pastOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const totalSpent = pastOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
             preview.textContent = `Ниша: ${c.niche || 'не указана'} • Прошлых заказов: ${pastOrders.length} на сумму ${formatRub(totalSpent)}`;
         }
 
@@ -2121,11 +2497,10 @@
                 document.getElementById('order-marketplace').value = o.marketplace;
                 document.getElementById('order-amount').value = o.amount;
                 document.getElementById('order-date').value = o.date;
-                if (!state.sources.includes(o.source)) {
-                    state.sources.push(o.source);
-                    populateOrderModalSelects();
-                }
+                document.getElementById('order-deadline').value = o.deadline || addDaysStr(o.date || selectedDay, 3);
                 document.getElementById('order-source').value = o.source;
+                syncOrderOfferSuggestions();
+                document.getElementById('order-offer').value = o.offer || '';
                 document.getElementById('order-status').value = o.status;
                 document.getElementById('order-notes').value = o.notes || '';
             } else {
@@ -2144,6 +2519,9 @@
                     document.getElementById('order-amount').value = state.services[0].price;
                 }
                 document.getElementById('order-date').value = selectedDay;
+                document.getElementById('order-deadline').value = addDaysStr(selectedDay, 3);
+                syncOrderOfferSuggestions();
+                document.getElementById('order-offer').value = '';
                 document.getElementById('order-status').value = 'progress';
                 document.getElementById('order-notes').value = '';
             }
@@ -2154,6 +2532,7 @@
             setOrderClientMode('existing');
             document.getElementById('order-client-select').value = clientId;
             document.getElementById('order-source').value = 'Повторный / Сарафанка';
+            syncOrderOfferSuggestions();
             onSelectExistingClient(clientId);
         }
 
@@ -2162,7 +2541,6 @@
             const orderId = document.getElementById('order-id').value;
             let clientId = document.getElementById('order-client-select').value;
 
-            // Если создаётся новый клиент прямо из заказа — сохраняем его в базу клиентов!
             if (orderClientMode === 'new') {
                 const newName = document.getElementById('order-new-client-name').value.trim();
                 if (!newName) {
@@ -2182,6 +2560,7 @@
 
             const srvId = document.getElementById('order-service-select').value;
             const srvObj = state.services.find(s => s.id === srvId);
+            const orderDate = document.getElementById('order-date').value || selectedDay;
 
             const payload = {
                 id: orderId || 'ord_' + Date.now(),
@@ -2189,8 +2568,10 @@
                 serviceName: srvObj ? srvObj.name : 'Инфографика',
                 marketplace: document.getElementById('order-marketplace').value,
                 amount: Number(document.getElementById('order-amount').value) || 0,
-                date: document.getElementById('order-date').value || selectedDay,
+                date: orderDate,
+                deadline: document.getElementById('order-deadline').value || addDaysStr(orderDate, 3),
                 source: document.getElementById('order-source').value,
+                offer: (document.getElementById('order-offer')?.value || '').trim(),
                 status: document.getElementById('order-status').value,
                 notes: document.getElementById('order-notes').value.trim()
             };
@@ -2217,6 +2598,8 @@
             renderAll();
             if (newStatus === 'paid') {
                 showToast(`💰 Оплата ${formatRub(ord.amount)} учтена в рейтинге и отчётах!`);
+            } else if (newStatus === 'deposit50') {
+                showToast(`💳 Предоплата 50% (${formatRub(ord.amount * 0.5)}) учтена в выручке!`);
             } else {
                 showToast('Статус заказа обновлён');
             }
@@ -2285,7 +2668,7 @@
             showToast('Клиент удалён из базы');
         }
 
-        // ==================== ОТЧЁТЫ ПО МЕСЯЦАМ И ПО КАЖДОМУ ДНЮ ====================
+        // ==================== ОТЧЁТЫ: LTV, КОНЦЕНТРАЦИЯ ЗА МЕСЯЦ, УСЛУГИ, ДНИ ====================
         function toggleMonthReportCollapse() {
             monthReportCollapsed = !monthReportCollapsed;
             document.getElementById('month-report-body').classList.toggle('hidden', monthReportCollapsed);
@@ -2298,7 +2681,182 @@
             document.getElementById('toggle-day-report-btn').textContent = dayReportCollapsed ? 'Развернуть' : 'Свернуть';
         }
 
+        function calcClientLifespanDays(ordersList) {
+            if (!ordersList || ordersList.length === 0) return 0;
+            const timestamps = ordersList
+                .map(o => new Date(o.date + 'T00:00:00').getTime())
+                .filter(t => !isNaN(t));
+            if (timestamps.length === 0) return 0;
+            const minTs = Math.min(...timestamps);
+            const maxTs = Math.max(...timestamps);
+            const diffDays = Math.round((maxTs - minTs) / 86400000);
+            return Math.max(1, diffDays + 1);
+        }
+
+        function renderReportsLtvAndConcentration() {
+            const concLabel = document.getElementById('conc-month-label');
+            if (concLabel) concLabel.textContent = formatMonthTitle(selectedMonth);
+
+            const allReceivedOrders = state.orders.filter(o => getReceivedAmount(o) > 0);
+            const ordersByClientAll = {};
+            allReceivedOrders.forEach(o => {
+                if (!ordersByClientAll[o.clientId]) ordersByClientAll[o.clientId] = [];
+                ordersByClientAll[o.clientId].push(o);
+            });
+
+            const activeClientIdsAll = Object.keys(ordersByClientAll);
+            const clientsCountAll = activeClientIdsAll.length;
+            const totalReceivedAll = allReceivedOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
+
+            const avgClientLtvMoney = clientsCountAll > 0 ? Math.round(totalReceivedAll / clientsCountAll) : 0;
+            const avgClientLtvOrders = clientsCountAll > 0 ? (allReceivedOrders.length / clientsCountAll).toFixed(1) : '0.0';
+            const totalLifespanDays = activeClientIdsAll.reduce((sum, cid) => sum + calcClientLifespanDays(ordersByClientAll[cid]), 0);
+            const avgClientLtvDays = clientsCountAll > 0 ? Math.round(totalLifespanDays / clientsCountAll) : 0;
+
+            const monthOrdersWithMoney = state.orders.filter(o => o.date.startsWith(selectedMonth) && getReceivedAmount(o) > 0);
+            const monthByClient = {};
+            monthOrdersWithMoney.forEach(o => {
+                if (!monthByClient[o.clientId]) monthByClient[o.clientId] = [];
+                monthByClient[o.clientId].push(o);
+            });
+
+            const monthClientIds = Object.keys(monthByClient);
+            const monthClientsCount = monthClientIds.length;
+            const monthReceivedTotal = monthOrdersWithMoney.reduce((s, o) => s + getReceivedAmount(o), 0);
+
+            const monthRepeatClientIds = monthClientIds.filter(cid => monthByClient[cid].length >= 2);
+            const monthRepeatSharePct = monthClientsCount > 0 ? Math.round((monthRepeatClientIds.length / monthClientsCount) * 100) : 0;
+            const monthRepeatRevenue = monthRepeatClientIds.reduce((sum, cid) => {
+                return sum + monthByClient[cid].reduce((s, o) => s + getReceivedAmount(o), 0);
+            }, 0);
+            const monthRepeatRevenueSharePct = monthReceivedTotal > 0 ? Math.round((monthRepeatRevenue / monthReceivedTotal) * 100) : 0;
+
+            const monthClientRevenues = monthClientIds
+                .map(cid => ({
+                    cid,
+                    sum: monthByClient[cid].reduce((s, o) => s + getReceivedAmount(o), 0)
+                }))
+                .sort((a, b) => b.sum - a.sum);
+
+            const topMonthClientSharePct = monthReceivedTotal > 0 && monthClientRevenues.length > 0
+                ? Math.round((monthClientRevenues[0].sum / monthReceivedTotal) * 100)
+                : 0;
+            const topMonthClientObj = monthClientRevenues.length > 0
+                ? state.clients.find(c => c.id === monthClientRevenues[0].cid)
+                : null;
+
+            const pillEl = document.getElementById('ltv-base-summary-pill');
+            if (pillEl) pillEl.textContent = `Клиентов в базе: ${clientsCountAll} · В месяце: ${monthClientsCount}`;
+
+            const overviewEl = document.getElementById('reports-ltv-overview-cards');
+            if (overviewEl) {
+                overviewEl.innerHTML = `
+                    <div class="studio-subtle p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">LTV клиентов (средний на 1 клиента)</span>
+                            <span style="background-color: var(--success-soft); color: var(--success);" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">За всё время</span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <div style="color: var(--text-muted);" class="text-xs">В деньгах</div>
+                                <div style="color: var(--success);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${formatRub(avgClientLtvMoney)}</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-muted);" class="text-xs">В заказах</div>
+                                <div style="color: var(--text-primary);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${avgClientLtvOrders} шт.</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-muted);" class="text-xs">Время жизни</div>
+                                <div style="color: var(--accent-text);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${avgClientLtvDays} дн.</div>
+                            </div>
+                        </div>
+                        <div style="color: var(--text-muted);" class="text-xs">
+                            Всего получено: <strong style="color: var(--text-primary);">${formatRub(totalReceivedAll)}</strong> по ${allReceivedOrders.length} заказам
+                        </div>
+                    </div>
+
+                    <div class="studio-subtle p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Концентрация и постоянники (${escapeHtml(formatMonthTitle(selectedMonth))})</span>
+                            <span style="background-color: ${topMonthClientSharePct > 55 ? 'var(--danger-soft)' : 'var(--accent-soft)'}; color: ${topMonthClientSharePct > 55 ? 'var(--danger)' : 'var(--accent-text)'};" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                                ${topMonthClientSharePct > 55 ? 'Высокая доля топ-1' : 'Здоровая база'}
+                            </span>
+                        </div>
+                        <div class="grid grid-cols-3 gap-3">
+                            <div>
+                                <div style="color: var(--text-muted);" class="text-xs">Постоянники</div>
+                                <div style="color: var(--text-primary);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${monthRepeatSharePct}%</div>
+                                <div style="color: var(--text-muted);" class="text-[11px]">${monthRepeatClientIds.length} из ${monthClientsCount} кл.</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-muted);" class="text-xs">Выручка от них</div>
+                                <div style="color: var(--success);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${monthRepeatRevenueSharePct}%</div>
+                                <div style="color: var(--text-muted);" class="text-[11px]">${formatRub(monthRepeatRevenue)}</div>
+                            </div>
+                            <div>
+                                <div style="color: var(--text-muted);" class="text-xs">Топ-1 месяца</div>
+                                <div style="color: ${topMonthClientSharePct > 55 ? 'var(--danger)' : 'var(--text-primary)'};" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${topMonthClientSharePct}%</div>
+                                <div style="color: var(--text-muted);" class="text-[11px] truncate">${escapeHtml(topMonthClientObj ? topMonthClientObj.name.split(' ')[0] : '—')}</div>
+                            </div>
+                        </div>
+                        <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                            <div style="background: linear-gradient(90deg, var(--success), var(--accent)); width: ${monthRepeatRevenueSharePct}%;" class="h-full rounded-full"></div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const clientFirstSource = {};
+            const allOrdersSorted = [...state.orders].sort((a, b) => a.date.localeCompare(b.date));
+            allOrdersSorted.forEach(o => {
+                if (!clientFirstSource[o.clientId] && o.source) {
+                    clientFirstSource[o.clientId] = o.source;
+                }
+            });
+
+            const allSourcesForLtv = getAllSelectableSources();
+            const sourcesGrid = document.getElementById('reports-ltv-sources-grid');
+            if (sourcesGrid) {
+                sourcesGrid.innerHTML = allSourcesForLtv.map(src => {
+                    const cohortClientIds = activeClientIdsAll.filter(cid => clientFirstSource[cid] === src);
+                    const cCount = cohortClientIds.length;
+                    const cohortOrders = cohortClientIds.flatMap(cid => ordersByClientAll[cid]);
+                    const cohortMoney = cohortOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
+                    const cohortDays = cohortClientIds.reduce((sum, cid) => sum + calcClientLifespanDays(ordersByClientAll[cid]), 0);
+
+                    const ltvRub = cCount > 0 ? Math.round(cohortMoney / cCount) : 0;
+                    const ltvOrd = cCount > 0 ? (cohortOrders.length / cCount).toFixed(1) : '0.0';
+                    const ltvDays = cCount > 0 ? Math.round(cohortDays / cCount) : 0;
+
+                    return `
+                        <div class="studio-subtle p-4 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <span style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(src)}</span>
+                                <span style="color: var(--text-muted);" class="text-xs font-mono-num shrink-0">${cCount} кл.</span>
+                            </div>
+                            <div class="grid grid-cols-3 gap-2 pt-1">
+                                <div>
+                                    <div style="color: var(--text-muted);" class="text-[11px]">LTV ₽</div>
+                                    <div style="color: ${ltvRub > 0 ? 'var(--success)' : 'var(--text-muted)'};" class="font-mono-num font-bold text-sm mt-0.5">${formatRub(ltvRub)}</div>
+                                </div>
+                                <div>
+                                    <div style="color: var(--text-muted);" class="text-[11px]">Заказы</div>
+                                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-sm mt-0.5">${ltvOrd} шт.</div>
+                                </div>
+                                <div>
+                                    <div style="color: var(--text-muted);" class="text-[11px]">Жизнь</div>
+                                    <div style="color: var(--accent-text);" class="font-mono-num font-bold text-sm mt-0.5">${ltvDays} дн.</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
         function renderReports() {
+            renderReportsLtvAndConcentration();
+
             const monthRating = calculateMonthRating(selectedMonth);
             document.getElementById('report-month-heading').textContent = formatMonthTitle(selectedMonth);
             document.getElementById('report-month-rating-pill').textContent = `Рейтинг: ${monthRating.total} / 100`;
@@ -2308,9 +2866,9 @@
             document.getElementById('toggle-day-report-btn').textContent = dayReportCollapsed ? 'Развернуть' : 'Свернуть';
 
             const monthOrders = state.orders.filter(o => o.date.startsWith(selectedMonth));
-            const paidSum = monthOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+            const receivedSum = monthOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
             const investedSum = state.expenses.filter(e => e.date.startsWith(selectedMonth)).reduce((s, e) => s + Number(e.amount || 0), 0);
-            const profit = paidSum - investedSum;
+            const profit = receivedSum - investedSum;
             const avgCheck = monthOrders.length > 0
                 ? Math.round(monthOrders.reduce((s, o) => s + Number(o.amount || 0), 0) / monthOrders.length)
                 : 0;
@@ -2318,17 +2876,17 @@
             const [y, m] = selectedMonth.split('-').map(Number);
             const prevD = new Date(y, m - 2, 1);
             const prevYm = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
-            const prevPaid = state.orders
-                .filter(o => o.date.startsWith(prevYm) && o.status === 'paid')
-                .reduce((s, o) => s + Number(o.amount || 0), 0);
-            const diffPaid = paidSum - prevPaid;
+            const prevReceived = state.orders
+                .filter(o => o.date.startsWith(prevYm))
+                .reduce((s, o) => s + getReceivedAmount(o), 0);
+            const diffReceived = receivedSum - prevReceived;
 
             document.getElementById('monthly-report-cards').innerHTML = `
                 <div class="studio-subtle p-4">
-                    <div style="color: var(--text-muted);" class="text-xs">Оплачено</div>
-                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${formatRub(paidSum)}</div>
-                    <div style="color: ${diffPaid >= 0 ? 'var(--success)' : 'var(--danger)'};" class="text-xs mt-1">
-                        ${diffPaid >= 0 ? '+' : ''}${formatRub(diffPaid)} к прошл.
+                    <div style="color: var(--text-muted);" class="text-xs">Получено оплат</div>
+                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${formatRub(receivedSum)}</div>
+                    <div style="color: ${diffReceived >= 0 ? 'var(--success)' : 'var(--danger)'};" class="text-xs mt-1">
+                        ${diffReceived >= 0 ? '+' : ''}${formatRub(diffReceived)} к прошл.
                     </div>
                 </div>
                 <div class="studio-subtle p-4">
@@ -2354,21 +2912,21 @@
                 <div class="studio-subtle p-4">
                     <div style="color: var(--text-muted);" class="text-xs">Знание и бренд</div>
                     <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${monthRating.totalLessonsAndPortfolio}</div>
-                    <div style="color: var(--text-muted);" class="text-xs mt-1">За месяц</div>
+                    <div style="color: var(--text-muted);" class="text-xs mt-1">Вкл. нед.: ${monthRating.weeklyGrowthSum}</div>
                 </div>
             `;
 
-            const sources = state.sources;
-            const totalMonthSum = monthOrders.reduce((s, o) => s + Number(o.amount || 0), 0) || 1;
+            const sources = getAllSelectableSources();
+            const totalMonthReceived = receivedSum || 1;
             document.getElementById('report-sources-breakdown').innerHTML = sources.map(src => {
                 const sub = monthOrders.filter(o => o.source === src);
-                const sum = sub.reduce((s, o) => s + Number(o.amount || 0), 0);
-                const pct = Math.round((sum / totalMonthSum) * 100);
+                const sum = sub.reduce((s, o) => s + getReceivedAmount(o), 0);
+                const pct = Math.round((sum / totalMonthReceived) * 100);
                 return `
                     <div>
-                        <div class="flex justify-between text-sm mb-1.5">
-                            <span style="color: var(--text-secondary);">${escapeHtml(src)}</span>
-                            <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${formatRub(sum)} (${pct}%)</span>
+                        <div class="flex justify-between text-sm mb-1.5 gap-2">
+                            <span style="color: var(--text-secondary);" class="truncate">${escapeHtml(src)}</span>
+                            <span style="color: var(--text-primary);" class="font-mono-num font-semibold shrink-0">${formatRub(sum)} (${pct}%)</span>
                         </div>
                         <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
                             <div style="background: linear-gradient(90deg, var(--accent), #6366F1); width: ${pct}%;" class="h-full rounded-full"></div>
@@ -2376,6 +2934,35 @@
                     </div>
                 `;
             }).join('');
+
+            const serviceRevMap = {};
+            monthOrders.forEach(o => {
+                const rec = getReceivedAmount(o);
+                if (rec > 0) {
+                    const sName = o.serviceName || 'Другая услуга';
+                    serviceRevMap[sName] = (serviceRevMap[sName] || 0) + rec;
+                }
+            });
+            const serviceEntries = Object.entries(serviceRevMap).sort((a, b) => b[1] - a[1]);
+            const srvBox = document.getElementById('report-services-breakdown');
+            if (serviceEntries.length === 0) {
+                srvBox.innerHTML = `<div style="color: var(--text-muted);" class="text-xs py-3">Пока нет оплат или предоплат за этот месяц</div>`;
+            } else {
+                srvBox.innerHTML = serviceEntries.map(([sName, sSum]) => {
+                    const pct = Math.round((sSum / totalMonthReceived) * 100);
+                    return `
+                        <div>
+                            <div class="flex justify-between text-sm mb-1.5 gap-2">
+                                <span style="color: var(--text-secondary);" class="truncate">${escapeHtml(sName)}</span>
+                                <span style="color: var(--success);" class="font-mono-num font-semibold shrink-0">${pct}% · ${formatRub(sSum)}</span>
+                            </div>
+                            <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                                <div style="background-color: var(--success); width: ${pct}%;" class="h-full rounded-full"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
 
             const daysTotal = getDaysInMonth(selectedMonth);
             document.getElementById('report-habits-breakdown').innerHTML = state.habits.map(h => {
@@ -2389,10 +2976,14 @@
                     });
                     monthTarget = h.dailyGoal * daysTotal;
                 } else if (horizon === 'week') {
-                    Object.entries(state.weeklyLogs).forEach(([, wLog]) => {
-                        sumVal += (wLog[h.id] || 0);
+                    const seenWeeks = new Set();
+                    for (let d = 1; d <= daysTotal; d++) {
+                        seenWeeks.add(getWeekInfo(`${selectedMonth}-${String(d).padStart(2, '0')}`).key);
+                    }
+                    seenWeeks.forEach(wKey => {
+                        sumVal += (state.weeklyLogs[wKey] && state.weeklyLogs[wKey][h.id]) || 0;
                     });
-                    monthTarget = h.dailyGoal * 4;
+                    monthTarget = Math.max(1, h.dailyGoal * seenWeeks.size);
                 } else {
                     sumVal = (state.monthlyActionLogs[selectedMonth] && state.monthlyActionLogs[selectedMonth][h.id]) || 0;
                     monthTarget = h.dailyGoal;
@@ -2402,18 +2993,17 @@
                 const scopeTag = horizon === 'day' ? 'день' : horizon === 'week' ? 'неделя' : 'месяц';
                 return `
                     <div>
-                        <div class="flex justify-between text-sm mb-1.5">
-                            <span style="color: var(--text-secondary);">${escapeHtml(h.icon)} ${escapeHtml(h.title)} <span style="color: var(--text-muted);" class="text-xs">(${scopeTag})</span></span>
-                            <span style="color: var(--success);" class="font-mono-num font-semibold">${sumVal} ${escapeHtml(h.unit)}</span>
+                        <div class="flex justify-between text-sm mb-1.5 gap-2">
+                            <span style="color: var(--text-secondary);" class="truncate">${escapeHtml(h.icon)} ${escapeHtml(h.title)} <span style="color: var(--text-muted);" class="text-xs">(${scopeTag})</span></span>
+                            <span style="color: var(--accent-text);" class="font-mono-num font-semibold shrink-0">${sumVal} ${escapeHtml(h.unit)}</span>
                         </div>
                         <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                            <div style="background-color: var(--success); width: ${pct}%;" class="h-full rounded-full"></div>
+                            <div style="background: linear-gradient(90deg, var(--accent), var(--success)); width: ${pct}%;" class="h-full rounded-full"></div>
                         </div>
                     </div>
                 `;
             }).join('');
 
-            // Обратный порядок дней месяца: от последнего дня / сегодняшнего вниз к 1-му числу
             const activeOnly = document.getElementById('filter-active-days-only')?.checked || false;
             const today = getTodayStr();
             const startDay = selectedMonth === today.slice(0, 7)
@@ -2432,7 +3022,7 @@
             orderedDays.forEach(d => {
                 const dayStr = `${selectedMonth}-${String(d).padStart(2, '0')}`;
                 const dayOrders = state.orders.filter(o => o.date === dayStr);
-                const dayPaid = dayOrders.filter(o => o.status === 'paid').reduce((s, o) => s + Number(o.amount || 0), 0);
+                const dayReceived = dayOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
                 const dayExp = state.expenses.filter(e => e.date === dayStr).reduce((s, e) => s + Number(e.amount || 0), 0);
                 const log = state.dailyLogs[dayStr] || {};
                 const rating = calculateDayRating(dayStr);
@@ -2443,7 +3033,7 @@
                     .map(h => `<span class="studio-subtle inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium">${escapeHtml(h.icon)} ${log[h.id]}</span>`)
                     .join(' ');
 
-                const hasActivity = dayPaid > 0 || dayOrders.length > 0 || dayExp > 0 || actionsBadges.length > 0;
+                const hasActivity = dayReceived > 0 || dayOrders.length > 0 || dayExp > 0 || actionsBadges.length > 0;
                 if (activeOnly && !hasActivity) return;
 
                 rowsHtml += `
@@ -2451,8 +3041,8 @@
                         <td style="color: var(--text-primary);" class="py-3.5 px-3 font-mono-num font-semibold whitespace-nowrap">
                             ${formatDayRu(dayStr)} ${isToday ? '<span style="background-color: var(--accent); color: #fff;" class="ml-1.5 text-[10px] font-sans px-2 py-0.5 rounded-full">сегодня</span>' : ''}
                         </td>
-                        <td style="color: ${dayPaid > 0 ? 'var(--success)' : 'var(--text-muted)'};" class="py-3.5 px-3 font-mono-num font-semibold">
-                            ${dayPaid > 0 ? '+' + formatRub(dayPaid) : '0 ₽'}
+                        <td style="color: ${dayReceived > 0 ? 'var(--success)' : 'var(--text-muted)'};" class="py-3.5 px-3 font-mono-num font-semibold">
+                            ${dayReceived > 0 ? '+' + formatRub(dayReceived) : '0 ₽'}
                         </td>
                         <td style="color: ${dayExp > 0 ? 'var(--danger)' : 'var(--text-muted)'};" class="py-3.5 px-3 font-mono-num font-semibold">
                             ${dayExp > 0 ? '−' + formatRub(dayExp) : '0 ₽'}
@@ -2473,9 +3063,248 @@
             tbody.innerHTML = rowsHtml || `<tr><td colspan="6" style="color: var(--text-muted);" class="py-8 text-center">Нет записей за выбранный месяц</td></tr>`;
         }
 
-        // ==================== ВЛОЖЕНИЯ И ЗАМЕТКИ ====================
-        function renderVault() {
+        // ==================== ВЛОЖЕНИЯ (ROI & CAC), РАСХОДЫ И ЗАМЕТКИ ====================
+        function normalizeOfferKey(val) {
+            return (val || '').trim();
+        }
+
+        function openChannelOffersModal(encodedChannelName) {
+            const channelName = decodeURIComponent(encodedChannelName);
+            const chExpensesAll = state.expenses.filter(e => (e.channel || '').trim() === channelName);
+            const chOrdersAll = state.orders.filter(o => o.source === channelName);
+
+            const offerKeysSet = new Set();
+            chExpensesAll.forEach(e => offerKeysSet.add(normalizeOfferKey(e.offer)));
+            chOrdersAll.forEach(o => {
+                if (normalizeOfferKey(o.offer)) offerKeysSet.add(normalizeOfferKey(o.offer));
+            });
+
+            const offerKeys = Array.from(offerKeysSet);
+            document.getElementById('channel-offers-modal-title').textContent = `💳 ${channelName}`;
+
+            const bodyEl = document.getElementById('channel-offers-modal-body');
+            if (offerKeys.length === 0) {
+                bodyEl.innerHTML = `<div style="color: var(--text-muted);" class="text-sm py-6 text-center studio-subtle">По этому каналу пока нет записанных офферов и заказов.</div>`;
+            } else {
+                bodyEl.innerHTML = offerKeys.map(offKey => {
+                    const isEmptyOffer = !offKey;
+                    const offExp = chExpensesAll.filter(e => normalizeOfferKey(e.offer) === offKey);
+                    const offSpent = offExp.reduce((s, e) => s + Number(e.amount || 0), 0);
+
+                    const offOrders = chOrdersAll.filter(o => normalizeOfferKey(o.offer) === offKey);
+                    const offRevenue = offOrders.reduce((s, o) => s + getReceivedAmount(o), 0);
+                    const offClientsCount = new Set(offOrders.map(o => o.clientId)).size;
+
+                    const cac = offClientsCount > 0 ? Math.round(offSpent / offClientsCount) : 0;
+                    const roiPct = offSpent > 0 ? Math.round(((offRevenue - offSpent) / offSpent) * 100) : (offRevenue > 0 ? 999 : 0);
+                    const roiColor = roiPct >= 0 ? 'var(--success)' : 'var(--danger)';
+
+                    return `
+                        <div class="studio-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div class="min-w-0">
+                                <div style="color: var(--text-primary);" class="font-bold text-sm truncate">${isEmptyOffer ? 'Без указания оффера' : escapeHtml(offKey)}</div>
+                                <div style="color: var(--text-muted);" class="text-xs mt-0.5">Заказов: ${offOrders.length} · Клиентов: ${offClientsCount}</div>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-4 text-xs font-mono-num shrink-0">
+                                <div>
+                                    <span style="color: var(--text-muted);">Вложено:</span>
+                                    <strong style="color: var(--danger);">${formatRub(offSpent)}</strong>
+                                </div>
+                                <div>
+                                    <span style="color: var(--text-muted);">Выручка:</span>
+                                    <strong style="color: var(--success);">${formatRub(offRevenue)}</strong>
+                                </div>
+                                <div>
+                                    <span style="color: var(--text-muted);">CAC:</span>
+                                    <strong style="color: var(--text-primary);">${offClientsCount > 0 ? formatRub(cac) : '—'}</strong>
+                                </div>
+                                <div>
+                                    <span style="color: var(--text-muted);">ROI:</span>
+                                    <strong style="color: ${roiColor};">${offSpent > 0 ? (roiPct >= 0 ? '+' : '') + roiPct + '%' : (offRevenue > 0 ? '∞' : '0%')}</strong>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const modal = document.getElementById('channel-offers-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function renderVaultRoiAndCac() {
+            const vmLabel = document.getElementById('vault-month-label');
+            if (vmLabel) vmLabel.textContent = formatMonthTitle(selectedMonth);
+
+            const monthExpenses = state.expenses.filter(e => e.date.startsWith(selectedMonth));
+            const monthOrders = state.orders.filter(o => o.date.startsWith(selectedMonth));
+
+            const paidChannels = Array.from(new Set(
+                state.expenses
+                    .map(e => (e.channel || '').trim())
+                    .filter(Boolean)
+            ));
+
+            const monthPaidSpend = monthExpenses
+                .filter(e => Boolean((e.channel || '').trim()))
+                .reduce((s, e) => s + Number(e.amount || 0), 0);
+            const monthPaidRev = monthOrders
+                .filter(o => paidChannels.includes(o.source))
+                .reduce((s, o) => s + getReceivedAmount(o), 0);
+            const monthPaidClients = new Set(
+                monthOrders
+                    .filter(o => paidChannels.includes(o.source))
+                    .map(o => o.clientId)
+            ).size;
+            const monthAvgCac = monthPaidClients > 0 ? Math.round(monthPaidSpend / monthPaidClients) : 0;
+            const monthRoiPct = monthPaidSpend > 0 ? Math.round(((monthPaidRev - monthPaidSpend) / monthPaidSpend) * 100) : 0;
+
+            const badgeEl = document.getElementById('vault-roi-total-badge');
+            if (badgeEl) {
+                badgeEl.textContent = `ROI за месяц: ${monthRoiPct >= 0 ? '+' : ''}${monthRoiPct}%`;
+                badgeEl.style.backgroundColor = monthRoiPct >= 0 ? 'var(--success-soft)' : 'var(--danger-soft)';
+                badgeEl.style.color = monthRoiPct >= 0 ? 'var(--success)' : 'var(--danger)';
+            }
+
+            const summaryCards = document.getElementById('vault-roi-summary-cards');
+            if (summaryCards) {
+                summaryCards.innerHTML = `
+                    <div class="studio-subtle p-4">
+                        <div style="color: var(--text-muted);" class="text-xs">Вложено в каналы (${escapeHtml(formatMonthTitle(selectedMonth))})</div>
+                        <div style="color: var(--danger);" class="font-mono-num font-bold text-lg mt-1">${formatRub(monthPaidSpend)}</div>
+                        <div style="color: var(--text-muted);" class="text-xs mt-0.5">За выбранный месяц</div>
+                    </div>
+                    <div class="studio-subtle p-4">
+                        <div style="color: var(--text-muted);" class="text-xs">Выручка с каналов (мес.)</div>
+                        <div style="color: var(--success);" class="font-mono-num font-bold text-lg mt-1">${formatRub(monthPaidRev)}</div>
+                        <div style="color: var(--text-muted);" class="text-xs mt-0.5">Клиентов: ${monthPaidClients}</div>
+                    </div>
+                    <div class="studio-subtle p-4">
+                        <div style="color: var(--text-muted);" class="text-xs">CAC за месяц</div>
+                        <div style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">${monthPaidClients > 0 ? formatRub(monthAvgCac) : '—'}</div>
+                        <div style="color: var(--text-muted);" class="text-xs mt-0.5">Расход мес. / клиент мес.</div>
+                    </div>
+                    <div class="studio-subtle p-4">
+                        <div style="color: var(--text-muted);" class="text-xs">ROI за месяц</div>
+                        <div style="color: ${monthRoiPct >= 0 ? 'var(--success)' : 'var(--danger)'};" class="font-mono-num font-bold text-lg mt-1">${monthPaidSpend > 0 ? (monthRoiPct >= 0 ? '+' : '') + monthRoiPct + '%' : '—'}</div>
+                        <div style="color: var(--text-muted);" class="text-xs mt-0.5">(Выручка − Расход) / Расход</div>
+                    </div>
+                `;
+            }
+
+            const channelMetrics = paidChannels.map(ch => {
+                const chExpensesAll = state.expenses.filter(e => (e.channel || '').trim() === ch);
+                const spentAll = chExpensesAll.reduce((s, e) => s + Number(e.amount || 0), 0);
+
+                const chOrdersAll = state.orders.filter(o => o.source === ch);
+                const revenueAll = chOrdersAll.reduce((s, o) => s + getReceivedAmount(o), 0);
+                const uniqueClientIdsAll = Array.from(new Set(chOrdersAll.map(o => o.clientId)));
+                const clientsCountAll = uniqueClientIdsAll.length;
+
+                const uniqueOffers = new Set([
+                    ...chExpensesAll.map(e => normalizeOfferKey(e.offer)).filter(Boolean),
+                    ...chOrdersAll.map(o => normalizeOfferKey(o.offer)).filter(Boolean)
+                ]);
+
+                const roiPct = spentAll > 0 ? Math.round(((revenueAll - spentAll) / spentAll) * 100) : (revenueAll > 0 ? 999 : 0);
+                const cac = clientsCountAll > 0 ? Math.round(spentAll / clientsCountAll) : 0;
+
+                return { channel: ch, spentAll, revenueAll, clientsCountAll, roiPct, cac, offersCount: uniqueOffers.size };
+            });
+
+            const channelsGrid = document.getElementById('vault-roi-channels-grid');
+            if (channelsGrid) {
+                if (channelMetrics.length === 0) {
+                    channelsGrid.innerHTML = `<div style="color: var(--text-muted);" class="col-span-full studio-subtle p-5 text-sm text-center">Укажите «Платный канал» при добавлении вложения — здесь появится накопительный ROI и CAC по каждому каналу за всё время.</div>`;
+                } else {
+                    channelsGrid.innerHTML = channelMetrics.map(m => {
+                        const roiColor = m.roiPct >= 0 ? 'var(--success)' : 'var(--danger)';
+                        const encodedCh = encodeURIComponent(m.channel);
+
+                        return `
+                            <div onclick="openChannelOffersModal('${encodedCh}')" style="border-color: var(--border-strong);" class="studio-subtle p-4 space-y-3 hover:opacity-95 transition cursor-pointer" title="Нажмите, чтобы посмотреть статистику по офферам">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span style="color: var(--text-primary);" class="font-bold text-sm truncate">💳 ${escapeHtml(m.channel)}</span>
+                                    <span style="color: ${roiColor};" class="font-mono-num font-extrabold text-sm shrink-0">
+                                        ROI ${m.spentAll > 0 ? (m.roiPct >= 0 ? '+' : '') + m.roiPct + '%' : (m.revenueAll > 0 ? '∞' : '0%')}
+                                    </span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 text-xs">
+                                    <div>
+                                        <div style="color: var(--text-muted);">Вложено всего</div>
+                                        <div style="color: var(--danger);" class="font-mono-num font-bold mt-0.5">${formatRub(m.spentAll)}</div>
+                                    </div>
+                                    <div>
+                                        <div style="color: var(--text-muted);">Выручка всего</div>
+                                        <div style="color: var(--success);" class="font-mono-num font-bold mt-0.5">${formatRub(m.revenueAll)}</div>
+                                    </div>
+                                    <div>
+                                        <div style="color: var(--text-muted);">CAC (${m.clientsCountAll} кл.)</div>
+                                        <div style="color: var(--text-primary);" class="font-mono-num font-bold mt-0.5">${m.clientsCountAll > 0 ? formatRub(m.cac) : '—'}</div>
+                                    </div>
+                                </div>
+                                <div style="color: var(--accent-text);" class="text-[11px] font-semibold flex items-center justify-between pt-0.5">
+                                    <span>Офферов: ${m.offersCount || 0}</span>
+                                    <span>По офферам →</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+
+            const dl = document.getElementById('paid-channels-datalist');
+            if (dl) {
+                dl.innerHTML = paidChannels.map(ch => `<option value="${escapeHtml(ch)}"></option>`).join('');
+            }
+
+            const allOffers = Array.from(new Set([
+                ...state.expenses.map(e => normalizeOfferKey(e.offer)).filter(Boolean),
+                ...state.orders.map(o => normalizeOfferKey(o.offer)).filter(Boolean)
+            ]));
+            const offersDl = document.getElementById('offers-datalist');
+            if (offersDl) {
+                offersDl.innerHTML = allOffers.map(off => `<option value="${escapeHtml(off)}"></option>`).join('');
+            }
+        }
+
+        function startEditExpense(expId) {
+            const exp = state.expenses.find(e => e.id === expId);
+            if (!exp) return;
+            document.getElementById('exp-form-title').textContent = 'Редактировать вложение';
+            document.getElementById('exp-edit-id').value = exp.id;
+            document.getElementById('exp-title').value = exp.title;
+            document.getElementById('exp-amount').value = exp.amount;
+            document.getElementById('exp-channel').value = exp.channel || '';
+            document.getElementById('exp-offer').value = exp.offer || '';
+            document.getElementById('exp-category').value = exp.category;
+            document.getElementById('exp-date').value = exp.date;
+            document.getElementById('exp-result').value = exp.result || '';
+            document.getElementById('exp-submit-btn').textContent = 'Сохранить изменения';
+            document.getElementById('exp-cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('exp-title').focus();
+        }
+
+        function resetExpenseForm() {
+            document.getElementById('exp-form-title').textContent = 'Новое вложение в поиск / студию';
+            document.getElementById('exp-edit-id').value = '';
+            document.getElementById('exp-title').value = '';
+            document.getElementById('exp-amount').value = '';
+            document.getElementById('exp-channel').value = '';
+            document.getElementById('exp-offer').value = '';
             document.getElementById('exp-date').value = selectedDay;
+            document.getElementById('exp-result').value = '';
+            document.getElementById('exp-submit-btn').textContent = 'Записать вложение';
+            document.getElementById('exp-cancel-edit-btn').classList.add('hidden');
+        }
+
+        function renderVault() {
+            const editId = document.getElementById('exp-edit-id')?.value;
+            if (!editId) {
+                document.getElementById('exp-date').value = selectedDay;
+            }
+            renderVaultRoiAndCac();
 
             const monthExp = state.expenses.filter(e => e.date.startsWith(selectedMonth));
             const expList = document.getElementById('vault-expenses-list');
@@ -2483,16 +3312,21 @@
                 expList.innerHTML = `<div style="color: var(--text-muted);" class="text-sm py-6 text-center">Расходов за месяц нет</div>`;
             } else {
                 expList.innerHTML = monthExp.map(e => `
-                    <div class="studio-subtle p-4 flex items-center justify-between gap-3">
-                        <div>
-                            <div style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(e.title)}</div>
-                            <div style="color: var(--text-muted);" class="text-xs mt-1">
+                    <div class="studio-subtle p-4 flex items-start justify-between gap-3">
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(e.title)}</span>
+                                ${e.channel ? `<span style="background-color: var(--accent-soft); color: var(--accent-text);" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">Канал: ${escapeHtml(e.channel)}</span>` : ''}
+                                ${e.offer ? `<span style="background-color: var(--success-soft); color: var(--success);" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">Оффер: ${escapeHtml(e.offer)}</span>` : ''}
+                            </div>
+                            <div style="color: var(--text-muted);" class="text-xs mt-1.5">
                                 ${escapeHtml(e.category)} · ${formatDayRu(e.date)} ${e.result ? `· <span style="color: var(--success);">${escapeHtml(e.result)}</span>` : ''}
                             </div>
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
                             <span style="color: var(--danger);" class="font-mono-num font-bold text-sm">−${formatRub(e.amount)}</span>
-                            <button onclick="deleteExpense('${e.id}')" style="color: var(--text-muted);" class="hover:opacity-80 text-xs cursor-pointer">🗑</button>
+                            <button type="button" onclick="startEditExpense('${e.id}')" style="color: var(--text-muted);" class="p-1 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Изменить">✏️</button>
+                            <button type="button" onclick="deleteExpense('${e.id}')" style="color: var(--text-muted);" class="p-1 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
                         </div>
                     </div>
                 `).join('');
@@ -2519,25 +3353,40 @@
             }
         }
 
-        function handleAddExpense(e) {
+        function handleExpenseSubmit(e) {
             e.preventDefault();
-            state.expenses.unshift({
-                id: 'exp_' + Date.now(),
+            const editId = document.getElementById('exp-edit-id').value;
+            const channel = (document.getElementById('exp-channel')?.value || '').trim();
+            const offer = (document.getElementById('exp-offer')?.value || '').trim();
+            const payload = {
+                id: editId || 'exp_' + Date.now(),
                 title: document.getElementById('exp-title').value.trim(),
+                channel,
+                offer,
                 amount: Number(document.getElementById('exp-amount').value) || 0,
                 category: document.getElementById('exp-category').value,
                 date: document.getElementById('exp-date').value || selectedDay,
                 result: document.getElementById('exp-result').value.trim()
-            });
-            document.getElementById('exp-title').value = '';
-            document.getElementById('exp-amount').value = '';
-            document.getElementById('exp-result').value = '';
+            };
+
+            if (editId) {
+                const idx = state.expenses.findIndex(item => item.id === editId);
+                if (idx !== -1) state.expenses[idx] = payload;
+                showToast('Вложение обновлено');
+            } else {
+                state.expenses.unshift(payload);
+                showToast(channel ? `Вложение записано, канал «${channel}» доступен в заказах!` : 'Вложение записано');
+            }
+
+            resetExpenseForm();
             saveState();
             renderAll();
-            showToast('Вложение записано');
         }
 
         function deleteExpense(id) {
+            if (document.getElementById('exp-edit-id')?.value === id) {
+                resetExpenseForm();
+            }
             state.expenses = state.expenses.filter(e => e.id !== id);
             saveState();
             renderAll();
@@ -2587,7 +3436,7 @@
         }
 
         function exportData() {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+            const blob = new Blob([JSON.stringify(Object.assign({}, state, { outreach: window.getOutreachData ? getOutreachData() : undefined }), null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -2605,7 +3454,8 @@
                 try {
                     const parsed = JSON.parse(e.target.result);
                     if (parsed && Array.isArray(parsed.orders) && Array.isArray(parsed.clients)) {
-                        state = parsed;
+                        state = normalizeStateShape(parsed);
+                        if (parsed.outreach && window.setOutreachData) setOutreachData(parsed.outreach);
                         saveState();
                         renderAll();
                         closeModal('settings-modal');
@@ -2621,7 +3471,7 @@
         }
 
         function resetToEmptyWorkspace() {
-            state = {
+            state = normalizeStateShape({
                 sources: [...DEFAULT_SOURCES],
                 services: [
                     { id: 'srv_1', name: 'Только обложка (главный слайд)', price: 1500 },
@@ -2647,7 +3497,7 @@
                 expenses: [],
                 dailyLogs: {},
                 notes: []
-            };
+            });
             saveState();
             renderAll();
             closeModal('settings-modal');
@@ -2664,12 +3514,99 @@
             renderCrm();
             renderReports();
             renderVault();
+            if (window.renderOutreach) renderOutreach();
         }
 
         window.onload = function() {
             applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+            const checkInput = document.getElementById('decomp-avg-check');
+            if (checkInput) {
+                checkInput.addEventListener('input', () => {
+                    checkInput.dataset.touched = '1';
+                });
+            }
             switchSection('command');
         };
+    </script>
+    <script id="outreach-module">
+(function(){try{
+const KEY='mp_outreach_v1',CH=['TG-чат','TG-личка','Ozon','Kwork','Другое'],F=['s','r','w','o'],FL=['Отпр.','Ответы','Тёплые','Заказы'],P3=['r','w','o'];
+const TH={r:[15,5],w:[5,2],o:[1,0.01]};
+const SEED={"offers": [{"id": "o0", "name": "Оффер 1", "text": ""}, {"id": "o1", "name": "Оффер 2", "text": ""}, {"id": "o2", "name": "Оффер 3", "text": ""}], "chats": [{"id": "c0", "name": "Чат ТГ 1", "ch": "TG-чат"}, {"id": "c1", "name": "Чат ТГ 2", "ch": "TG-чат"}, {"id": "c2", "name": "Чат ТГ 3", "ch": "TG-чат"}, {"id": "c3", "name": "Чат ТГ 4", "ch": "TG-чат"}, {"id": "c4", "name": "Чат ТГ 5", "ch": "TG-чат"}, {"id": "c5", "name": "Чат ТГ 6", "ch": "TG-чат"}, {"id": "c6", "name": "Ozon", "ch": "Ozon"}], "cells": {"c0|o0": {"s": 8, "r": 0, "w": 0, "o": 0}, "c0|o1": {"s": 10, "r": 2, "w": 2, "o": 0}, "c0|o2": {"s": 7, "r": 2, "w": 0, "o": 0}, "c1|o0": {"s": 2, "r": 0, "w": 0, "o": 0}, "c1|o1": {"s": 7, "r": 0, "w": 0, "o": 0}, "c1|o2": {"s": 10, "r": 0, "w": 0, "o": 0}, "c2|o0": {"s": 21, "r": 1, "w": 0, "o": 0}, "c2|o1": {"s": 25, "r": 1, "w": 0, "o": 0}, "c2|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c3|o0": {"s": 12, "r": 0, "w": 0, "o": 0}, "c3|o1": {"s": 20, "r": 1, "w": 0, "o": 0}, "c3|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c4|o0": {"s": 16, "r": 0, "w": 0, "o": 0}, "c4|o1": {"s": 13, "r": 0, "w": 0, "o": 0}, "c4|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c5|o0": {"s": 8, "r": 0, "w": 0, "o": 0}, "c5|o1": {"s": 13, "r": 0, "w": 0, "o": 0}, "c5|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c6|o0": {"s": 20, "r": 5, "w": 1, "o": 0}, "c6|o1": {"s": 0, "r": 0, "w": 0, "o": 0}, "c6|o2": {"s": 0, "r": 0, "w": 0, "o": 0}}};
+const uid=()=>Math.random().toString(36).slice(2,9),$=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!D||!D.offers||!D.chats||!D.cells)D=SEED;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){alert('Не удалось сохранить рассылки')}};
+const cell=(c,o)=>D.cells[c+'|'+o]||(D.cells[c+'|'+o]={s:0,r:0,w:0,o:0});
+const pc=(a,b)=>b>0?(a/b*100).toFixed(1)+'%':'—';
+const tot=(cs,os)=>{const t={s:0,r:0,w:0,o:0};cs.forEach(c=>os.forEach(o=>{const x=D.cells[c.id+'|'+o.id];if(x)F.forEach(f=>t[f]+=x[f]||0)}));return t};
+const st=document.createElement('style');st.textContent=`.ot-t{width:100%;padding:.4rem .6rem;border-radius:.6rem;background:var(--bg-surface);border:1px solid var(--border-strong);color:var(--text-primary)}
+.ot-b{padding:.35rem .8rem;border-radius:.75rem;font-size:.75rem;font-weight:600;background:var(--accent-soft);color:var(--accent-text);cursor:pointer}
+.ot-wrap{overflow-x:auto;border:1px solid var(--border-hairline);border-radius:1rem;background:var(--bg-surface)}
+.ot-tb{border-collapse:separate;border-spacing:0;width:100%;font-size:.8rem}
+.ot-tb th,.ot-tb td{padding:.45rem .5rem;border-bottom:1px solid var(--border-hairline);text-align:center;white-space:nowrap}
+.ot-tb thead th{background:var(--bg-subtle);color:var(--text-muted);font-weight:600}
+.ot-gh{color:var(--accent-text)!important;font-weight:700!important;font-size:.85rem;border-left:1px solid var(--border-hairline)}
+.ot-gl{border-left:1px solid var(--border-hairline)}
+.ot-sticky{position:sticky;left:0;z-index:1;background:var(--bg-surface);text-align:left!important;min-width:10rem}
+.ot-tb thead .ot-sticky{background:var(--bg-subtle)}
+.ot-in{width:3.2rem;text-align:center;border:1px solid transparent;border-radius:.5rem;background:transparent;padding:.2rem;font-weight:600;color:var(--text-primary)}
+.ot-name,.ot-sel{background:transparent;border:1px solid transparent;border-radius:.5rem;padding:.25rem .4rem;color:var(--text-primary);font-weight:600}
+.ot-in:hover,.ot-in:focus,.ot-name:hover,.ot-name:focus,.ot-sel:hover{border-color:var(--border-strong);background:var(--bg-surface);outline:none}
+.ot-p{font-size:.68rem;margin-top:.1rem;border-radius:999px;padding:.05rem .4rem;display:inline-block;min-width:2.6rem;color:var(--text-muted)}
+.ot-p.g{background:rgba(34,160,90,.16);color:#1f9d55}.ot-p.y{background:rgba(230,160,30,.2);color:#b7791f}
+.ot-tot{background:var(--accent-soft)}.ot-v{font-weight:700}
+.ot-foot td{font-weight:700;border-top:2px solid var(--border-strong);background:var(--bg-subtle)}.ot-foot .ot-tot{background:var(--accent-soft)}
+.ot-bad{border-color:#e5484d!important;background:rgba(229,72,77,.1)!important}`;
+document.head.appendChild(st);
+const grp=i=>i%2?'background:color-mix(in srgb,var(--accent) 6%,transparent)':'';
+function render(force){const sec=$('section-outreach');if(!sec)return;
+if(force!==true&&!sec.classList.contains('hidden')&&sec.contains(document.activeElement))return;
+const O=D.offers,C=D.chats;
+let h='<div class="flex flex-wrap gap-2 items-center"><button class="ot-b" onclick="Out.addChat()">+ Чат</button><button class="ot-b" onclick="Out.addOffer()">+ Оффер</button><button class="ot-b" onclick="Out.csv()">Скопировать CSV</button><span style="color:var(--text-muted)" class="text-xs">Данные входят в общий экспорт/импорт сайта. Заказы в % — от отправленных; зелёный/жёлтый — выше/около нормы (ответы 15/5%, тёплые 5/2%, заказы 1%).</span></div>';
+h+='<div id="o-sum" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3"></div>';
+h+='<div class="ot-wrap"><table class="ot-tb"><thead><tr><th class="ot-sticky" rowspan="2">Чат</th><th rowspan="2">Канал</th>'+O.map((o,i)=>`<th colspan="4" class="ot-gh" style="${grp(i)}"><span id="oh-${o.id}">${esc(o.name)}</span></th>`).join('')+'<th colspan="4" class="ot-gh ot-tot">Итого по чату</th><th rowspan="2"></th></tr><tr>'+[...O,{}].map((o,i)=>FL.map((l,k)=>`<th class="${k===0?'ot-gl':''} ${i===O.length?'ot-tot':''}" style="${i<O.length?grp(i):''}">${l}</th>`).join('')).join('')+'</tr></thead><tbody>';
+C.forEach(c=>{h+=`<tr><td class="ot-sticky"><input class="ot-name" value="${esc(c.name)}" oninput="Out.cn('${c.id}',this.value)"/></td><td><select class="ot-sel" onchange="Out.cc('${c.id}',this.value)">${CH.map(x=>`<option ${x===c.ch?'selected':''}>${x}</option>`).join('')}</select></td>`;
+O.forEach((o,i)=>{const x=cell(c.id,o.id);h+=F.map((f,k)=>`<td class="${k===0?'ot-gl':''}" style="${grp(i)}"><input type="number" min="0" class="ot-in" id="i-${c.id}-${o.id}-${f}" value="${x[f]}" oninput="Out.set('${c.id}','${o.id}','${f}',this.value)"/><br>${k?`<span class="ot-p" id="p-${c.id}-${o.id}-${f}"></span>`:'<span class="ot-p">&nbsp;</span>'}</td>`).join('')});
+h+=F.map((f,k)=>`<td class="ot-tot ${k===0?'ot-gl':''}"><div class="ot-v" id="t-${c.id}-${f}"></div>${k?`<span class="ot-p" id="p-${c.id}-T-${f}"></span>`:''}</td>`).join('')+`<td><button class="ot-b" onclick="Out.delChat('${c.id}')">✕</button></td></tr>`});
+h+='</tbody><tfoot><tr class="ot-foot"><td class="ot-sticky">Итого по офферу</td><td></td>'+[...O,{id:'T'}].map((o,i)=>F.map((f,k)=>`<td class="${k===0?'ot-gl':''} ${o.id==='T'?'ot-tot':''}"><div class="ot-v" id="f-${o.id}-${f}"></div>${k?`<span class="ot-p" id="fp-${o.id}-${f}"></span>`:''}</td>`).join('')).join('')+'<td></td></tr></tfoot></table></div>';
+h+='<div class="studio-card p-4"><div class="font-display font-bold mb-3">Офферы</div><div class="grid md:grid-cols-3 gap-3">'+O.map(o=>`<div class="space-y-2"><div class="flex gap-2"><input class="ot-t" value="${esc(o.name)}" oninput="Out.on('${o.id}',this.value)"/><button class="ot-b" onclick="Out.delOffer('${o.id}')">✕</button></div><textarea class="ot-t" rows="4" placeholder="Текст оффера" oninput="Out.ot('${o.id}',this.value)">${esc(o.text)}</textarea><div id="os-${o.id}" style="color:var(--text-muted)" class="text-xs"></div></div>`).join('')+'</div></div>';
+h+='<div id="o-ch" class="studio-card p-4"></div>';
+sec.innerHTML=h;calc()}
+function calc(){const O=D.offers,C=D.chats,set=(i,v)=>{const e=$(i);if(e)e.textContent=v};
+const sp=(i,a,b,k)=>{const e=$(i);if(!e)return;const v=b>0?a/b*100:0;e.textContent=pc(a,b);e.className='ot-p'+(b>0&&v>=TH[k][0]?' g':b>0&&v>=TH[k][1]?' y':'')};
+C.forEach(c=>{const t=tot([c],O);F.forEach(f=>set('t-'+c.id+'-'+f,t[f]));P3.forEach(f=>sp('p-'+c.id+'-T-'+f,t[f],t.s,f));
+O.forEach(o=>{const x=cell(c.id,o.id);P3.forEach(f=>sp('p-'+c.id+'-'+o.id+'-'+f,x[f],x.s,f));F.forEach(f=>{const i=$('i-'+c.id+'-'+o.id+'-'+f);if(i)i.classList.toggle('ot-bad',(f==='r'&&x.r>x.s)||(f==='w'&&x.w>x.r))})})});
+O.forEach(o=>{const t=tot(C,[o]);F.forEach(f=>set('f-'+o.id+'-'+f,t[f]));P3.forEach(f=>sp('fp-'+o.id+'-'+f,t[f],t.s,f));set('os-'+o.id,`отпр. ${t.s} · ответы ${pc(t.r,t.s)} · тёплые ${pc(t.w,t.s)} · заказы ${pc(t.o,t.s)}`)});
+const T=tot(C,O);F.forEach(f=>set('f-T-'+f,T[f]));P3.forEach(f=>sp('fp-T-'+f,T[f],T.s,f));
+let bo=null,bc=null;O.forEach(o=>{const t=tot(C,[o]);if(t.s>=20&&(!bo||t.w/t.s>bo.v))bo={n:o.name,v:t.w/t.s}});
+CH.forEach(ch=>{const t=tot(C.filter(c=>c.ch===ch),O);if(t.s>=20&&(!bc||t.w/t.s>bc.v))bc={n:ch,v:t.w/t.s}});
+const cd=(a,b,s)=>`<div class="studio-card p-4"><div style="color:var(--text-muted)" class="text-xs">${a}</div><div class="font-display font-bold text-xl font-mono-num">${b}</div><div style="color:var(--text-muted)" class="text-xs">${s||'&nbsp;'}</div></div>`;
+const sm=$('o-sum');if(sm)sm.innerHTML=cd('Отправлено',T.s)+cd('Ответов',T.r,pc(T.r,T.s))+cd('Тёплых',T.w,pc(T.w,T.s))+cd('Заказов',T.o,pc(T.o,T.s)+' → калькулятор на главной')+cd('Лучший оффер (≥20 отпр.)',bo?esc(bo.n):'—',bo?'тёплых '+(bo.v*100).toFixed(1)+'%':'мало данных')+cd('Лучший канал (≥20 отпр.)',bc?bc.n:'—',bc?'тёплых '+(bc.v*100).toFixed(1)+'%':'мало данных');
+const cs=$('o-ch');if(cs)cs.innerHTML='<div class="font-display font-bold mb-2">По каналам</div><div class="ot-wrap"><table class="ot-tb"><thead><tr><th class="ot-sticky">Канал</th><th>Отпр.</th><th>Ответы</th><th>Тёплые</th><th>Заказы</th></tr></thead>'+CH.map(ch=>{const t=tot(C.filter(c=>c.ch===ch),O);return t.s?`<tr><td class="ot-sticky">${ch}</td><td>${t.s}</td><td>${t.r} · ${pc(t.r,t.s)}</td><td>${t.w} · ${pc(t.w,t.s)}</td><td>${t.o} · ${pc(t.o,t.s)}</td></tr>`:''}).join('')+'</table></div>';
+sync(T)}
+function sync(T){const dc=$('decomp-conv-pct');if(!dc)return;
+if(!dc.dataset.bound){dc.dataset.bound='1';dc.addEventListener('input',e=>{if(e.isTrusted){dc.dataset.manual='1';calc()}});const lab=dc.previousElementSibling;if(lab)lab.insertAdjacentHTML('beforeend',' <a id="decomp-auto" style="color:var(--accent-text);cursor:pointer"></a>');
+document.addEventListener('click',e=>{if(e.target&&e.target.id==='decomp-auto'){delete dc.dataset.manual;calc()}})}
+const tag=$('decomp-auto');
+if(T.s<20){if(tag)tag.textContent='· авто: мало данных (<20 отправок)';return}
+if(dc.dataset.manual){if(tag)tag.textContent='· вручную, вернуть авто';return}
+const p=Math.max(0.1,Math.round(T.o/T.s*1000)/10);
+if(tag)tag.textContent=`· авто из «Рассылки»: ${T.o} из ${T.s}`;
+if(Number(dc.value)!==p){dc.value=p;if(window.renderDecompositionCalculator)renderDecompositionCalculator()}}
+window.Out={set(c,o,f,v){cell(c,o)[f]=Math.max(0,parseInt(v)||0);save();calc()},
+on(id,v){D.offers.find(o=>o.id===id).name=v;save();const e=$('oh-'+id);if(e)e.textContent=v},ot(id,v){D.offers.find(o=>o.id===id).text=v;save()},
+cn(id,v){D.chats.find(c=>c.id===id).name=v;save()},cc(id,v){D.chats.find(c=>c.id===id).ch=v;save();calc()},
+addChat(){D.chats.push({id:uid(),name:'Новый чат',ch:'TG-чат'});save();render(true)},addOffer(){D.offers.push({id:uid(),name:'Оффер '+(D.offers.length+1),text:''});save();render(true)},
+delChat(id){if(!confirm('Удалить чат и его данные?'))return;D.chats=D.chats.filter(c=>c.id!==id);Object.keys(D.cells).forEach(k=>{if(k.startsWith(id+'|'))delete D.cells[k]});save();render(true)},
+delOffer(id){if(!confirm('Удалить оффер и его данные по всем чатам?'))return;D.offers=D.offers.filter(o=>o.id!==id);Object.keys(D.cells).forEach(k=>{if(k.endsWith('|'+id))delete D.cells[k]});save();render(true)},
+csv(){const r=[['чат','канал','оффер','отправлено','ответов','тёплых','заказов']];D.chats.forEach(c=>D.offers.forEach(o=>{const x=cell(c.id,o.id);r.push([c.name,c.ch,o.name,x.s,x.r,x.w,x.o])}));const t=r.map(a=>a.join('\t')).join('\n');navigator.clipboard.writeText(t).then(()=>alert('Скопировано, вставь в Excel/Sheets'),()=>prompt('Скопируй:',t))}};
+window.getOutreachData=()=>D;
+window.setOutreachData=x=>{if(x&&x.offers&&x.chats&&x.cells){D=x;save();render(true)}};
+window.renderOutreach=render;
+}catch(e){console.error('Outreach module',e)}})();
+
     </script>
 </body>
 </html>
