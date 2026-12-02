@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,136 +7,401 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['Manrope', 'Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Manrope', 'monospace'],
                     }
                 }
             }
         }
     </script>
     <style>
-        :root {
-            --bg-canvas: #F8F9FB;
-            --bg-surface: #FFFFFF;
-            --bg-subtle: #F2F4F7;
-            --bg-hover: #EAEEF4;
-            --border-hairline: #E4E7EC;
-            --border-strong: #D0D5DD;
-            --text-primary: #101828;
-            --text-secondary: #475467;
-            --text-muted: #667085;
-            --accent: #4F46E5;
-            --accent-hover: #4338CA;
-            --accent-soft: #EEF2FF;
-            --accent-text: #3730A3;
-            --success: #059669;
-            --success-soft: #ECFDF5;
-            --danger: #DC2626;
-            --danger-soft: #FEF2F2;
-            --shadow-card: 0 1px 3px rgba(16, 24, 40, 0.04), 0 1px 2px rgba(16, 24, 40, 0.02);
+        :root, html.dark {
+            --bg-canvas: #08090B;
+            --bg-surface: #111215;
+            --bg-subtle: rgba(255, 255, 255, 0.042);
+            --bg-hover: rgba(255, 255, 255, 0.08);
+            --border-hairline: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+            --text-primary: #F4F4F5;
+            --text-secondary: #A1A1AA;
+            --text-muted: #71717A;
+            --accent: #F4F4F5;
+            --accent-hover: #FFFFFF;
+            --accent-soft: rgba(255, 255, 255, 0.09);
+            --accent-text: #0A0A0B;
+            --success: #34D399;
+            --success-soft: rgba(52, 211, 153, 0.13);
+            --danger: #FB7185;
+            --danger-soft: rgba(251, 113, 133, 0.13);
+            --warning: #FBBF24;
+            --warning-soft: rgba(251, 191, 36, 0.14);
         }
 
-        html.dark {
-            --bg-canvas: #0B0D11;
-            --bg-surface: #12151C;
-            --bg-subtle: #181C26;
-            --bg-hover: #202533;
-            --border-hairline: #232836;
-            --border-strong: #2F3648;
-            --text-primary: #F9FAFB;
-            --text-secondary: #9CA3AF;
-            --text-muted: #6B7280;
-            --accent: #6366F1;
-            --accent-hover: #818CF8;
-            --accent-soft: rgba(99, 102, 241, 0.14);
-            --accent-text: #A5B4FC;
-            --success: #10B981;
-            --success-soft: rgba(16, 185, 129, 0.14);
-            --danger: #F87171;
-            --danger-soft: rgba(248, 113, 113, 0.14);
-            --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+        html {
+            color-scheme: dark;
         }
 
         body {
             background-color: var(--bg-canvas);
             color: var(--text-primary);
-            font-size: 14.5px;
+            font-family: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-size: 14px;
             line-height: 1.55;
-            transition: background-color 0.2s ease, color 0.2s ease;
+            overflow-x: hidden;
         }
 
+        /* Мягкие радиальные световые акценты обсидианового фона */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(960px 540px at 85% -8%, rgba(255, 255, 255, 0.075), transparent 62%),
+                radial-gradient(840px 520px at -8% 108%, rgba(255, 255, 255, 0.052), transparent 62%),
+                radial-gradient(560px 420px at 55% 55%, rgba(255, 255, 255, 0.022), transparent 72%);
+        }
+
+        .font-display {
+            font-family: 'Manrope', sans-serif;
+            letter-spacing: -0.025em;
+        }
+
+        .font-mono-num {
+            font-family: 'JetBrains Mono', 'Manrope', monospace;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            letter-spacing: -0.03em;
+            font-weight: 700;
+        }
+
+        /* Классическая левая боковая панель в стеклянном стиле */
+        aside.studio-sidebar {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-right: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.03);
+        }
+
+        /* Главные стеклянные карточки */
         .studio-card {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-hairline);
-            box-shadow: var(--shadow-card);
-            border-radius: 20px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.018));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 26px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 24px 50px -34px #000000;
             position: relative;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+        }
+
+        .studio-card:hover {
+            border-color: rgba(255, 255, 255, 0.14);
         }
 
         .studio-card-featured {
             background:
-                radial-gradient(circle at 92% 10%, rgba(79, 70, 229, 0.08), transparent 45%),
-                radial-gradient(circle at 12% 95%, rgba(5, 150, 105, 0.07), transparent 45%),
-                var(--bg-surface);
+                radial-gradient(circle at 92% 0%, rgba(255, 255, 255, 0.09), transparent 46%),
+                linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
         }
 
-        html.dark .studio-card-featured {
-            background:
-                radial-gradient(circle at 92% 10%, rgba(99, 102, 241, 0.16), transparent 48%),
-                radial-gradient(circle at 12% 95%, rgba(16, 185, 129, 0.12), transparent 48%),
-                var(--bg-surface);
-        }
-
+        /* Вложенные стеклянные плашки */
         .studio-subtle {
-            background-color: var(--bg-subtle);
-            border: 1px solid var(--border-hairline);
-            border-radius: 14px;
-            transition: background-color 0.15s ease, border-color 0.15s ease;
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035);
+            transition: background-color 0.18s ease, border-color 0.18s ease;
         }
 
+        .studio-subtle:hover {
+            background-color: rgba(255, 255, 255, 0.065);
+            border-color: rgba(255, 255, 255, 0.12);
+        }
+
+        /* Активные переключатели */
         .studio-pill-active {
-            background: linear-gradient(135deg, var(--accent), #6366F1);
-            color: #FFFFFF !important;
-            box-shadow: 0 4px 14px -2px rgba(79, 70, 229, 0.38);
+            background: #F4F4F5 !important;
+            color: #0A0A0B !important;
+            font-weight: 700;
+            box-shadow: 0 0 26px -6px rgba(255, 255, 255, 0.42);
         }
 
-        .studio-input {
-            background-color: var(--bg-surface);
-            border: 1px solid var(--border-strong);
-            color: var(--text-primary);
-            border-radius: 12px;
-            font-size: 14px;
-            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        /* Светлые CTA-кнопки */
+        .studio-btn-primary {
+            background: #F4F4F5;
+            color: #0A0A0B;
+            font-weight: 700;
+            border-radius: 14px;
+            box-shadow: 0 0 24px -6px rgba(255, 255, 255, 0.35);
+            transition: background-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
         }
 
-        .studio-input:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-soft);
+        .studio-btn-primary:hover {
+            background: #FFFFFF;
+            box-shadow: 0 0 30px -4px rgba(255, 255, 255, 0.5);
         }
 
+        .studio-btn-primary:active,
         .action-press:active {
-            transform: scale(0.96);
+            transform: scale(0.97);
         }
 
-        .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
-        .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+        /* Поля ввода */
+        .studio-input,
+        input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+        select,
+        textarea {
+            background-color: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border-radius: 14px;
+            font-size: 13.5px;
+            transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+        }
 
+        .studio-input:focus,
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            background-color: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07);
+        }
+
+        select option {
+            background-color: #141519;
+            color: #F4F4F5;
+        }
+
+        ::placeholder {
+            color: #62636C;
+        }
+
+        /* Модальные окна */
+        .studio-modal-backdrop {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(0, 0, 0, 0.66);
+        }
+
+        .studio-modal-card {
+            background: linear-gradient(180deg, #141519, #0E0F12);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 26px;
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                0 40px 90px -30px #000000;
+        }
+
+        /* Навигация в левом меню */
+        .nav-btn {
+            border-radius: 14px;
+            border: 1px solid transparent;
+            transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: rgba(255, 255, 255, 0.055);
+        }
+
+        .nav-btn-active {
+            background-color: rgba(255, 255, 255, 0.1) !important;
+            color: #FFFFFF !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+
+        /* Плавное появление секций */
+        .app-section:not(.hidden) {
+            animation: rise 0.34s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(7px); }
+            to { opacity: 1; transform: none; }
+        }
+
+        /* Скроллбары */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
-
+        ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 999px; }
+        ::selection { background: rgba(255, 255, 255, 0.22); }
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ==================== МАТРИЦА РАССЫЛОК «ЧАТЫ × ОФФЕРЫ» В СТЕКЛЯННОМ СТИЛЕ ==================== */
+        .ot-t {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: 'Manrope', sans-serif;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+        }
+        .ot-t:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.07);
+        }
+        .ot-b {
+            padding: 0.45rem 0.9rem;
+            border-radius: 13px;
+            font-size: 12.5px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+        .ot-b:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.16);
+        }
+        .ot-wrap {
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.016));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow:
+                inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                0 24px 50px -34px #000000;
+        }
+        .ot-tb {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+            font-size: 12.5px;
+        }
+        .ot-tb th, .ot-tb td {
+            padding: 0.52rem 0.55rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+            text-align: center;
+            white-space: nowrap;
+        }
+        .ot-tb thead th {
+            background: rgba(255, 255, 255, 0.035);
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .ot-gh {
+            color: #FFFFFF !important;
+            font-weight: 700 !important;
+            font-size: 13px;
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ot-gl {
+            border-left: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .ot-sticky {
+            position: sticky;
+            left: 0;
+            z-index: 2;
+            background: #0f1013;
+            text-align: left !important;
+            min-width: 11rem;
+            box-shadow: 4px 0 14px -6px rgba(0, 0, 0, 0.7);
+        }
+        .ot-tb thead .ot-sticky {
+            background: #14161a;
+        }
+        .ot-tb tbody tr:hover td:not(.ot-sticky) {
+            background-color: rgba(255, 255, 255, 0.025);
+        }
+        .ot-in {
+            width: 3.3rem;
+            text-align: center;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: transparent;
+            padding: 0.22rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+            transition: border-color 0.14s ease, background-color 0.14s ease;
+        }
+        .ot-name, .ot-sel {
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            padding: 0.25rem 0.45rem;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-family: 'Manrope', sans-serif;
+            transition: border-color 0.14s ease, background-color 0.14s ease;
+        }
+        .ot-in:hover, .ot-in:focus, .ot-name:hover, .ot-name:focus, .ot-sel:hover, .ot-sel:focus {
+            border-color: rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.06);
+            outline: none;
+        }
+        .ot-p {
+            font-size: 11px;
+            margin-top: 0.18rem;
+            border-radius: 999px;
+            padding: 0.06rem 0.45rem;
+            display: inline-block;
+            min-width: 2.65rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        .ot-p.g {
+            background: rgba(52, 211, 153, 0.15);
+            color: #34D399;
+        }
+        .ot-p.y {
+            background: rgba(251, 191, 36, 0.16);
+            color: #FBBF24;
+        }
+        .ot-tot {
+            background: rgba(255, 255, 255, 0.055);
+        }
+        .ot-v {
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            font-variant-numeric: tabular-nums;
+            color: var(--text-primary);
+        }
+        .ot-foot td {
+            font-weight: 700;
+            border-top: 1px solid rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.045);
+        }
+        .ot-foot .ot-sticky {
+            background: #131519;
+        }
+        .ot-foot .ot-tot {
+            background: rgba(255, 255, 255, 0.08);
+        }
+        .ot-bad {
+            border-color: rgba(251, 113, 133, 0.7) !important;
+            background: rgba(251, 113, 133, 0.14) !important;
+        }
     </style>
 </head>
 <body class="min-h-screen antialiased flex flex-col lg:flex-row">
@@ -144,179 +409,175 @@
     <!-- Уведомления -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- ==================== ЛЕВАЯ БОКОВАЯ ПАНЕЛЬ ==================== -->
-    <aside style="background-color: var(--bg-surface); border-color: var(--border-hairline);" class="w-full lg:w-[264px] lg:min-h-screen border-b lg:border-b-0 lg:border-r flex flex-col justify-between shrink-0 sticky top-0 z-30">
+    <!-- ==================== ЛЕВОЕ МЕНЮ (264px на десктопе) ==================== -->
+    <aside style="border-color: var(--border-hairline);" class="studio-sidebar w-full lg:w-[264px] flex flex-col justify-between shrink-0 sticky top-0 z-30 lg:h-screen lg:overflow-y-auto">
         <div>
-            <!-- Шапка бренда + Переключатель светлой/тёмной темы -->
-            <div style="border-color: var(--border-hairline);" class="px-5 py-4 lg:py-5 border-b flex items-center justify-between gap-2">
+            <!-- Бренд -->
+            <div style="border-color: var(--border-hairline);" class="px-5 py-4 lg:py-5 border-b flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3 min-w-0">
-                    <div style="background-color: var(--accent);" class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-display font-extrabold text-sm shrink-0">
+                    <div class="w-10 h-10 rounded-xl bg-[#F4F4F5] text-[#0A0A0B] flex items-center justify-center font-display font-extrabold text-sm shrink-0 shadow-[0_0_24px_-4px_rgba(255,255,255,0.35)]">
                         MP
                     </div>
                     <div class="min-w-0">
-                        <div style="color: var(--text-primary);" class="font-display font-bold text-[15px] tracking-tight truncate">MP Studio OS</div>
+                        <div class="font-display font-bold text-[15px] text-white tracking-tight truncate">MP Studio OS</div>
                         <div style="color: var(--text-muted);" class="text-xs truncate">WB & Ozon Дизайн</div>
                     </div>
                 </div>
-
-                <button onclick="toggleTheme()" id="theme-toggle-btn" class="studio-subtle px-2.5 py-2 text-sm font-medium flex items-center gap-1.5 hover:opacity-85 transition cursor-pointer shrink-0" title="Переключить светлую и тёмную тему">
-                    <span id="theme-icon">🌙</span>
-                    <span id="theme-label" class="hidden sm:inline text-xs" style="color: var(--text-secondary);">Тёмная</span>
-                </button>
             </div>
 
-            <!-- Выбор месяца -->
-            <div style="border-color: var(--border-hairline);" class="px-4 py-3.5 border-b">
-                <div class="studio-subtle flex items-center justify-between p-1.5">
-                    <button onclick="shiftSelectedMonth(-1)" style="color: var(--text-secondary);" class="w-8 h-8 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center text-xs transition cursor-pointer" title="Предыдущий месяц">◀</button>
-                    <span id="global-month-label" style="color: var(--text-primary);" class="font-display font-bold text-sm">Ноябрь 2026</span>
-                    <button onclick="shiftSelectedMonth(1)" style="color: var(--text-secondary);" class="w-8 h-8 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-center text-xs transition cursor-pointer" title="Следующий месяц">▶</button>
+            <!-- Селектор месяца -->
+            <div style="border-color: var(--border-hairline);" class="px-4 py-3 border-b">
+                <div class="studio-subtle flex items-center justify-between px-2 py-1.5">
+                    <button type="button" onclick="shiftSelectedMonth(-1)" style="color: var(--text-secondary);" class="p-1.5 rounded-lg hover:bg-white/10 hover:text-white text-xs transition cursor-pointer" title="Предыдущий месяц">◀</button>
+                    <span id="global-month-label" class="font-display font-bold text-sm text-white">Ноябрь 2026</span>
+                    <button type="button" onclick="shiftSelectedMonth(1)" style="color: var(--text-secondary);" class="p-1.5 rounded-lg hover:bg-white/10 hover:text-white text-xs transition cursor-pointer" title="Следующий месяц">▶</button>
                 </div>
             </div>
 
-            <!-- Основные разделы -->
+            <!-- Вертикальный список навигации по 5 разделам -->
             <nav class="p-3 flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar">
-                <button onclick="switchSection('command')" data-nav="command" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                <button type="button" onclick="switchSection('command')" data-nav="command" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap cursor-pointer">
                     <span>🎯</span>
                     <span>Обзор и фокус</span>
                 </button>
-                <button onclick="switchSection('crm')" data-nav="crm" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                <button type="button" onclick="switchSection('crm')" data-nav="crm" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap cursor-pointer">
                     <span>📦</span>
                     <span>Заказы и клиенты</span>
-                    <span id="nav-orders-count" class="ml-auto text-xs font-mono-num px-2 py-0.5 rounded-full studio-subtle">0</span>
+                    <span id="nav-orders-count" class="ml-auto text-xs font-mono-num px-2 py-0.5 rounded-full bg-white/[0.08] text-zinc-200">0</span>
                 </button>
-                <button onclick="switchSection('reports')" data-nav="reports" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                <button type="button" onclick="switchSection('reports')" data-nav="reports" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap cursor-pointer">
                     <span>📊</span>
                     <span>Отчёты</span>
                 </button>
-                <button onclick="switchSection('vault')" data-nav="vault" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                <button type="button" onclick="switchSection('vault')" data-nav="vault" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap cursor-pointer">
                     <span>💡</span>
                     <span>Вложения и заметки</span>
                 </button>
-                <button onclick="switchSection('outreach')" data-nav="outreach" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer">
+                <button type="button" onclick="switchSection('outreach')" data-nav="outreach" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium whitespace-nowrap cursor-pointer">
                     <span>📨</span>
                     <span>Рассылки</span>
                 </button>
             </nav>
         </div>
 
-        <!-- Действия снизу (Десктоп) -->
+        <!-- Нижний блок кнопок (Десктоп) -->
         <div style="border-color: var(--border-hairline);" class="hidden lg:block p-4 border-t space-y-2">
-            <button onclick="openOrderModal()" style="background-color: var(--accent);" class="w-full py-2.5 px-4 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+            <button type="button" onclick="openOrderModal()" class="studio-btn-primary w-full py-2.5 px-4 text-sm cursor-pointer">
                 + Новый заказ
             </button>
-            <button onclick="openSettingsModal()" style="color: var(--text-secondary);" class="w-full py-2 px-3 rounded-xl studio-subtle text-xs font-medium hover:opacity-85 transition cursor-pointer">
+            <button type="button" onclick="openSettingsModal()" style="color: var(--text-secondary);" class="w-full py-2 px-3 studio-subtle text-xs font-semibold hover:text-white cursor-pointer">
                 Настройки и данные
             </button>
         </div>
     </aside>
 
-    <!-- ==================== ОСНОВНОЙ КОНТЕНТ ==================== -->
+    <!-- ==================== ОСНОВНАЯ ОБЛАСТЬ ==================== -->
     <div class="flex-1 flex flex-col min-w-0">
-        <!-- Верхняя панель -->
-        <header style="background-color: var(--bg-surface); border-color: var(--border-hairline);" class="border-b px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-20">
+        <!-- Адаптивная верхняя шапка -->
+        <header style="border-color: var(--border-hairline); background: rgba(8, 9, 11, 0.72); backdrop-filter: blur(16px);" class="sticky top-0 z-20 border-b px-4 sm:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
             <div>
-                <h1 id="header-section-title" style="color: var(--text-primary);" class="font-display font-bold text-xl tracking-tight">Обзор и фокус</h1>
-                <p id="header-section-subtitle" style="color: var(--text-muted);" class="text-sm">Рейтинг, цель месяца и задачи на день</p>
+                <h1 id="header-section-title" class="font-display font-bold text-lg sm:text-xl text-white tracking-tight">Обзор и фокус</h1>
+                <p id="header-section-subtitle" style="color: var(--text-muted);" class="text-xs">Рейтинг, цель месяца и задачи на день</p>
             </div>
 
             <div class="flex items-center gap-2.5">
-                <div class="studio-subtle flex items-center gap-1.5 px-2.5 py-1.5">
-                    <button type="button" onclick="shiftSelectedDay(-1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">◀</button>
-                    <input type="date" id="global-day-picker" onchange="onGlobalDayChange(this.value)" style="color: var(--text-primary);" class="bg-transparent text-xs sm:text-sm font-mono-num font-semibold focus:outline-none cursor-pointer">
-                    <button type="button" onclick="shiftSelectedDay(1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded text-xs hover:opacity-80 cursor-pointer">▶</button>
+                <div class="studio-subtle flex items-center gap-1 px-2.5 py-1">
+                    <button type="button" onclick="shiftSelectedDay(-1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded-lg text-xs hover:text-white hover:bg-white/10 transition cursor-pointer">◀</button>
+                    <input type="date" id="global-day-picker" onchange="onGlobalDayChange(this.value)" class="!bg-transparent !border-0 !p-0 !shadow-none text-xs sm:text-sm font-mono-num font-semibold text-white focus:outline-none cursor-pointer">
+                    <button type="button" onclick="shiftSelectedDay(1)" style="color: var(--text-secondary);" class="px-1.5 py-0.5 rounded-lg text-xs hover:text-white hover:bg-white/10 transition cursor-pointer">▶</button>
                 </div>
 
-                <button onclick="openOrderModal()" style="background-color: var(--accent);" class="lg:hidden px-3.5 py-2 rounded-xl text-white text-xs font-semibold cursor-pointer">
+                <button type="button" onclick="openOrderModal()" class="lg:hidden studio-btn-primary px-3 py-1.5 text-xs cursor-pointer">
                     + Заказ
                 </button>
-                <button onclick="openSettingsModal()" style="color: var(--text-secondary);" class="lg:hidden studio-subtle p-2 text-xs cursor-pointer" title="Настройки">
+                <button type="button" onclick="openSettingsModal()" style="color: var(--text-secondary);" class="lg:hidden studio-subtle p-1.5 text-xs hover:text-white cursor-pointer" title="Настройки">
                     ⚙️
                 </button>
             </div>
         </header>
 
-        <main class="flex-1 p-4 sm:p-7 lg:p-9 max-w-[1280px] w-full mx-auto">
+        <main class="flex-1 px-4 sm:px-8 py-6 max-w-[1280px] w-full mx-auto">
 
             <!-- ===================================================================== -->
             <!-- РАЗДЕЛ 1: ОБЗОР И ФОКУС                                               -->
             <!-- ===================================================================== -->
-            <section id="section-command" class="app-section space-y-7">
+            <section id="section-command" class="app-section space-y-6">
 
-                <!-- Главный блок: Рейтинг дня/месяца + Цель месяца -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Верхний ряд: Рейтинг + Цель месяца и калькулятор декомпозиции -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                    <!-- Рейтинг (5 колонок) -->
+                    <!-- Рейтинг студии -->
                     <div class="lg:col-span-5 studio-card studio-card-featured p-6 flex flex-col justify-between gap-6">
-                        <div class="flex items-center justify-between">
+                        <div class="flex items-start justify-between gap-3">
                             <div>
-                                <span style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Рейтинг</span>
-                                <div style="color: var(--text-muted);" class="text-xs mt-0.5">Индекс продуктивности студии</div>
+                                <span style="color: var(--text-muted);" class="text-xs font-bold uppercase tracking-wider">Рейтинг студии</span>
+                                <div style="color: var(--text-secondary);" class="text-xs mt-1">Взвешенный индекс темпа работы</div>
                             </div>
-                            <span id="hero-grade-badge" style="background-color: var(--accent-soft); color: var(--accent-text);" class="px-3 py-1 rounded-full text-xs font-semibold">
+                            <span id="hero-grade-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/[0.08] text-white border border-white/[0.12] shrink-0">
                                 Рабочий ритм
                             </span>
                         </div>
 
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="studio-subtle p-4">
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div class="studio-subtle p-4 flex flex-col justify-between">
                                 <div style="color: var(--text-muted);" class="text-xs font-medium">За день (<span id="hero-day-short">сегодня</span>)</div>
                                 <div class="flex items-baseline gap-1.5 mt-2">
-                                    <span id="hero-day-score" style="color: var(--text-primary);" class="font-display font-extrabold text-3xl sm:text-4xl">0</span>
-                                    <span style="color: var(--text-muted);" class="text-sm font-mono-num">/ 100</span>
+                                    <span id="hero-day-score" class="font-display font-extrabold text-3xl text-white font-mono-num">0</span>
+                                    <span style="color: var(--text-muted);" class="text-xs font-mono-num">/ 100</span>
                                 </div>
-                                <div class="w-full h-2 rounded-full overflow-hidden mt-3 bg-black/10 dark:bg-white/10">
-                                    <div id="hero-day-bar" style="background: linear-gradient(90deg, var(--accent), #818CF8); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
+                                <div class="w-full h-1.5 rounded-full overflow-hidden mt-3 bg-white/[0.08]">
+                                    <div id="hero-day-bar" style="background: #F4F4F5; width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
                                 </div>
                             </div>
 
-                            <div class="studio-subtle p-4">
+                            <div class="studio-subtle p-4 flex flex-col justify-between">
                                 <div style="color: var(--text-muted);" class="text-xs font-medium">За месяц</div>
                                 <div class="flex items-baseline gap-1.5 mt-2">
-                                    <span id="hero-month-score" style="color: var(--success);" class="font-display font-extrabold text-3xl sm:text-4xl">0</span>
-                                    <span style="color: var(--text-muted);" class="text-sm font-mono-num">/ 100</span>
+                                    <span id="hero-month-score" style="color: var(--success);" class="font-display font-extrabold text-3xl font-mono-num">0</span>
+                                    <span style="color: var(--text-muted);" class="text-xs font-mono-num">/ 100</span>
                                 </div>
-                                <div class="w-full h-2 rounded-full overflow-hidden mt-3 bg-black/10 dark:bg-white/10">
-                                    <div id="hero-month-bar" style="background: linear-gradient(90deg, var(--success), #34D399); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
+                                <div class="w-full h-1.5 rounded-full overflow-hidden mt-3 bg-white/[0.08]">
+                                    <div id="hero-month-bar" style="background: linear-gradient(90deg, var(--success), #6EE7B7); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
                                 </div>
                             </div>
                         </div>
 
-                        <div id="rating-breakdown-bars" style="border-color: var(--border-hairline); color: var(--text-secondary);" class="pt-4 border-t space-y-3 text-xs sm:text-sm"></div>
+                        <div id="rating-breakdown-bars" style="border-color: var(--border-hairline); color: var(--text-secondary);" class="pt-4 border-t space-y-3 text-xs sm:text-[13px]"></div>
                     </div>
 
-                    <!-- Цель месяца, прогноз и быстрый калькулятор декомпозиции (7 колонок) -->
+                    <!-- Цель месяца, кольцевой прогресс, прогноз и декомпозиция -->
                     <div class="lg:col-span-7 studio-card studio-card-featured p-6 flex flex-col justify-between gap-5">
                         <div class="flex flex-wrap items-start justify-between gap-3">
                             <div>
-                                <div style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Цель месяца</div>
-                                <h2 id="goal-card-title" style="color: var(--text-primary);" class="font-display font-bold text-lg mt-1">Ноябрь 2026</h2>
+                                <div style="color: var(--text-muted);" class="text-xs font-bold uppercase tracking-wider">Цель месяца</div>
+                                <h2 id="goal-card-title" class="font-display font-bold text-xl text-white mt-0.5">Ноябрь 2026</h2>
                             </div>
-                            <div class="flex flex-wrap items-center gap-2.5">
+                            <div class="flex flex-wrap items-center gap-2">
                                 <div class="studio-subtle px-3 py-1.5 flex items-center gap-2" title="Прогноз выручки к концу месяца с учётом текущего темпа и заказов в работе">
                                     <span style="color: var(--text-muted);" class="text-xs">Прогноз:</span>
-                                    <span id="goal-month-forecast" style="color: var(--accent-text);" class="font-mono-num text-xs sm:text-sm font-bold">0 ₽</span>
+                                    <span id="goal-month-forecast" class="font-mono-num text-xs sm:text-sm font-bold text-white">0 ₽</span>
                                     <span id="goal-forecast-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">0%</span>
                                 </div>
-                                <button onclick="openGoalModal()" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                                <button type="button" onclick="openGoalModal()" class="studio-subtle px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer">
                                     Изменить цель
                                 </button>
                             </div>
                         </div>
 
+                        <!-- Кольцевой прогресс и сумма -->
                         <div class="studio-subtle p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
                             <div class="flex items-center gap-4">
                                 <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
                                     <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
-                                        <circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="6" class="text-black/10 dark:text-white/10"></circle>
-                                        <circle id="goal-ring-circle" cx="32" cy="32" r="26" fill="none" stroke="var(--success)" stroke-width="6" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-500"></circle>
+                                        <circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,0.09)" stroke-width="5.5"></circle>
+                                        <circle id="goal-ring-circle" cx="32" cy="32" r="26" fill="none" stroke="var(--success)" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="163.36" class="transition-all duration-500"></circle>
                                     </svg>
                                     <span id="goal-money-pct" style="color: var(--success);" class="absolute font-mono-num text-xs font-extrabold">0%</span>
                                 </div>
                                 <div>
-                                    <div style="color: var(--text-muted);" class="text-xs font-medium">Получено на счёт (оплаты и авансы)</div>
-                                    <div class="flex items-baseline gap-2 mt-0.5 flex-wrap">
-                                        <span id="goal-money-current" style="color: var(--text-primary);" class="font-display font-extrabold text-2xl sm:text-3xl">0 ₽</span>
+                                    <div style="color: var(--text-muted);" class="text-xs font-medium">Получено на счёт (оплаты и предоплаты)</div>
+                                    <div class="flex items-baseline gap-2 mt-1 flex-wrap">
+                                        <span id="goal-money-current" class="font-display font-extrabold text-2xl sm:text-3xl text-white font-mono-num">0 ₽</span>
                                         <span id="goal-money-target" style="color: var(--text-muted);" class="text-xs sm:text-sm font-mono-num">из 80 000 ₽</span>
                                     </div>
                                 </div>
@@ -324,39 +585,40 @@
 
                             <div class="w-full sm:w-44 space-y-2">
                                 <div class="flex items-center justify-between text-xs">
-                                    <span style="color: var(--text-muted);">Прогресс цели</span>
-                                    <span id="goal-ring-sub" style="color: var(--text-primary);" class="font-mono-num font-semibold">0 / 0 ₽</span>
+                                    <span style="color: var(--text-muted);">Выполнение</span>
+                                    <span id="goal-ring-sub" class="font-mono-num font-semibold text-white">0 / 0 ₽</span>
                                 </div>
-                                <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                                    <div id="goal-money-bar" style="background: linear-gradient(90deg, var(--success), var(--accent)); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
+                                <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.09]">
+                                    <div id="goal-money-bar" style="background: linear-gradient(90deg, var(--success), #F4F4F5); width: 0%;" class="h-full rounded-full transition-all duration-500"></div>
                                 </div>
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                            <div class="studio-subtle p-4">
+                        <!-- 3 плашки темпа -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div class="studio-subtle p-3.5">
                                 <div style="color: var(--text-muted);" class="text-xs font-medium">Осталось до цели</div>
-                                <div id="plan-money-left" style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">0 ₽</div>
-                                <div id="plan-days-left" style="color: var(--text-muted);" class="text-xs mt-1">0 дн. осталось</div>
+                                <div id="plan-money-left" class="font-mono-num font-bold text-base sm:text-lg text-white mt-1">0 ₽</div>
+                                <div id="plan-days-left" style="color: var(--text-muted);" class="text-xs mt-0.5">0 дн. осталось</div>
                             </div>
 
-                            <div class="studio-subtle p-4">
-                                <div style="color: var(--accent-text);" class="text-xs font-semibold">План выручки в день</div>
-                                <div id="plan-daily-money" style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">0 ₽</div>
-                                <div id="plan-daily-orders" style="color: var(--text-muted);" class="text-xs mt-1">≈ 0 заказов</div>
+                            <div class="studio-subtle p-3.5">
+                                <div class="text-xs font-semibold text-zinc-200">План выручки в день</div>
+                                <div id="plan-daily-money" class="font-mono-num font-bold text-base sm:text-lg text-white mt-1">0 ₽</div>
+                                <div id="plan-daily-orders" style="color: var(--text-muted);" class="text-xs mt-0.5">≈ 0 заказов</div>
                             </div>
 
-                            <div class="studio-subtle p-4">
+                            <div class="studio-subtle p-3.5">
                                 <div style="color: var(--success);" class="text-xs font-semibold">Рассылки в день</div>
-                                <div id="plan-daily-outreach" style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">0 шт.</div>
-                                <div id="plan-outreach-status" style="color: var(--text-muted);" class="text-xs mt-1">0 из 0 за месяц</div>
+                                <div id="plan-daily-outreach" class="font-mono-num font-bold text-base sm:text-lg text-white mt-1">0 шт.</div>
+                                <div id="plan-outreach-status" style="color: var(--text-muted);" class="text-xs mt-0.5">0 из 0 за месяц</div>
                             </div>
                         </div>
 
-                        <!-- Быстрый калькулятор декомпозиции -->
+                        <!-- Калькулятор декомпозиции цели -->
                         <div class="studio-subtle p-4 space-y-3">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <span style="color: var(--text-primary);" class="text-xs font-bold uppercase tracking-wider">🧮 Калькулятор декомпозиции цели</span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-zinc-200">🧮 Калькулятор декомпозиции цели</span>
                                 <span id="decomp-conv-hint" style="color: var(--text-muted);" class="text-xs font-mono-num">Конверсия из касания: 2.0%</span>
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -373,54 +635,58 @@
                                     <input type="number" id="decomp-work-days" min="1" max="31" step="1" value="22" oninput="renderDecompositionCalculator()" class="studio-input w-full px-3 py-1.5 text-xs font-mono-num">
                                 </div>
                             </div>
-                            <div id="decomp-summary-line" style="color: var(--text-secondary);" class="text-xs pt-1 flex flex-wrap items-center justify-between gap-2"></div>
+                            <div id="decomp-summary-line" style="color: var(--text-secondary);" class="text-xs pt-0.5 flex flex-wrap items-center justify-between gap-2"></div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Действия дня/недели/месяца + Активные заказы -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Нижний ряд: Действия (день / неделю / месяц) + Заказы в работе -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
 
-                    <!-- Привычки / действия на день, неделю и месяц (7 колонок) -->
-                    <div class="lg:col-span-7 studio-card p-6">
-                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                            <div>
-                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Действия: <span id="tracker-scope-title" style="color: var(--accent-text);">Сегодня</span></h3>
-                                <div id="tracker-period-subtitle" style="color: var(--text-muted);" class="text-xs font-mono-num mt-0.5"></div>
+                    <!-- Трекер действий -->
+                    <div class="lg:col-span-7 studio-card p-6 flex flex-col justify-between gap-5">
+                        <div>
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-white">Действия: <span id="tracker-scope-title" class="text-zinc-300">Сегодня</span></h3>
+                                    <div id="tracker-period-subtitle" style="color: var(--text-muted);" class="text-xs font-mono-num mt-0.5"></div>
+                                </div>
+                                <button type="button" onclick="openHabitModal()" class="studio-subtle action-press px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer">
+                                    + Добавить действие
+                                </button>
                             </div>
-                            <button onclick="openHabitModal()" class="studio-subtle action-press px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
-                                + Добавить действие
-                            </button>
-                        </div>
 
-                        <!-- Переключатель горизонта действий: День / Неделя / Месяц -->
-                        <div class="studio-subtle inline-flex p-1 gap-1 mb-4">
-                            <button type="button" onclick="switchActionHorizon('day')" id="horizon-tab-day" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
-                                На день
-                            </button>
-                            <button type="button" onclick="switchActionHorizon('week')" id="horizon-tab-week" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
-                                На неделю
-                            </button>
-                            <button type="button" onclick="switchActionHorizon('month')" id="horizon-tab-month" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer">
-                                На месяц
-                            </button>
-                        </div>
+                            <div class="studio-subtle inline-flex p-1 gap-1 mb-4">
+                                <button type="button" onclick="switchActionHorizon('day')" id="horizon-tab-day" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                                    На день
+                                </button>
+                                <button type="button" onclick="switchActionHorizon('week')" id="horizon-tab-week" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                                    На неделю
+                                </button>
+                                <button type="button" onclick="switchActionHorizon('month')" id="horizon-tab-month" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer">
+                                    На месяц
+                                </button>
+                            </div>
 
-                        <div id="command-habits-list" class="space-y-3"></div>
+                            <div id="command-habits-list" class="space-y-3"></div>
+                        </div>
                     </div>
 
-                    <!-- Активные заказы с дедлайнами (5 колонок) -->
+                    <!-- Заказы в работе с дедлайнами -->
                     <div class="lg:col-span-5 studio-card p-6 flex flex-col justify-between gap-5">
                         <div>
-                            <div class="flex items-center justify-between mb-5">
-                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Заказы в работе</h3>
-                                <button onclick="switchSection('crm')" style="color: var(--accent-text);" class="text-sm font-semibold hover:underline cursor-pointer">Все →</button>
+                            <div class="flex items-center justify-between mb-4">
+                                <div>
+                                    <h3 class="font-display font-bold text-base text-white">Заказы в работе</h3>
+                                    <div style="color: var(--text-muted);" class="text-xs mt-0.5">Сортировка по ближайшим дедлайнам</div>
+                                </div>
+                                <button type="button" onclick="switchSection('crm')" class="text-xs font-semibold text-zinc-200 hover:text-white underline underline-offset-4 cursor-pointer">Все →</button>
                             </div>
 
                             <div id="command-active-orders" class="space-y-3"></div>
                         </div>
 
-                        <button onclick="openOrderModal()" class="w-full py-2.5 rounded-xl studio-subtle text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                        <button type="button" onclick="openOrderModal()" class="w-full py-2.5 studio-subtle text-xs sm:text-sm font-semibold text-white hover:bg-white/10 cursor-pointer">
                             + Оформить заказ
                         </button>
                     </div>
@@ -434,33 +700,33 @@
 
                 <div class="studio-card p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <div class="studio-subtle inline-flex flex-wrap p-1 gap-1 self-start">
-                        <button onclick="switchCrmSubtab('orders')" id="subtab-btn-orders" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                        <button type="button" onclick="switchCrmSubtab('orders')" id="subtab-btn-orders" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
                             Заказы (<span id="crm-orders-badge">0</span>)
                         </button>
-                        <button onclick="switchCrmSubtab('clients')" id="subtab-btn-clients" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                        <button type="button" onclick="switchCrmSubtab('clients')" id="subtab-btn-clients" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
                             Клиенты (<span id="crm-clients-badge">0</span>)
                         </button>
-                        <button onclick="switchCrmSubtab('services')" id="subtab-btn-services" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                        <button type="button" onclick="switchCrmSubtab('services')" id="subtab-btn-services" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
                             Услуги и прайс
                         </button>
-                        <button onclick="switchCrmSubtab('sources')" id="subtab-btn-sources" class="px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+                        <button type="button" onclick="switchCrmSubtab('sources')" id="subtab-btn-sources" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
                             Источники
                         </button>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <button onclick="openClientModal()" class="studio-subtle px-3.5 py-2 text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                        <button type="button" onclick="openClientModal()" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 cursor-pointer">
                             + Клиент
                         </button>
-                        <button onclick="openOrderModal()" style="background-color: var(--accent);" class="px-4 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                        <button type="button" onclick="openOrderModal()" class="studio-btn-primary px-4 py-2 text-xs sm:text-sm cursor-pointer">
                             + Новый заказ
                         </button>
                     </div>
                 </div>
 
-                <!-- Заказы -->
+                <!-- Подвкладка: Заказы -->
                 <div id="crm-view-orders" class="space-y-5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                    <div class="studio-card p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                         <input type="text" id="filter-order-search" oninput="renderCrmOrders()" placeholder="Поиск по клиенту или товару..." class="studio-input px-3.5 py-2.5">
 
                         <select id="filter-order-status" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
@@ -481,7 +747,7 @@
 
                         <select id="filter-order-deadline" onchange="renderCrmOrders()" class="studio-input px-3.5 py-2.5 cursor-pointer">
                             <option value="all">Все дедлайны</option>
-                            <option value="burning">🔥 Горящие (≤ 1 дня)</option>
+                            <option value="burning">🔥 Горящие (≤ 2 дней)</option>
                             <option value="overdue">⚠️ Просрочены</option>
                         </select>
 
@@ -494,56 +760,59 @@
                     <div id="crm-orders-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- База клиентов -->
+                <!-- Подвкладка: База клиентов -->
                 <div id="crm-view-clients" class="hidden space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <h2 style="color: var(--text-primary);" class="font-display font-bold text-base">Сохранённая база клиентов</h2>
+                    <div class="studio-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="font-display font-bold text-base text-white">Сохранённая база клиентов</h2>
+                            <p style="color: var(--text-muted);" class="text-xs mt-0.5">История заказов и накопительный LTV по каждому селлеру</p>
+                        </div>
                         <input type="text" id="filter-clients-db-search" oninput="renderCrmClientsDb()" placeholder="Имя, контакт или ниша..." class="studio-input sm:w-72 px-3.5 py-2.5">
                     </div>
 
                     <div id="crm-clients-db-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
                 </div>
 
-                <!-- Услуги и прайс -->
+                <!-- Подвкладка: Услуги и прайс -->
                 <div id="crm-view-services" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-4 studio-card p-6 h-fit">
-                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Добавить услугу</h3>
+                        <h3 class="font-display font-bold text-base text-white mb-4">Добавить услугу</h3>
                         <form onsubmit="handleAddService(event)" class="space-y-4">
                             <div>
-                                <label style="color: var(--text-secondary);" class="block text-sm font-medium mb-1.5">Название услуги</label>
+                                <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1.5">Название услуги</label>
                                 <input type="text" id="new-service-name" required placeholder="Обложка + 7 слайдов" class="studio-input w-full px-3.5 py-2.5">
                             </div>
                             <div>
-                                <label style="color: var(--text-secondary);" class="block text-sm font-medium mb-1.5">Цена (₽)</label>
+                                <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1.5">Цена (₽)</label>
                                 <input type="number" id="new-service-price" required min="0" placeholder="6500" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
                             </div>
-                            <button type="submit" style="background-color: var(--accent);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
-                                Добавить
+                            <button type="submit" class="studio-btn-primary w-full py-2.5 text-sm cursor-pointer">
+                                Добавить в прайс
                             </button>
                         </form>
                     </div>
 
                     <div class="lg:col-span-8 studio-card p-6">
-                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Прайс-лист услуг</h3>
+                        <h3 class="font-display font-bold text-base text-white mb-4">Прайс-лист услуг</h3>
                         <div id="services-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
                     </div>
                 </div>
 
-                <!-- Источники заказов (органические + платные из вложений) -->
+                <!-- Подвкладка: Источники -->
                 <div id="crm-view-sources" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
                     <div class="lg:col-span-4 studio-card p-6 h-fit">
-                        <h3 id="source-form-title" style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новый источник</h3>
+                        <h3 id="source-form-title" class="font-display font-bold text-base text-white mb-4">Новый источник</h3>
                         <form onsubmit="handleSourceSubmit(event)" class="space-y-4">
                             <input type="hidden" id="source-edit-old-name">
                             <div>
-                                <label style="color: var(--text-secondary);" class="block text-sm font-medium mb-1.5">Название канала</label>
+                                <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1.5">Название канала</label>
                                 <input type="text" id="source-name-input" required placeholder="Например: Авито или Reels" class="studio-input w-full px-3.5 py-2.5">
                             </div>
                             <div class="flex gap-2">
-                                <button type="submit" style="background-color: var(--accent);" class="flex-1 py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                <button type="submit" class="studio-btn-primary flex-1 py-2.5 text-sm cursor-pointer">
                                     Сохранить
                                 </button>
-                                <button type="button" id="source-cancel-edit-btn" onclick="resetSourceForm()" class="hidden studio-subtle px-3.5 py-2.5 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">
+                                <button type="button" id="source-cancel-edit-btn" onclick="resetSourceForm()" class="hidden studio-subtle px-3.5 py-2.5 text-xs font-semibold text-zinc-300 cursor-pointer">
                                     Отмена
                                 </button>
                             </div>
@@ -552,13 +821,13 @@
 
                     <div class="lg:col-span-8 studio-card p-6 space-y-5">
                         <div>
-                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-3">Каналы поиска клиентов</h3>
+                            <h3 class="font-display font-bold text-base text-white mb-3">Органические каналы поиска</h3>
                             <div id="sources-manager-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
                         </div>
-                        <div style="border-color: var(--border-hairline);" class="pt-4 border-t">
+                        <div style="border-color: var(--border-hairline);" class="pt-5 border-t">
                             <div class="flex items-center justify-between mb-3">
-                                <h4 style="color: var(--text-primary);" class="font-display font-bold text-sm">Платные каналы из «Вложений»</h4>
-                                <button type="button" onclick="switchSection('vault')" style="color: var(--accent-text);" class="text-xs font-semibold hover:underline cursor-pointer">Управление вложениями →</button>
+                                <h4 class="font-display font-bold text-sm text-white">Платные каналы из «Вложений»</h4>
+                                <button type="button" onclick="switchSection('vault')" class="text-xs font-semibold text-zinc-200 hover:text-white underline underline-offset-4 cursor-pointer">Управление вложениями →</button>
                             </div>
                             <div id="sources-paid-channels-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
                         </div>
@@ -567,27 +836,27 @@
             </section>
 
             <!-- ===================================================================== -->
-            <!-- РАЗДЕЛ 3: ОТЧЁТЫ ПО ДНЯМ И МЕСЯЦАМ                                     -->
+            <!-- РАЗДЕЛ 3: ОТЧЁТЫ                                                      -->
             <!-- ===================================================================== -->
             <section id="section-reports" class="app-section hidden space-y-6">
 
-                <!-- Сквозные показатели базы: LTV клиентов + Концентрация и постоянники за выбранный месяц -->
+                <!-- Сквозные показатели базы: LTV и концентрация за месяц -->
                 <div class="studio-card p-6 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h2 style="color: var(--text-primary);" class="font-display font-bold text-lg">LTV и концентрация клиентов</h2>
-                            <p style="color: var(--text-muted);" class="text-xs mt-0.5">LTV считается по базе, а концентрация и постоянники — за выбранный месяц (<span id="conc-month-label">Ноябрь 2026</span>)</p>
+                            <h2 class="font-display font-bold text-lg text-white">LTV и концентрация клиентов</h2>
+                            <p style="color: var(--text-muted);" class="text-xs mt-0.5">LTV считается по всей базе, а концентрация и постоянники — за выбранный месяц (<span id="conc-month-label">Ноябрь 2026</span>)</p>
                         </div>
-                        <span id="ltv-base-summary-pill" style="background-color: var(--accent-soft); color: var(--accent-text);" class="px-3.5 py-1.5 rounded-full text-xs font-semibold">
+                        <span id="ltv-base-summary-pill" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.08] text-white border border-white/[0.12]">
                             Клиентов с оплатами: 0
                         </span>
                     </div>
 
                     <div id="reports-ltv-overview-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-                    <div style="border-color: var(--border-hairline);" class="pt-5 border-t space-y-3">
+                    <div style="border-color: var(--border-hairline);" class="pt-5 border-t space-y-3.5">
                         <div class="flex items-center justify-between">
-                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm">LTV по источникам привлечения</h3>
+                            <h3 class="font-display font-bold text-sm text-white">LTV по источникам привлечения</h3>
                             <span style="color: var(--text-muted);" class="text-xs">Выручка · Заказы · Срок жизни на 1 клиента</span>
                         </div>
                         <div id="reports-ltv-sources-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
@@ -598,12 +867,12 @@
                 <div class="studio-card p-6 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div class="flex items-center gap-3">
-                            <h2 id="report-month-heading" style="color: var(--text-primary);" class="font-display font-bold text-xl">Ноябрь 2026</h2>
-                            <span id="report-month-rating-pill" style="background-color: var(--success-soft); color: var(--success);" class="px-3.5 py-1.5 rounded-full text-sm font-semibold">
+                            <h2 id="report-month-heading" class="font-display font-bold text-xl text-white">Ноябрь 2026</h2>
+                            <span id="report-month-rating-pill" style="background-color: var(--success-soft); color: var(--success);" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold font-mono-num">
                                 Рейтинг: 0 / 100
                             </span>
                         </div>
-                        <button type="button" onclick="toggleMonthReportCollapse()" id="toggle-month-report-btn" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                        <button type="button" onclick="toggleMonthReportCollapse()" id="toggle-month-report-btn" class="studio-subtle px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer">
                             Свернуть
                         </button>
                     </div>
@@ -614,8 +883,8 @@
                         <div style="border-color: var(--border-hairline);" class="pt-6 border-t grid grid-cols-1 lg:grid-cols-3 gap-7">
                             <div>
                                 <div class="flex items-center justify-between mb-4">
-                                    <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm">Источники заказов</h3>
-                                    <button type="button" onclick="switchSection('crm'); switchCrmSubtab('sources');" style="color: var(--accent-text);" class="text-xs font-semibold hover:underline cursor-pointer">
+                                    <h3 class="font-display font-bold text-sm text-white">Источники заказов</h3>
+                                    <button type="button" onclick="switchSection('crm'); switchCrmSubtab('sources');" class="text-xs font-semibold text-zinc-300 hover:text-white underline underline-offset-4 cursor-pointer">
                                         Настроить
                                     </button>
                                 </div>
@@ -624,14 +893,14 @@
 
                             <div>
                                 <div class="flex items-center justify-between mb-4">
-                                    <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm">Выручка по услугам (за месяц)</h3>
+                                    <h3 class="font-display font-bold text-sm text-white">Выручка по услугам</h3>
                                     <span style="color: var(--text-muted);" class="text-xs">% от выручки</span>
                                 </div>
                                 <div id="report-services-breakdown" class="space-y-3"></div>
                             </div>
 
                             <div>
-                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-sm mb-4">Действия за месяц</h3>
+                                <h3 class="font-display font-bold text-sm text-white mb-4">Действия за месяц</h3>
                                 <div id="report-habits-breakdown" class="space-y-3"></div>
                             </div>
                         </div>
@@ -641,13 +910,13 @@
                 <!-- Сворачиваемый отчёт по дням месяца -->
                 <div class="studio-card p-6 space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-3">
-                        <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">По дням месяца</h3>
+                        <h3 class="font-display font-bold text-base text-white">Детализация по дням месяца</h3>
                         <div class="flex flex-wrap items-center gap-3">
-                            <label style="color: var(--text-secondary);" class="inline-flex items-center gap-2 text-sm cursor-pointer">
-                                <input type="checkbox" id="filter-active-days-only" onchange="renderReports()" class="rounded">
+                            <label style="color: var(--text-secondary);" class="inline-flex items-center gap-2 text-xs sm:text-sm cursor-pointer">
+                                <input type="checkbox" id="filter-active-days-only" onchange="renderReports()" class="rounded accent-white">
                                 <span>Только активные дни</span>
                             </label>
-                            <button type="button" onclick="toggleDayReportCollapse()" id="toggle-day-report-btn" class="studio-subtle px-3.5 py-2 text-xs sm:text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
+                            <button type="button" onclick="toggleDayReportCollapse()" id="toggle-day-report-btn" class="studio-subtle px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 cursor-pointer">
                                 Свернуть
                             </button>
                         </div>
@@ -674,16 +943,14 @@
             <!-- ===================================================================== -->
             <!-- РАЗДЕЛ 4: ВЛОЖЕНИЯ (ROI & CAC) И ЗАМЕТКИ                              -->
             <!-- ===================================================================== -->
-            <section id="section-outreach" class="app-section hidden space-y-6"></section>
+            <section id="section-vault" class="app-section hidden space-y-6">
 
-        <section id="section-vault" class="app-section hidden space-y-6">
-
-                <!-- Блок ROI и CAC по платным каналам поиска клиентов -->
+                <!-- ROI и CAC платных каналов -->
                 <div class="studio-card p-6 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
-                            <h2 style="color: var(--text-primary);" class="font-display font-bold text-lg">ROI и CAC платных каналов поиска</h2>
-                            <p style="color: var(--text-muted);" class="text-xs mt-0.5">Верхняя сводка — за выбранный месяц (<span id="vault-month-label">Ноябрь 2026</span>), карточки по каналам — накопительно за всё время. Нажмите на канал, чтобы посмотреть статистику по офферам</p>
+                            <h2 class="font-display font-bold text-lg text-white">ROI и CAC платных каналов поиска</h2>
+                            <p style="color: var(--text-muted);" class="text-xs mt-0.5">Сводка за выбранный месяц (<span id="vault-month-label">Ноябрь 2026</span>) и накопительные карточки каналов. Нажмите на канал для разбивки по офферам</p>
                         </div>
                         <span id="vault-roi-total-badge" style="background-color: var(--success-soft); color: var(--success);" class="px-3.5 py-1.5 rounded-full text-xs font-semibold font-mono-num">
                             ROI за месяц: 0%
@@ -695,12 +962,12 @@
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                    <!-- Вложения (6 колонок) -->
+                    <!-- Левая колонка: Вложения -->
                     <div class="lg:col-span-6 space-y-6">
                         <div class="studio-card p-6">
                             <div class="flex items-center justify-between gap-2 mb-4">
-                                <h2 id="exp-form-title" style="color: var(--text-primary);" class="font-display font-bold text-base">Новое вложение в поиск / студию</h2>
-                                <button type="button" id="exp-cancel-edit-btn" onclick="resetExpenseForm()" class="hidden studio-subtle px-2.5 py-1 text-xs font-semibold cursor-pointer" style="color: var(--text-secondary);">
+                                <h2 id="exp-form-title" class="font-display font-bold text-base text-white">Новое вложение в поиск / студию</h2>
+                                <button type="button" id="exp-cancel-edit-btn" onclick="resetExpenseForm()" class="hidden studio-subtle px-2.5 py-1 text-xs font-semibold text-zinc-300 cursor-pointer">
                                     Отмена правки
                                 </button>
                             </div>
@@ -748,22 +1015,22 @@
                                     <label style="color: var(--text-secondary);" class="block text-xs font-medium mb-1">Результат / заметка</label>
                                     <input type="text" id="exp-result" placeholder="Например: 3 заявки, 1 оплаченный заказ" class="studio-input w-full px-3.5 py-2">
                                 </div>
-                                <button type="submit" id="exp-submit-btn" style="background-color: var(--danger);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                <button type="submit" id="exp-submit-btn" style="background-color: var(--danger);" class="w-full py-2.5 rounded-2xl text-white text-sm font-bold hover:opacity-95 transition cursor-pointer">
                                     Записать вложение
                                 </button>
                             </form>
                         </div>
 
                         <div class="studio-card p-6">
-                            <h3 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Вложения за месяц</h3>
+                            <h3 class="font-display font-bold text-base text-white mb-4">Вложения за месяц</h3>
                             <div id="vault-expenses-list" class="space-y-3"></div>
                         </div>
                     </div>
 
-                    <!-- Заметки (6 колонок) -->
+                    <!-- Правая колонка: Заметки -->
                     <div class="lg:col-span-6 space-y-6">
                         <div class="studio-card p-6">
-                            <h2 style="color: var(--text-primary);" class="font-display font-bold text-base mb-4">Новая заметка</h2>
+                            <h2 class="font-display font-bold text-base text-white mb-4">Новая заметка в базу знаний</h2>
                             <div class="space-y-3.5">
                                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                     <input type="text" id="note-title" placeholder="Заголовок..." class="studio-input sm:col-span-2 px-3.5 py-2">
@@ -775,8 +1042,8 @@
                                         <option value="#уроки">#уроки</option>
                                     </select>
                                 </div>
-                                <textarea id="note-content" rows="3" placeholder="Приём из урока, шрифтовая пара, скрипт..." class="studio-input w-full p-3.5 resize-none"></textarea>
-                                <button onclick="handleAddNote()" style="background-color: var(--accent);" class="w-full py-2.5 rounded-xl text-white text-sm font-semibold hover:opacity-95 transition cursor-pointer">
+                                <textarea id="note-content" rows="3" placeholder="Приём из урока, шрифтовая пара, рабочий скрипт..." class="studio-input w-full p-3.5 resize-none"></textarea>
+                                <button type="button" onclick="handleAddNote()" class="studio-btn-primary w-full py-2.5 text-sm cursor-pointer">
                                     Сохранить заметку
                                 </button>
                             </div>
@@ -784,7 +1051,7 @@
 
                         <div class="studio-card p-6">
                             <div class="flex items-center justify-between gap-2 mb-4">
-                                <h3 style="color: var(--text-primary);" class="font-display font-bold text-base">Заметки</h3>
+                                <h3 class="font-display font-bold text-base text-white">Заметки и приёмы</h3>
                                 <select id="filter-vault-tag" onchange="renderVault()" class="studio-input px-3 py-1.5 text-xs cursor-pointer">
                                     <option value="all">Все теги</option>
                                     <option value="#инфографика">#инфографика</option>
@@ -799,6 +1066,12 @@
                     </div>
                 </div>
             </section>
+
+            <!-- ===================================================================== -->
+            <!-- РАЗДЕЛ 5: РАССЫЛКИ (МАТРИЦА ЧАТЫ × ОФФЕРЫ)                            -->
+            <!-- ===================================================================== -->
+            <section id="section-outreach" class="app-section hidden space-y-6"></section>
+
         </main>
     </div>
 
@@ -807,25 +1080,25 @@
     <!-- ===================================================================== -->
 
     <!-- МОДАЛКА 0: СТАТИСТИКА ОФФЕРОВ ПО КАНАЛУ -->
-    <div id="channel-offers-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-        <div class="studio-card max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
+    <div id="channel-offers-modal" class="fixed inset-0 z-50 hidden items-center justify-center studio-modal-backdrop p-4">
+        <div class="studio-modal-card max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-4">
             <div class="flex items-start justify-between gap-3">
                 <div>
-                    <div style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Разбивка по офферам канала (за всё время)</div>
-                    <h3 id="channel-offers-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg mt-0.5">Канал</h3>
+                    <div style="color: var(--text-muted);" class="text-xs font-bold uppercase tracking-wider">Разбивка по офферам канала (за всё время)</div>
+                    <h3 id="channel-offers-modal-title" class="font-display font-bold text-lg text-white mt-0.5">Канал</h3>
                 </div>
-                <button onclick="closeModal('channel-offers-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer text-base px-2 py-1">✕</button>
+                <button type="button" onclick="closeModal('channel-offers-modal')" style="color: var(--text-muted);" class="hover:text-white cursor-pointer text-base px-2 py-1">✕</button>
             </div>
             <div id="channel-offers-modal-body" class="space-y-3"></div>
         </div>
     </div>
 
     <!-- МОДАЛКА 1: ЗАКАЗ -->
-    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-        <div class="studio-card max-w-lg w-full p-6 max-h-[92vh] overflow-y-auto">
+    <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center studio-modal-backdrop p-4">
+        <div class="studio-modal-card max-w-lg w-full p-6 max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
-                <h3 id="order-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Новый заказ</h3>
-                <button onclick="closeModal('order-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+                <h3 id="order-modal-title" class="font-display font-bold text-lg text-white">Новый заказ</h3>
+                <button type="button" onclick="closeModal('order-modal')" style="color: var(--text-muted);" class="hover:text-white cursor-pointer">✕</button>
             </div>
 
             <form onsubmit="handleOrderSubmit(event)" class="space-y-4">
@@ -833,10 +1106,10 @@
 
                 <div class="studio-subtle p-4 space-y-3">
                     <div class="flex items-center justify-between gap-2">
-                        <label style="color: var(--text-primary);" class="text-xs font-semibold uppercase tracking-wider">Клиент</label>
-                        <div class="flex gap-1 p-0.5 rounded-lg" style="background-color: var(--bg-surface);">
-                            <button type="button" id="mode-existing-client" onclick="setOrderClientMode('existing')" class="px-3 py-1 rounded-md text-xs font-semibold cursor-pointer">Из базы</button>
-                            <button type="button" id="mode-new-client" onclick="setOrderClientMode('new')" class="px-3 py-1 rounded-md text-xs font-semibold cursor-pointer">Новый</button>
+                        <label class="text-xs font-bold uppercase tracking-wider text-zinc-300">Клиент</label>
+                        <div class="flex gap-1 p-0.5 rounded-xl bg-black/40 border border-white/[0.08]">
+                            <button type="button" id="mode-existing-client" onclick="setOrderClientMode('existing')" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer">Из базы</button>
+                            <button type="button" id="mode-new-client" onclick="setOrderClientMode('new')" class="px-3 py-1 rounded-lg text-xs font-semibold cursor-pointer">Новый</button>
                         </div>
                     </div>
 
@@ -913,19 +1186,19 @@
                 </div>
 
                 <div class="flex justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeModal('order-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
-                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                    <button type="button" onclick="closeModal('order-modal')" class="studio-subtle px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-300 cursor-pointer">Отмена</button>
+                    <button type="submit" class="studio-btn-primary px-5 py-2 text-xs sm:text-sm cursor-pointer">Сохранить</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- МОДАЛКА 2: КЛИЕНТ -->
-    <div id="client-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-        <div class="studio-card max-w-md w-full p-6">
+    <div id="client-modal" class="fixed inset-0 z-50 hidden items-center justify-center studio-modal-backdrop p-4">
+        <div class="studio-modal-card max-w-md w-full p-6">
             <div class="flex items-center justify-between mb-4">
-                <h3 id="client-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Клиент</h3>
-                <button onclick="closeModal('client-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+                <h3 id="client-modal-title" class="font-display font-bold text-lg text-white">Клиент</h3>
+                <button type="button" onclick="closeModal('client-modal')" style="color: var(--text-muted);" class="hover:text-white cursor-pointer">✕</button>
             </div>
             <form onsubmit="handleClientSubmit(event)" class="space-y-3.5">
                 <input type="hidden" id="db-client-id">
@@ -948,19 +1221,19 @@
                     <textarea id="db-client-notes" rows="2" placeholder="Пожелания по стилю, форматам, оплате..." class="studio-input w-full p-3 resize-none"></textarea>
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeModal('client-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
-                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                    <button type="button" onclick="closeModal('client-modal')" class="studio-subtle px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-300 cursor-pointer">Отмена</button>
+                    <button type="submit" class="studio-btn-primary px-5 py-2 text-xs sm:text-sm cursor-pointer">Сохранить</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- МОДАЛКА 3: ЦЕЛЬ МЕСЯЦА -->
-    <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-        <div class="studio-card max-w-md w-full p-6">
+    <div id="goal-modal" class="fixed inset-0 z-50 hidden items-center justify-center studio-modal-backdrop p-4">
+        <div class="studio-modal-card max-w-md w-full p-6">
             <div class="flex items-center justify-between mb-4">
-                <h3 id="goal-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Цель месяца</h3>
-                <button onclick="closeModal('goal-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+                <h3 id="goal-modal-title" class="font-display font-bold text-lg text-white">Цель месяца</h3>
+                <button type="button" onclick="closeModal('goal-modal')" style="color: var(--text-muted);" class="hover:text-white cursor-pointer">✕</button>
             </div>
             <form onsubmit="handleGoalSubmit(event)" class="space-y-3.5">
                 <div>
@@ -976,19 +1249,19 @@
                     <input type="number" id="goal-input-lessons" required min="0" class="studio-input w-full px-3.5 py-2.5 font-mono-num">
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeModal('goal-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
-                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                    <button type="button" onclick="closeModal('goal-modal')" class="studio-subtle px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-300 cursor-pointer">Отмена</button>
+                    <button type="submit" class="studio-btn-primary px-5 py-2 text-xs sm:text-sm cursor-pointer">Сохранить</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- МОДАЛКА 4: ПРИВЫЧКА / ДЕЙСТВИЕ (ДЕНЬ / НЕДЕЛЯ / МЕСЯЦ) -->
-    <div id="habit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-        <div class="studio-card max-w-md w-full p-6">
+    <!-- МОДАЛКА 4: ДЕЙСТВИЕ / ПРИВЫЧКА -->
+    <div id="habit-modal" class="fixed inset-0 z-50 hidden items-center justify-center studio-modal-backdrop p-4">
+        <div class="studio-modal-card max-w-md w-full p-6">
             <div class="flex items-center justify-between mb-4">
-                <h3 id="habit-modal-title" style="color: var(--text-primary);" class="font-display font-bold text-lg">Новое действие</h3>
-                <button onclick="closeModal('habit-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+                <h3 id="habit-modal-title" class="font-display font-bold text-lg text-white">Новое действие</h3>
+                <button type="button" onclick="closeModal('habit-modal')" style="color: var(--text-muted);" class="hover:text-white cursor-pointer">✕</button>
             </div>
             <form onsubmit="handleHabitSubmit(event)" class="space-y-4">
                 <input type="hidden" id="habit-edit-id">
@@ -1029,30 +1302,30 @@
                     </div>
                 </div>
                 <div class="flex justify-end gap-2.5 pt-2">
-                    <button type="button" onclick="closeModal('habit-modal')" class="studio-subtle px-4 py-2 text-sm font-semibold cursor-pointer" style="color: var(--text-secondary);">Отмена</button>
-                    <button type="submit" style="background-color: var(--accent);" class="px-5 py-2 rounded-xl text-white text-sm font-semibold hover:opacity-95 cursor-pointer">Сохранить</button>
+                    <button type="button" onclick="closeModal('habit-modal')" class="studio-subtle px-4 py-2 text-xs sm:text-sm font-semibold text-zinc-300 cursor-pointer">Отмена</button>
+                    <button type="submit" class="studio-btn-primary px-5 py-2 text-xs sm:text-sm cursor-pointer">Сохранить</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- МОДАЛКА 5: НАСТРОЙКИ -->
-    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-xs p-4">
-        <div class="studio-card max-w-md w-full p-6">
+    <!-- МОДАЛКА 5: НАСТРОЙКИ И БЭКАП -->
+    <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center studio-modal-backdrop p-4">
+        <div class="studio-modal-card max-w-md w-full p-6">
             <div class="flex items-center justify-between mb-4">
-                <h3 style="color: var(--text-primary);" class="font-display font-bold text-lg">Данные и резервная копия</h3>
-                <button onclick="closeModal('settings-modal')" style="color: var(--text-muted);" class="hover:opacity-80 cursor-pointer">✕</button>
+                <h3 class="font-display font-bold text-lg text-white">Данные и резервная копия</h3>
+                <button type="button" onclick="closeModal('settings-modal')" style="color: var(--text-muted);" class="hover:text-white cursor-pointer">✕</button>
             </div>
             <div class="space-y-2.5">
-                <button onclick="exportData()" class="studio-subtle w-full py-2.5 px-4 text-sm font-semibold hover:opacity-85 transition cursor-pointer" style="color: var(--text-primary);">
-                    Скачать копию (JSON)
+                <button type="button" onclick="exportData()" class="studio-subtle w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 cursor-pointer">
+                    Скачать резервную копию (JSON)
                 </button>
-                <label class="studio-subtle w-full py-2.5 px-4 text-sm font-semibold hover:opacity-85 flex items-center justify-center cursor-pointer transition" style="color: var(--text-primary);">
-                    Загрузить копию (JSON)
+                <label class="studio-subtle w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 flex items-center justify-center cursor-pointer">
+                    Загрузить резервную копию (JSON)
                     <input type="file" accept=".json" onchange="importData(event)" class="hidden">
                 </label>
                 <div style="border-color: var(--border-hairline);" class="border-t my-3"></div>
-                <button onclick="resetToEmptyWorkspace()" style="background-color: var(--danger-soft); color: var(--danger);" class="w-full py-2.5 px-4 rounded-xl text-sm font-semibold hover:opacity-90 transition cursor-pointer">
+                <button type="button" onclick="resetToEmptyWorkspace()" style="background-color: var(--danger-soft); color: var(--danger);" class="w-full py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
                     Очистить демо-данные
                 </button>
             </div>
@@ -1062,7 +1335,6 @@
     <script>
         // ==================== КОНСТАНТЫ И ИНИЦИАЛИЗАЦИЯ ====================
         const STORAGE_KEY = 'mp_studio_os_v2';
-        const THEME_KEY = 'mp_studio_theme_v1';
 
         const MONTHS_RU = [
             'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
@@ -1075,11 +1347,11 @@
         ];
 
         const ORDER_STATUS_META = {
-            lead: { label: 'Переговоры', badge: 'bg-amber-500/15 text-amber-600 dark:text-amber-300' },
-            progress: { label: 'В работе', badge: 'bg-blue-500/15 text-blue-600 dark:text-blue-300' },
-            deposit50: { label: 'Предоплата 50%', badge: 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' },
-            review: { label: 'На правках', badge: 'bg-purple-500/15 text-purple-600 dark:text-purple-300' },
-            paid: { label: 'Оплачен', badge: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' }
+            lead: { label: 'Переговоры', badge: 'bg-amber-400/15 text-amber-300 border border-amber-400/20' },
+            progress: { label: 'В работе', badge: 'bg-sky-400/15 text-sky-300 border border-sky-400/20' },
+            deposit50: { label: 'Предоплата 50%', badge: 'bg-indigo-400/15 text-indigo-300 border border-indigo-400/20' },
+            review: { label: 'На правках', badge: 'bg-purple-400/15 text-purple-300 border border-purple-400/20' },
+            paid: { label: 'Оплачен', badge: 'bg-emerald-400/15 text-emerald-300 border border-emerald-400/20' }
         };
 
         function getReceivedAmount(order) {
@@ -1091,23 +1363,6 @@
 
         function getRemainingAmount(order) {
             return Math.max(0, Number(order.amount || 0) - getReceivedAmount(order));
-        }
-
-        // ==================== ТЕМА ====================
-        function applyTheme(theme) {
-            const isDark = theme === 'dark';
-            document.documentElement.classList.toggle('dark', isDark);
-            const icon = document.getElementById('theme-icon');
-            const label = document.getElementById('theme-label');
-            if (icon) icon.textContent = isDark ? '☀️' : '🌙';
-            if (label) label.textContent = isDark ? 'Светлая' : 'Тёмная';
-        }
-
-        function toggleTheme() {
-            const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-            localStorage.setItem(THEME_KEY, next);
-            applyTheme(next);
-            showToast(next === 'dark' ? 'Включена тёмная тема' : 'Включена светлая тема');
         }
 
         function getTodayStr() {
@@ -1363,7 +1618,7 @@
             }
         }
 
-        // ==================== ПЛАТНЫЕ КАНАЛЫ (ИЗ ВЛОЖЕНИЙ) + ВСЕ ИСТОЧНИКИ ====================
+        // ==================== ПЛАТНЫЕ КАНАЛЫ И ИСТОЧНИКИ ====================
         function getPaidChannels() {
             const set = new Set();
             state.expenses.forEach(e => {
@@ -1382,7 +1637,7 @@
             return combined;
         }
 
-        // ==================== ДЕДЛАЙНЫ И ЦВЕТОВАЯ ПОДСВЕТКА ====================
+        // ==================== ДЕДЛАЙНЫ И ПОДСВЕТКА ====================
         function getDeadlineMeta(deadlineStr, status) {
             if (!deadlineStr) return null;
             if (status === 'paid') {
@@ -1433,35 +1688,35 @@
         function getDeadlineCardStyle(meta) {
             if (!meta || meta.tone === 'neutral') return '';
             if (meta.tone === 'overdue') {
-                return 'border-color: rgba(220, 38, 38, 0.55); box-shadow: 0 0 0 1px rgba(220, 38, 38, 0.18);';
+                return 'border-color: rgba(251, 113, 133, 0.45); box-shadow: inset 0 1px 0 rgba(251, 113, 133, 0.16);';
             }
             if (meta.tone === 'burning' || meta.tone === 'soon') {
-                return 'border-color: rgba(217, 119, 6, 0.55); box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.16);';
+                return 'border-color: rgba(251, 191, 36, 0.42); box-shadow: inset 0 1px 0 rgba(251, 191, 36, 0.14);';
             }
-            return 'border-color: rgba(5, 150, 105, 0.45);';
+            return 'border-color: rgba(52, 211, 153, 0.35);';
         }
 
         function getDeadlineBadgeHtml(meta) {
             if (!meta) return '';
             if (meta.tone === 'overdue') {
-                return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-500/15 text-red-600 dark:text-red-300">⚠️ ${escapeHtml(meta.label)}</span>`;
+                return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-300 border border-rose-500/20">⚠️ ${escapeHtml(meta.label)}</span>`;
             }
             if (meta.tone === 'burning' || meta.tone === 'soon') {
-                return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-300">🔥 ${escapeHtml(meta.label)}</span>`;
+                return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/20">🔥 ${escapeHtml(meta.label)}</span>`;
             }
             if (meta.tone === 'safe') {
-                return `<span class="inline-flex items-center gap-1 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300">🟢 ${escapeHtml(meta.label)}</span>`;
+                return `<span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/20">🟢 ${escapeHtml(meta.label)}</span>`;
             }
-            return `<span style="color: var(--text-muted);" class="inline-flex items-center gap-1 text-xs px-2 py-0.5 rounded-full studio-subtle">📅 ${escapeHtml(meta.label)}</span>`;
+            return `<span style="color: var(--text-muted);" class="inline-flex items-center gap-1 text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05]">📅 ${escapeHtml(meta.label)}</span>`;
         }
 
         // ==================== УВЕДОМЛЕНИЯ ====================
         function showToast(msg, type = 'success') {
             const container = document.getElementById('toast-container');
             const el = document.createElement('div');
-            el.style.backgroundColor = type === 'error' ? 'var(--danger)' : 'var(--text-primary)';
-            el.style.color = 'var(--bg-surface)';
-            el.className = 'px-4 py-2.5 rounded-xl shadow-lg text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0';
+            el.style.backgroundColor = type === 'error' ? '#FB7185' : '#F4F4F5';
+            el.style.color = '#0A0A0B';
+            el.className = 'px-4 py-2.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold transition-all duration-300 transform translate-y-2 opacity-0';
             el.textContent = msg;
             container.appendChild(el);
             requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
@@ -1535,7 +1790,7 @@
                 crm: ['Заказы и клиенты', 'Карточки WB и Ozon, дедлайны, предоплаты и база клиентов'],
                 reports: ['Отчёты', 'Итоги месяца, услуги, LTV и детализация по дням'],
                 vault: ['Вложения и заметки', 'ROI и CAC платных каналов, расходы и база знаний'],
-                outreach: ['Рассылки', 'Офферы × чаты: ответы, тёплые лиды и заказы']
+                outreach: ['Рассылки', 'Матрица чаты × офферы: ответы, тёплые лиды и заказы']
             };
 
             document.getElementById('header-section-title').textContent = titles[sec][0];
@@ -1543,15 +1798,8 @@
 
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 const isActive = btn.dataset.nav === sec;
-                if (isActive) {
-                    btn.style.backgroundColor = 'var(--accent-soft)';
-                    btn.style.color = 'var(--accent-text)';
-                    btn.className = 'nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold whitespace-nowrap transition cursor-pointer';
-                } else {
-                    btn.style.backgroundColor = 'transparent';
-                    btn.style.color = 'var(--text-secondary)';
-                    btn.className = 'nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition cursor-pointer hover:opacity-85';
-                }
+                btn.classList.toggle('nav-btn-active', isActive);
+                btn.style.color = isActive ? '#FFFFFF' : 'var(--text-secondary)';
             });
 
             renderAll();
@@ -1763,17 +2011,17 @@
             const touchesPerWorkDay = Math.ceil(touchesNeeded / workDays);
 
             const hintEl = document.getElementById('decomp-conv-hint');
-            if (hintEl) hintEl.textContent = `Нужно заказов: ${ordersNeeded} шт. · Касаний всего: ${touchesNeeded}`;
+            if (hintEl) hintEl.textContent = `Заказов: ${ordersNeeded} шт. · Касаний: ${touchesNeeded}`;
 
             const summaryEl = document.getElementById('decomp-summary-line');
             if (summaryEl) {
                 summaryEl.innerHTML = moneyLeft === 0
-                    ? `<span style="color: var(--success); font-weight: 600;">Цель месяца уже закрыта по деньгам!</span>`
-                    : `<span>При чеке <strong>${formatRub(avgCheck)}</strong> и конверсии <strong>${convPct}%</strong> нужно делать ≈ <strong style="color: var(--accent-text);">${touchesPerWorkDay} касаний / раб. день</strong> (${workDays} дн.).</span>`;
+                    ? `<span style="color: var(--success); font-weight: 700;">Цель месяца уже закрыта по деньгам!</span>`
+                    : `<span>При чеке <strong class="text-white">${formatRub(avgCheck)}</strong> и конверсии <strong class="text-white">${convPct}%</strong> нужно ≈ <strong class="text-white underline decoration-white/30">${touchesPerWorkDay} касаний / раб. день</strong> (${workDays} дн.).</span>`;
             }
         }
 
-        // ==================== РЕНДЕР: КОМАНДНЫЙ ЦЕНТР ====================
+        // ==================== РЕНДЕР: ОБЗОР И ФОКУС ====================
         function renderCommandCenter() {
             const goal = getMonthGoal(selectedMonth);
             const dayRating = calculateDayRating(selectedDay);
@@ -1794,31 +2042,31 @@
             const growthPctShare = Math.min(100, Math.round((monthRating.growthPts / 20) * 100));
 
             document.getElementById('rating-breakdown-bars').innerHTML = `
-                <div class="space-y-1">
+                <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span>Выручка и предоплаты (45%)</span>
-                        <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.moneyPts} / 45</span>
+                        <span class="font-mono-num font-bold text-white">${monthRating.moneyPts} / 45</span>
                     </div>
-                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.08]">
                         <div style="background-color: var(--success); width: ${moneyPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
                     </div>
                 </div>
-                <div class="space-y-1">
+                <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span>Привлечение клиентов (35%)</span>
-                        <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.leadPts} / 35</span>
+                        <span class="font-mono-num font-bold text-white">${monthRating.leadPts} / 35</span>
                     </div>
-                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                        <div style="background-color: var(--accent); width: ${leadPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.08]">
+                        <div style="background-color: #F4F4F5; width: ${leadPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
                     </div>
                 </div>
-                <div class="space-y-1">
+                <div class="space-y-1.5">
                     <div class="flex items-center justify-between">
                         <span>Знание, кейсы и бренд (20%)</span>
-                        <span style="color: var(--text-primary);" class="font-mono-num font-semibold">${monthRating.growthPts} / 20</span>
+                        <span class="font-mono-num font-bold text-white">${monthRating.growthPts} / 20</span>
                     </div>
-                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                        <div style="background: linear-gradient(90deg, var(--accent), var(--success)); width: ${growthPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
+                    <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.08]">
+                        <div style="background: linear-gradient(90deg, #A1A1AA, var(--success)); width: ${growthPctShare}%;" class="h-full rounded-full transition-all duration-500"></div>
                     </div>
                 </div>
             `;
@@ -1867,8 +2115,8 @@
             if (forecastEl) forecastEl.textContent = formatRub(runRateForecast);
             if (forecastBadgeEl) {
                 forecastBadgeEl.textContent = `${forecastPct}% от цели`;
-                forecastBadgeEl.style.backgroundColor = forecastPct >= 100 ? 'var(--success-soft)' : 'var(--accent-soft)';
-                forecastBadgeEl.style.color = forecastPct >= 100 ? 'var(--success)' : 'var(--accent-text)';
+                forecastBadgeEl.style.backgroundColor = forecastPct >= 100 ? 'var(--success-soft)' : 'rgba(255,255,255,0.09)';
+                forecastBadgeEl.style.color = forecastPct >= 100 ? 'var(--success)' : '#FFFFFF';
             }
 
             const moneyLeft = Math.max(0, goal.money - receivedSum);
@@ -1894,9 +2142,9 @@
                 const btn = document.getElementById(`horizon-tab-${hKey}`);
                 if (!btn) return;
                 if (activeActionHorizon === hKey) {
-                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer studio-pill-active';
+                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer studio-pill-active';
                 } else {
-                    btn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer hover:opacity-80';
+                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold transition cursor-pointer hover:text-white';
                     btn.style.backgroundColor = 'transparent';
                     btn.style.color = 'var(--text-muted)';
                 }
@@ -1927,25 +2175,25 @@
                     return `
                         <div class="studio-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="flex items-center gap-3.5 min-w-0 flex-1">
-                                <span class="text-xl shrink-0">${escapeHtml(h.icon)}</span>
+                                <span class="w-10 h-10 rounded-2xl bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-lg shrink-0">${escapeHtml(h.icon)}</span>
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center justify-between gap-2">
-                                        <span style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(h.title)}</span>
+                                        <span class="font-semibold text-sm text-white truncate">${escapeHtml(h.title)}</span>
                                         <span style="color: ${isDone ? 'var(--success)' : 'var(--text-secondary)'};" class="font-mono-num text-sm font-bold shrink-0">
                                             ${count} / ${h.dailyGoal} ${escapeHtml(h.unit)}
                                         </span>
                                     </div>
-                                    <div class="w-full h-1.5 rounded-full overflow-hidden mt-2 bg-black/10 dark:bg-white/10">
-                                        <div style="background: ${isDone ? 'var(--success)' : 'linear-gradient(90deg, var(--accent), #6366F1)'}; width: ${pct}%;" class="h-full rounded-full transition-all duration-300"></div>
+                                    <div class="w-full h-1.5 rounded-full overflow-hidden mt-2 bg-white/[0.08]">
+                                        <div style="background: ${isDone ? 'var(--success)' : '#F4F4F5'}; width: ${pct}%;" class="h-full rounded-full transition-all duration-300"></div>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="flex items-center justify-end gap-2 shrink-0">
-                                <button onclick="incrementHabit('${h.id}', -1)" class="studio-subtle action-press w-9 h-9 font-bold text-base hover:opacity-80 cursor-pointer" style="color: var(--text-primary);">−</button>
-                                <button onclick="incrementHabit('${h.id}', 1)" style="background-color: var(--accent);" class="action-press px-4 h-9 rounded-xl text-white font-semibold text-sm hover:opacity-95 cursor-pointer">+1</button>
-                                <button onclick="openHabitModal('${h.id}')" style="color: var(--text-muted);" class="p-2 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Изменить">✏️</button>
-                                <button onclick="deleteHabit('${h.id}')" style="color: var(--text-muted);" class="p-2 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">✕</button>
+                                <button type="button" onclick="incrementHabit('${h.id}', -1)" class="studio-subtle action-press w-9 h-9 font-bold text-base text-white hover:bg-white/10 cursor-pointer">−</button>
+                                <button type="button" onclick="incrementHabit('${h.id}', 1)" class="studio-btn-primary px-4 h-9 text-sm cursor-pointer">+1</button>
+                                <button type="button" onclick="openHabitModal('${h.id}')" style="color: var(--text-muted);" class="p-2 rounded-xl hover:text-white hover:bg-white/10 text-xs cursor-pointer" title="Изменить">✏️</button>
+                                <button type="button" onclick="deleteHabit('${h.id}')" style="color: var(--text-muted);" class="p-2 rounded-xl hover:text-rose-400 hover:bg-white/10 text-xs cursor-pointer" title="Удалить">✕</button>
                             </div>
                         </div>
                     `;
@@ -1969,14 +2217,14 @@
                     return `
                         <div style="${getDeadlineCardStyle(dlMeta)}" class="studio-subtle p-4 flex items-center justify-between gap-3">
                             <div class="min-w-0">
-                                <div style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(client ? client.name : 'Клиент')}</div>
+                                <div class="font-semibold text-sm text-white truncate">${escapeHtml(client ? client.name : 'Клиент')}</div>
                                 <div style="color: var(--text-muted);" class="text-xs truncate mt-0.5">${escapeHtml(o.serviceName)} · ${escapeHtml(o.marketplace)}</div>
-                                <div class="mt-1.5">${getDeadlineBadgeHtml(dlMeta)}</div>
+                                <div class="mt-2">${getDeadlineBadgeHtml(dlMeta)}</div>
                             </div>
                             <div class="text-right shrink-0">
-                                <div style="color: var(--text-primary);" class="font-mono-num font-bold text-sm">${formatRub(o.amount)}</div>
+                                <div class="font-mono-num font-bold text-sm text-white">${formatRub(o.amount)}</div>
                                 ${received > 0 && o.status !== 'paid' ? `<div style="color: var(--success);" class="text-[11px] font-mono-num mt-0.5">На счёте: ${formatRub(received)}</div>` : ''}
-                                <span class="inline-block mt-1 text-xs font-medium px-2.5 py-0.5 rounded-full ${st.badge}">${st.label}</span>
+                                <span class="inline-block mt-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${st.badge}">${st.label}</span>
                             </div>
                         </div>
                     `;
@@ -2017,7 +2265,7 @@
             }
         }
 
-        // ==================== УПРАВЛЕНИЕ ПРИВЫЧКАМИ И ЦЕЛЯМИ ====================
+        // ==================== УПРАВЛЕНИЕ ДЕЙСТВИЯМИ И ЦЕЛЯМИ ====================
         function openHabitModal(habitId = null) {
             const modal = document.getElementById('habit-modal');
             modal.classList.remove('hidden');
@@ -2105,7 +2353,7 @@
             showToast('Цель месяца сохранена');
         }
 
-        // ==================== CRM: ЗАКАЗЫ, БАЗА КЛИЕНТОВ, УСЛУГИ, ИСТОЧНИКИ ====================
+        // ==================== CRM: ЗАКАЗЫ, КЛИЕНТЫ, УСЛУГИ, ИСТОЧНИКИ ====================
         function switchCrmSubtab(tab) {
             activeCrmSubtab = tab;
             ['orders', 'clients', 'services', 'sources'].forEach(t => {
@@ -2113,9 +2361,9 @@
                 const btn = document.getElementById(`subtab-btn-${t}`);
                 if (!btn) return;
                 if (t === tab) {
-                    btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer studio-pill-active';
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer studio-pill-active';
                 } else {
-                    btn.className = 'px-4 py-2 rounded-lg text-sm font-semibold transition cursor-pointer hover:opacity-80';
+                    btn.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer hover:text-white';
                     btn.style.backgroundColor = 'transparent';
                     btn.style.color = 'var(--text-muted)';
                 }
@@ -2141,12 +2389,12 @@
                     return `
                         <div class="studio-subtle p-4 flex items-center justify-between gap-3">
                             <div class="min-w-0">
-                                <div style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(src)}</div>
+                                <div class="font-semibold text-sm text-white truncate">${escapeHtml(src)}</div>
                                 <div style="color: var(--text-muted);" class="text-xs mt-0.5">Заказов: ${ordersCount}</div>
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button type="button" onclick="startEditSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Переименовать">✏️</button>
-                                <button type="button" onclick="deleteSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                                <button type="button" onclick="startEditSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:text-white hover:bg-white/10 text-xs cursor-pointer" title="Переименовать">✏️</button>
+                                <button type="button" onclick="deleteSource(decodeURIComponent('${encoded}'))" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:text-rose-400 hover:bg-white/10 text-xs cursor-pointer" title="Удалить">🗑</button>
                             </div>
                         </div>
                     `;
@@ -2163,8 +2411,8 @@
                         const ordersCount = state.orders.filter(o => o.source === ch).length;
                         return `
                             <div class="studio-subtle p-3.5 flex items-center justify-between gap-2">
-                                <span style="color: var(--text-primary);" class="text-xs font-semibold truncate">💳 ${escapeHtml(ch)}</span>
-                                <span style="background-color: var(--accent-soft); color: var(--accent-text);" class="text-[11px] font-mono-num font-semibold px-2 py-0.5 rounded-full shrink-0">${ordersCount} зак.</span>
+                                <span class="text-xs font-semibold text-white truncate">💳 ${escapeHtml(ch)}</span>
+                                <span class="text-[11px] font-mono-num font-semibold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-zinc-200 shrink-0">${ordersCount} зак.</span>
                             </div>
                         `;
                     }).join('');
@@ -2257,7 +2505,7 @@
 
             const grid = document.getElementById('crm-orders-grid');
             if (filtered.length === 0) {
-                grid.innerHTML = `<div style="color: var(--text-muted);" class="col-span-full studio-card p-8 text-center text-sm">Заказов по выбранным фильтрам пока нет.</div>`;
+                grid.innerHTML = `<div style="color: var(--text-muted);" class="col-span-full studio-card p-10 text-center text-sm">Заказов по выбранным фильтрам пока нет.</div>`;
                 return;
             }
 
@@ -2273,20 +2521,20 @@
                         <div>
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${st.badge}">${st.label}</span>
+                                    <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${st.badge}">${st.label}</span>
                                     <span style="color: var(--text-muted);" class="text-xs font-medium">${escapeHtml(o.marketplace)}</span>
                                 </div>
-                                <span style="color: var(--text-primary);" class="font-mono-num font-bold text-base">${formatRub(o.amount)}</span>
+                                <span class="font-mono-num font-bold text-base text-white">${formatRub(o.amount)}</span>
                             </div>
 
                             ${received > 0 || remaining > 0 ? `
-                                <div class="mt-2 flex items-center justify-between text-xs font-mono-num studio-subtle px-3 py-1.5">
+                                <div class="mt-2.5 flex items-center justify-between text-xs font-mono-num studio-subtle px-3 py-1.5">
                                     <span style="color: var(--success);">Получено: ${formatRub(received)}</span>
                                     <span style="color: var(--text-muted);">Остаток: ${formatRub(remaining)}</span>
                                 </div>
                             ` : ''}
 
-                            <h4 style="color: var(--text-primary);" class="font-display font-bold text-base mt-3">${escapeHtml(o.serviceName)}</h4>
+                            <h4 class="font-display font-bold text-base text-white mt-3.5">${escapeHtml(o.serviceName)}</h4>
                             <div style="color: var(--text-secondary);" class="text-sm font-medium mt-1">
                                 ${escapeHtml(client ? client.name : 'Клиент')}
                                 ${client && client.contact ? `<span style="color: var(--text-muted);" class="font-normal">· ${escapeHtml(client.contact)}</span>` : ''}
@@ -2296,11 +2544,11 @@
                                 ${getDeadlineBadgeHtml(dlMeta)}
                             </div>
 
-                            <div style="color: var(--text-muted);" class="text-xs mt-2">
-                                Создан: ${formatDayRu(o.date)} · ${escapeHtml(o.source)}${o.offer ? ` · <span style="color: var(--accent-text); font-weight: 600;">Оффер: ${escapeHtml(o.offer)}</span>` : ''}
+                            <div style="color: var(--text-muted);" class="text-xs mt-2.5">
+                                Создан: ${formatDayRu(o.date)} · ${escapeHtml(o.source)}${o.offer ? ` · <span class="text-zinc-200 font-semibold">Оффер: ${escapeHtml(o.offer)}</span>` : ''}
                             </div>
 
-                            ${o.notes ? `<p style="color: var(--text-secondary);" class="text-sm studio-subtle p-3 mt-3">${escapeHtml(o.notes)}</p>` : ''}
+                            ${o.notes ? `<p style="color: var(--text-secondary);" class="text-xs sm:text-sm studio-subtle p-3 mt-3">${escapeHtml(o.notes)}</p>` : ''}
                         </div>
 
                         <div style="border-color: var(--border-hairline);" class="pt-3.5 border-t flex items-center justify-between gap-2">
@@ -2313,8 +2561,8 @@
                             </select>
 
                             <div class="flex items-center gap-1">
-                                <button onclick="openOrderModal('${o.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Редактировать">✏️</button>
-                                <button onclick="deleteOrder('${o.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                                <button type="button" onclick="openOrderModal('${o.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:text-white hover:bg-white/10 text-xs cursor-pointer" title="Редактировать">✏️</button>
+                                <button type="button" onclick="deleteOrder('${o.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:text-rose-400 hover:bg-white/10 text-xs cursor-pointer" title="Удалить">🗑</button>
                             </div>
                         </div>
                     </div>
@@ -2332,7 +2580,7 @@
 
             const grid = document.getElementById('crm-clients-db-grid');
             if (filtered.length === 0) {
-                grid.innerHTML = `<div style="color: var(--text-muted);" class="col-span-full studio-card p-8 text-center text-sm">Клиенты не найдены.</div>`;
+                grid.innerHTML = `<div style="color: var(--text-muted);" class="col-span-full studio-card p-10 text-center text-sm">Клиенты не найдены.</div>`;
                 return;
             }
 
@@ -2345,8 +2593,8 @@
                         <div>
                             <div class="flex items-start justify-between gap-2">
                                 <div>
-                                    <h4 style="color: var(--text-primary);" class="font-display font-bold text-base">${escapeHtml(c.name)}</h4>
-                                    <div style="color: var(--text-muted);" class="text-sm mt-0.5">${escapeHtml(c.contact || 'Без контакта')}</div>
+                                    <h4 class="font-display font-bold text-base text-white">${escapeHtml(c.name)}</h4>
+                                    <div style="color: var(--text-muted);" class="text-xs sm:text-sm mt-0.5">${escapeHtml(c.contact || 'Без контакта')}</div>
                                 </div>
                                 <div class="text-right">
                                     <div style="color: var(--success);" class="font-mono-num font-bold text-base">${formatRub(ltv)}</div>
@@ -2355,16 +2603,16 @@
                             </div>
 
                             ${c.niche ? `<div style="color: var(--text-secondary);" class="text-xs mt-3 font-medium">Ниша: ${escapeHtml(c.niche)}</div>` : ''}
-                            ${c.notes ? `<p style="color: var(--text-secondary);" class="text-sm studio-subtle p-3 mt-3">${escapeHtml(c.notes)}</p>` : ''}
+                            ${c.notes ? `<p style="color: var(--text-secondary);" class="text-xs sm:text-sm studio-subtle p-3 mt-3">${escapeHtml(c.notes)}</p>` : ''}
                         </div>
 
                         <div style="border-color: var(--border-hairline);" class="pt-3.5 border-t flex items-center justify-between gap-2">
-                            <button onclick="openOrderModalForClient('${c.id}')" style="color: var(--accent-text); background-color: var(--accent-soft);" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold hover:opacity-90 transition cursor-pointer">
+                            <button type="button" onclick="openOrderModalForClient('${c.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/[0.08] text-white border border-white/[0.12] hover:bg-white/[0.14] transition cursor-pointer">
                                 + Заказ клиенту
                             </button>
                             <div class="flex items-center gap-1">
-                                <button onclick="openClientModal('${c.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer">✏️</button>
-                                <button onclick="deleteClientFromDb('${c.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer">🗑</button>
+                                <button type="button" onclick="openClientModal('${c.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:text-white hover:bg-white/10 text-xs cursor-pointer">✏️</button>
+                                <button type="button" onclick="deleteClientFromDb('${c.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:text-rose-400 hover:bg-white/10 text-xs cursor-pointer">🗑</button>
                             </div>
                         </div>
                     </div>
@@ -2377,10 +2625,10 @@
             list.innerHTML = state.services.map(srv => `
                 <div class="studio-subtle p-4 flex items-center justify-between gap-3">
                     <div>
-                        <div style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(srv.name)}</div>
+                        <div class="font-semibold text-sm text-white">${escapeHtml(srv.name)}</div>
                         <div style="color: var(--success);" class="font-mono-num font-bold text-sm mt-1">${formatRub(srv.price)}</div>
                     </div>
-                    <button onclick="deleteService('${srv.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                    <button type="button" onclick="deleteService('${srv.id}')" style="color: var(--text-muted);" class="p-1.5 rounded-lg hover:text-rose-400 hover:bg-white/10 text-xs cursor-pointer" title="Удалить">🗑</button>
                 </div>
             `).join('');
         }
@@ -2395,7 +2643,7 @@
             document.getElementById('new-service-price').value = '';
             saveState();
             renderServicesManager();
-            showToast('Услуга добавлена в твой прайс!');
+            showToast('Услуга добавлена в прайс!');
         }
 
         function deleteService(id) {
@@ -2419,10 +2667,10 @@
 
             const exBtn = document.getElementById('mode-existing-client');
             const nwBtn = document.getElementById('mode-new-client');
-            exBtn.style.backgroundColor = mode === 'existing' ? 'var(--accent)' : 'transparent';
-            exBtn.style.color = mode === 'existing' ? '#FFFFFF' : 'var(--text-muted)';
-            nwBtn.style.backgroundColor = mode === 'new' ? 'var(--accent)' : 'transparent';
-            nwBtn.style.color = mode === 'new' ? '#FFFFFF' : 'var(--text-muted)';
+            exBtn.style.backgroundColor = mode === 'existing' ? '#F4F4F5' : 'transparent';
+            exBtn.style.color = mode === 'existing' ? '#0A0A0B' : 'var(--text-muted)';
+            nwBtn.style.backgroundColor = mode === 'new' ? '#F4F4F5' : 'transparent';
+            nwBtn.style.color = mode === 'new' ? '#0A0A0B' : 'var(--text-muted)';
         }
 
         function syncOrderOfferSuggestions() {
@@ -2752,9 +3000,9 @@
             if (overviewEl) {
                 overviewEl.innerHTML = `
                     <div class="studio-subtle p-5 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">LTV клиентов (средний на 1 клиента)</span>
-                            <span style="background-color: var(--success-soft); color: var(--success);" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">За всё время</span>
+                        <div class="flex items-center justify-between gap-2">
+                            <span style="color: var(--text-muted);" class="text-xs font-bold uppercase tracking-wider">LTV клиентов (средний на 1 клиента)</span>
+                            <span style="background-color: var(--success-soft); color: var(--success);" class="text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0">За всё время</span>
                         </div>
                         <div class="grid grid-cols-3 gap-3">
                             <div>
@@ -2763,29 +3011,29 @@
                             </div>
                             <div>
                                 <div style="color: var(--text-muted);" class="text-xs">В заказах</div>
-                                <div style="color: var(--text-primary);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${avgClientLtvOrders} шт.</div>
+                                <div class="font-mono-num font-extrabold text-lg sm:text-xl text-white mt-0.5">${avgClientLtvOrders} шт.</div>
                             </div>
                             <div>
                                 <div style="color: var(--text-muted);" class="text-xs">Время жизни</div>
-                                <div style="color: var(--accent-text);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${avgClientLtvDays} дн.</div>
+                                <div class="font-mono-num font-extrabold text-lg sm:text-xl text-zinc-200 mt-0.5">${avgClientLtvDays} дн.</div>
                             </div>
                         </div>
                         <div style="color: var(--text-muted);" class="text-xs">
-                            Всего получено: <strong style="color: var(--text-primary);">${formatRub(totalReceivedAll)}</strong> по ${allReceivedOrders.length} заказам
+                            Всего получено: <strong class="text-white">${formatRub(totalReceivedAll)}</strong> по ${allReceivedOrders.length} заказам
                         </div>
                     </div>
 
                     <div class="studio-subtle p-5 space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span style="color: var(--text-muted);" class="text-xs font-semibold uppercase tracking-wider">Концентрация и постоянники (${escapeHtml(formatMonthTitle(selectedMonth))})</span>
-                            <span style="background-color: ${topMonthClientSharePct > 55 ? 'var(--danger-soft)' : 'var(--accent-soft)'}; color: ${topMonthClientSharePct > 55 ? 'var(--danger)' : 'var(--accent-text)'};" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">
+                        <div class="flex items-center justify-between gap-2">
+                            <span style="color: var(--text-muted);" class="text-xs font-bold uppercase tracking-wider">Концентрация (${escapeHtml(formatMonthTitle(selectedMonth))})</span>
+                            <span style="background-color: ${topMonthClientSharePct > 55 ? 'var(--danger-soft)' : 'rgba(255,255,255,0.08)'}; color: ${topMonthClientSharePct > 55 ? 'var(--danger)' : '#FFFFFF'};" class="text-xs font-semibold px-2.5 py-0.5 rounded-full shrink-0">
                                 ${topMonthClientSharePct > 55 ? 'Высокая доля топ-1' : 'Здоровая база'}
                             </span>
                         </div>
                         <div class="grid grid-cols-3 gap-3">
                             <div>
                                 <div style="color: var(--text-muted);" class="text-xs">Постоянники</div>
-                                <div style="color: var(--text-primary);" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${monthRepeatSharePct}%</div>
+                                <div class="font-mono-num font-extrabold text-lg sm:text-xl text-white mt-0.5">${monthRepeatSharePct}%</div>
                                 <div style="color: var(--text-muted);" class="text-[11px]">${monthRepeatClientIds.length} из ${monthClientsCount} кл.</div>
                             </div>
                             <div>
@@ -2795,12 +3043,12 @@
                             </div>
                             <div>
                                 <div style="color: var(--text-muted);" class="text-xs">Топ-1 месяца</div>
-                                <div style="color: ${topMonthClientSharePct > 55 ? 'var(--danger)' : 'var(--text-primary)'};" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${topMonthClientSharePct}%</div>
+                                <div style="color: ${topMonthClientSharePct > 55 ? 'var(--danger)' : '#FFFFFF'};" class="font-mono-num font-extrabold text-lg sm:text-xl mt-0.5">${topMonthClientSharePct}%</div>
                                 <div style="color: var(--text-muted);" class="text-[11px] truncate">${escapeHtml(topMonthClientObj ? topMonthClientObj.name.split(' ')[0] : '—')}</div>
                             </div>
                         </div>
-                        <div class="w-full h-1.5 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                            <div style="background: linear-gradient(90deg, var(--success), var(--accent)); width: ${monthRepeatRevenueSharePct}%;" class="h-full rounded-full"></div>
+                        <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.08]">
+                            <div style="background: linear-gradient(90deg, var(--success), #F4F4F5); width: ${monthRepeatRevenueSharePct}%;" class="h-full rounded-full"></div>
                         </div>
                     </div>
                 `;
@@ -2831,7 +3079,7 @@
                     return `
                         <div class="studio-subtle p-4 flex flex-col justify-between gap-3">
                             <div class="flex items-center justify-between gap-2">
-                                <span style="color: var(--text-primary);" class="font-semibold text-sm truncate">${escapeHtml(src)}</span>
+                                <span class="font-semibold text-sm text-white truncate">${escapeHtml(src)}</span>
                                 <span style="color: var(--text-muted);" class="text-xs font-mono-num shrink-0">${cCount} кл.</span>
                             </div>
                             <div class="grid grid-cols-3 gap-2 pt-1">
@@ -2841,11 +3089,11 @@
                                 </div>
                                 <div>
                                     <div style="color: var(--text-muted);" class="text-[11px]">Заказы</div>
-                                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-sm mt-0.5">${ltvOrd} шт.</div>
+                                    <div class="font-mono-num font-bold text-sm text-white mt-0.5">${ltvOrd} шт.</div>
                                 </div>
                                 <div>
                                     <div style="color: var(--text-muted);" class="text-[11px]">Жизнь</div>
-                                    <div style="color: var(--accent-text);" class="font-mono-num font-bold text-sm mt-0.5">${ltvDays} дн.</div>
+                                    <div class="font-mono-num font-bold text-sm text-zinc-300 mt-0.5">${ltvDays} дн.</div>
                                 </div>
                             </div>
                         </div>
@@ -2884,7 +3132,7 @@
             document.getElementById('monthly-report-cards').innerHTML = `
                 <div class="studio-subtle p-4">
                     <div style="color: var(--text-muted);" class="text-xs">Получено оплат</div>
-                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${formatRub(receivedSum)}</div>
+                    <div class="font-mono-num font-bold text-base text-white mt-1">${formatRub(receivedSum)}</div>
                     <div style="color: ${diffReceived >= 0 ? 'var(--success)' : 'var(--danger)'};" class="text-xs mt-1">
                         ${diffReceived >= 0 ? '+' : ''}${formatRub(diffReceived)} к прошл.
                     </div>
@@ -2901,17 +3149,17 @@
                 </div>
                 <div class="studio-subtle p-4">
                     <div style="color: var(--text-muted);" class="text-xs">Заказы / Чек</div>
-                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${monthOrders.length} / ${formatRub(avgCheck)}</div>
+                    <div class="font-mono-num font-bold text-base text-white mt-1">${monthOrders.length} / ${formatRub(avgCheck)}</div>
                     <div style="color: var(--text-muted);" class="text-xs mt-1">WB и Ozon</div>
                 </div>
                 <div class="studio-subtle p-4">
                     <div style="color: var(--text-muted);" class="text-xs">Привлечение</div>
-                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${monthRating.totalOutreach}</div>
+                    <div class="font-mono-num font-bold text-base text-white mt-1">${monthRating.totalOutreach}</div>
                     <div style="color: var(--text-muted);" class="text-xs mt-1">Цель: ${getMonthGoal(selectedMonth).outreach}</div>
                 </div>
                 <div class="studio-subtle p-4">
                     <div style="color: var(--text-muted);" class="text-xs">Знание и бренд</div>
-                    <div style="color: var(--text-primary);" class="font-mono-num font-bold text-base mt-1">${monthRating.totalLessonsAndPortfolio}</div>
+                    <div class="font-mono-num font-bold text-base text-white mt-1">${monthRating.totalLessonsAndPortfolio}</div>
                     <div style="color: var(--text-muted);" class="text-xs mt-1">Вкл. нед.: ${monthRating.weeklyGrowthSum}</div>
                 </div>
             `;
@@ -2924,12 +3172,12 @@
                 const pct = Math.round((sum / totalMonthReceived) * 100);
                 return `
                     <div>
-                        <div class="flex justify-between text-sm mb-1.5 gap-2">
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5 gap-2">
                             <span style="color: var(--text-secondary);" class="truncate">${escapeHtml(src)}</span>
-                            <span style="color: var(--text-primary);" class="font-mono-num font-semibold shrink-0">${formatRub(sum)} (${pct}%)</span>
+                            <span class="font-mono-num font-semibold text-white shrink-0">${formatRub(sum)} (${pct}%)</span>
                         </div>
-                        <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                            <div style="background: linear-gradient(90deg, var(--accent), #6366F1); width: ${pct}%;" class="h-full rounded-full"></div>
+                        <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.08]">
+                            <div style="background: #F4F4F5; width: ${pct}%;" class="h-full rounded-full"></div>
                         </div>
                     </div>
                 `;
@@ -2952,11 +3200,11 @@
                     const pct = Math.round((sSum / totalMonthReceived) * 100);
                     return `
                         <div>
-                            <div class="flex justify-between text-sm mb-1.5 gap-2">
+                            <div class="flex justify-between text-xs sm:text-sm mb-1.5 gap-2">
                                 <span style="color: var(--text-secondary);" class="truncate">${escapeHtml(sName)}</span>
                                 <span style="color: var(--success);" class="font-mono-num font-semibold shrink-0">${pct}% · ${formatRub(sSum)}</span>
                             </div>
-                            <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
+                            <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.08]">
                                 <div style="background-color: var(--success); width: ${pct}%;" class="h-full rounded-full"></div>
                             </div>
                         </div>
@@ -2993,12 +3241,12 @@
                 const scopeTag = horizon === 'day' ? 'день' : horizon === 'week' ? 'неделя' : 'месяц';
                 return `
                     <div>
-                        <div class="flex justify-between text-sm mb-1.5 gap-2">
+                        <div class="flex justify-between text-xs sm:text-sm mb-1.5 gap-2">
                             <span style="color: var(--text-secondary);" class="truncate">${escapeHtml(h.icon)} ${escapeHtml(h.title)} <span style="color: var(--text-muted);" class="text-xs">(${scopeTag})</span></span>
-                            <span style="color: var(--accent-text);" class="font-mono-num font-semibold shrink-0">${sumVal} ${escapeHtml(h.unit)}</span>
+                            <span class="font-mono-num font-semibold text-white shrink-0">${sumVal} ${escapeHtml(h.unit)}</span>
                         </div>
-                        <div class="w-full h-2 rounded-full overflow-hidden bg-black/10 dark:bg-white/10">
-                            <div style="background: linear-gradient(90deg, var(--accent), var(--success)); width: ${pct}%;" class="h-full rounded-full"></div>
+                        <div class="w-full h-1.5 rounded-full overflow-hidden bg-white/[0.08]">
+                            <div style="background: linear-gradient(90deg, #F4F4F5, var(--success)); width: ${pct}%;" class="h-full rounded-full"></div>
                         </div>
                     </div>
                 `;
@@ -3030,16 +3278,16 @@
 
                 const actionsBadges = state.habits
                     .filter(h => (h.horizon || 'day') === 'day' && (log[h.id] || 0) > 0)
-                    .map(h => `<span class="studio-subtle inline-flex items-center gap-1 px-2.5 py-0.5 text-xs font-medium">${escapeHtml(h.icon)} ${log[h.id]}</span>`)
+                    .map(h => `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/[0.08] text-xs font-medium text-zinc-200">${escapeHtml(h.icon)} ${log[h.id]}</span>`)
                     .join(' ');
 
                 const hasActivity = dayReceived > 0 || dayOrders.length > 0 || dayExp > 0 || actionsBadges.length > 0;
                 if (activeOnly && !hasActivity) return;
 
                 rowsHtml += `
-                    <tr onclick="jumpToDayInCommand('${dayStr}')" style="${isToday ? 'background-color: var(--accent-soft);' : ''}" class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition cursor-pointer">
-                        <td style="color: var(--text-primary);" class="py-3.5 px-3 font-mono-num font-semibold whitespace-nowrap">
-                            ${formatDayRu(dayStr)} ${isToday ? '<span style="background-color: var(--accent); color: #fff;" class="ml-1.5 text-[10px] font-sans px-2 py-0.5 rounded-full">сегодня</span>' : ''}
+                    <tr onclick="jumpToDayInCommand('${dayStr}')" style="${isToday ? 'background-color: rgba(255,255,255,0.06);' : ''}" class="hover:bg-white/[0.04] transition cursor-pointer">
+                        <td class="py-3.5 px-3 font-mono-num font-semibold text-white whitespace-nowrap">
+                            ${formatDayRu(dayStr)} ${isToday ? '<span class="ml-1.5 text-[10px] font-sans font-bold px-2 py-0.5 rounded-full bg-[#F4F4F5] text-[#0A0A0B]">сегодня</span>' : ''}
                         </td>
                         <td style="color: ${dayReceived > 0 ? 'var(--success)' : 'var(--text-muted)'};" class="py-3.5 px-3 font-mono-num font-semibold">
                             ${dayReceived > 0 ? '+' + formatRub(dayReceived) : '0 ₽'}
@@ -3050,10 +3298,10 @@
                         <td class="py-3.5 px-3">
                             <div class="flex flex-wrap gap-1.5">${actionsBadges || '<span style="color: var(--text-muted);">—</span>'}</div>
                         </td>
-                        <td style="color: var(--text-primary);" class="py-3.5 px-3 font-mono-num font-semibold">
+                        <td class="py-3.5 px-3 font-mono-num font-semibold text-white">
                             ${rating.total} / 100
                         </td>
-                        <td style="color: var(--accent-text);" class="py-3.5 px-3 text-right font-semibold">
+                        <td class="py-3.5 px-3 text-right font-semibold text-zinc-300">
                             →
                         </td>
                     </tr>
@@ -3102,7 +3350,7 @@
                     return `
                         <div class="studio-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                             <div class="min-w-0">
-                                <div style="color: var(--text-primary);" class="font-bold text-sm truncate">${isEmptyOffer ? 'Без указания оффера' : escapeHtml(offKey)}</div>
+                                <div class="font-bold text-sm text-white truncate">${isEmptyOffer ? 'Без указания оффера' : escapeHtml(offKey)}</div>
                                 <div style="color: var(--text-muted);" class="text-xs mt-0.5">Заказов: ${offOrders.length} · Клиентов: ${offClientsCount}</div>
                             </div>
                             <div class="flex flex-wrap items-center gap-4 text-xs font-mono-num shrink-0">
@@ -3116,7 +3364,7 @@
                                 </div>
                                 <div>
                                     <span style="color: var(--text-muted);">CAC:</span>
-                                    <strong style="color: var(--text-primary);">${offClientsCount > 0 ? formatRub(cac) : '—'}</strong>
+                                    <strong class="text-white">${offClientsCount > 0 ? formatRub(cac) : '—'}</strong>
                                 </div>
                                 <div>
                                     <span style="color: var(--text-muted);">ROI:</span>
@@ -3182,7 +3430,7 @@
                     </div>
                     <div class="studio-subtle p-4">
                         <div style="color: var(--text-muted);" class="text-xs">CAC за месяц</div>
-                        <div style="color: var(--text-primary);" class="font-mono-num font-bold text-lg mt-1">${monthPaidClients > 0 ? formatRub(monthAvgCac) : '—'}</div>
+                        <div class="font-mono-num font-bold text-lg text-white mt-1">${monthPaidClients > 0 ? formatRub(monthAvgCac) : '—'}</div>
                         <div style="color: var(--text-muted);" class="text-xs mt-0.5">Расход мес. / клиент мес.</div>
                     </div>
                     <div class="studio-subtle p-4">
@@ -3223,9 +3471,9 @@
                         const encodedCh = encodeURIComponent(m.channel);
 
                         return `
-                            <div onclick="openChannelOffersModal('${encodedCh}')" style="border-color: var(--border-strong);" class="studio-subtle p-4 space-y-3 hover:opacity-95 transition cursor-pointer" title="Нажмите, чтобы посмотреть статистику по офферам">
+                            <div onclick="openChannelOffersModal('${encodedCh}')" class="studio-subtle p-4 space-y-3 cursor-pointer" title="Нажмите, чтобы посмотреть статистику по офферам">
                                 <div class="flex items-center justify-between gap-2">
-                                    <span style="color: var(--text-primary);" class="font-bold text-sm truncate">💳 ${escapeHtml(m.channel)}</span>
+                                    <span class="font-bold text-sm text-white truncate">💳 ${escapeHtml(m.channel)}</span>
                                     <span style="color: ${roiColor};" class="font-mono-num font-extrabold text-sm shrink-0">
                                         ROI ${m.spentAll > 0 ? (m.roiPct >= 0 ? '+' : '') + m.roiPct + '%' : (m.revenueAll > 0 ? '∞' : '0%')}
                                     </span>
@@ -3241,10 +3489,10 @@
                                     </div>
                                     <div>
                                         <div style="color: var(--text-muted);">CAC (${m.clientsCountAll} кл.)</div>
-                                        <div style="color: var(--text-primary);" class="font-mono-num font-bold mt-0.5">${m.clientsCountAll > 0 ? formatRub(m.cac) : '—'}</div>
+                                        <div class="font-mono-num font-bold text-white mt-0.5">${m.clientsCountAll > 0 ? formatRub(m.cac) : '—'}</div>
                                     </div>
                                 </div>
-                                <div style="color: var(--accent-text);" class="text-[11px] font-semibold flex items-center justify-between pt-0.5">
+                                <div class="text-[11px] font-semibold text-zinc-300 flex items-center justify-between pt-0.5">
                                     <span>Офферов: ${m.offersCount || 0}</span>
                                     <span>По офферам →</span>
                                 </div>
@@ -3315,9 +3563,9 @@
                     <div class="studio-subtle p-4 flex items-start justify-between gap-3">
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(e.title)}</span>
-                                ${e.channel ? `<span style="background-color: var(--accent-soft); color: var(--accent-text);" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">Канал: ${escapeHtml(e.channel)}</span>` : ''}
-                                ${e.offer ? `<span style="background-color: var(--success-soft); color: var(--success);" class="text-[11px] font-semibold px-2 py-0.5 rounded-full">Оффер: ${escapeHtml(e.offer)}</span>` : ''}
+                                <span class="font-semibold text-sm text-white">${escapeHtml(e.title)}</span>
+                                ${e.channel ? `<span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-zinc-200 border border-white/[0.1]">Канал: ${escapeHtml(e.channel)}</span>` : ''}
+                                ${e.offer ? `<span style="background-color: var(--success-soft); color: var(--success);" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full">Оффер: ${escapeHtml(e.offer)}</span>` : ''}
                             </div>
                             <div style="color: var(--text-muted);" class="text-xs mt-1.5">
                                 ${escapeHtml(e.category)} · ${formatDayRu(e.date)} ${e.result ? `· <span style="color: var(--success);">${escapeHtml(e.result)}</span>` : ''}
@@ -3325,8 +3573,8 @@
                         </div>
                         <div class="flex items-center gap-2 shrink-0">
                             <span style="color: var(--danger);" class="font-mono-num font-bold text-sm">−${formatRub(e.amount)}</span>
-                            <button type="button" onclick="startEditExpense('${e.id}')" style="color: var(--text-muted);" class="p-1 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Изменить">✏️</button>
-                            <button type="button" onclick="deleteExpense('${e.id}')" style="color: var(--text-muted);" class="p-1 rounded-lg hover:opacity-80 text-xs cursor-pointer" title="Удалить">🗑</button>
+                            <button type="button" onclick="startEditExpense('${e.id}')" style="color: var(--text-muted);" class="p-1 rounded-lg hover:text-white hover:bg-white/10 text-xs cursor-pointer" title="Изменить">✏️</button>
+                            <button type="button" onclick="deleteExpense('${e.id}')" style="color: var(--text-muted);" class="p-1 rounded-lg hover:text-rose-400 hover:bg-white/10 text-xs cursor-pointer" title="Удалить">🗑</button>
                         </div>
                     </div>
                 `).join('');
@@ -3342,12 +3590,12 @@
                     <div class="studio-subtle p-4">
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2.5">
-                                <span style="background-color: var(--accent-soft); color: var(--accent-text);" class="text-xs font-semibold px-2.5 py-0.5 rounded-full">${escapeHtml(n.tag)}</span>
-                                <span style="color: var(--text-primary);" class="font-semibold text-sm">${escapeHtml(n.title)}</span>
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-white/[0.08] text-zinc-200 border border-white/[0.1]">${escapeHtml(n.tag)}</span>
+                                <span class="font-semibold text-sm text-white">${escapeHtml(n.title)}</span>
                             </div>
-                            <button onclick="deleteNote('${n.id}')" style="color: var(--text-muted);" class="hover:opacity-80 text-xs cursor-pointer">✕</button>
+                            <button type="button" onclick="deleteNote('${n.id}')" style="color: var(--text-muted);" class="hover:text-rose-400 text-xs cursor-pointer">✕</button>
                         </div>
-                        <p style="color: var(--text-secondary);" class="text-sm mt-2.5 whitespace-pre-line">${escapeHtml(n.content)}</p>
+                        <p style="color: var(--text-secondary);" class="text-xs sm:text-sm mt-2.5 whitespace-pre-line">${escapeHtml(n.content)}</p>
                     </div>
                 `).join('');
             }
@@ -3518,7 +3766,6 @@
         }
 
         window.onload = function() {
-            applyTheme(localStorage.getItem(THEME_KEY) || 'light');
             const checkInput = document.getElementById('decomp-avg-check');
             if (checkInput) {
                 checkInput.addEventListener('input', () => {
@@ -3528,85 +3775,330 @@
             switchSection('command');
         };
     </script>
-    <script id="outreach-module">
-(function(){try{
-const KEY='mp_outreach_v1',CH=['TG-чат','TG-личка','Ozon','Kwork','Другое'],F=['s','r','w','o'],FL=['Отпр.','Ответы','Тёплые','Заказы'],P3=['r','w','o'];
-const TH={r:[15,5],w:[5,2],o:[1,0.01]};
-const SEED={"offers": [{"id": "o0", "name": "Оффер 1", "text": ""}, {"id": "o1", "name": "Оффер 2", "text": ""}, {"id": "o2", "name": "Оффер 3", "text": ""}], "chats": [{"id": "c0", "name": "Чат ТГ 1", "ch": "TG-чат"}, {"id": "c1", "name": "Чат ТГ 2", "ch": "TG-чат"}, {"id": "c2", "name": "Чат ТГ 3", "ch": "TG-чат"}, {"id": "c3", "name": "Чат ТГ 4", "ch": "TG-чат"}, {"id": "c4", "name": "Чат ТГ 5", "ch": "TG-чат"}, {"id": "c5", "name": "Чат ТГ 6", "ch": "TG-чат"}, {"id": "c6", "name": "Ozon", "ch": "Ozon"}], "cells": {"c0|o0": {"s": 8, "r": 0, "w": 0, "o": 0}, "c0|o1": {"s": 10, "r": 2, "w": 2, "o": 0}, "c0|o2": {"s": 7, "r": 2, "w": 0, "o": 0}, "c1|o0": {"s": 2, "r": 0, "w": 0, "o": 0}, "c1|o1": {"s": 7, "r": 0, "w": 0, "o": 0}, "c1|o2": {"s": 10, "r": 0, "w": 0, "o": 0}, "c2|o0": {"s": 21, "r": 1, "w": 0, "o": 0}, "c2|o1": {"s": 25, "r": 1, "w": 0, "o": 0}, "c2|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c3|o0": {"s": 12, "r": 0, "w": 0, "o": 0}, "c3|o1": {"s": 20, "r": 1, "w": 0, "o": 0}, "c3|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c4|o0": {"s": 16, "r": 0, "w": 0, "o": 0}, "c4|o1": {"s": 13, "r": 0, "w": 0, "o": 0}, "c4|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c5|o0": {"s": 8, "r": 0, "w": 0, "o": 0}, "c5|o1": {"s": 13, "r": 0, "w": 0, "o": 0}, "c5|o2": {"s": 1, "r": 0, "w": 0, "o": 0}, "c6|o0": {"s": 20, "r": 5, "w": 1, "o": 0}, "c6|o1": {"s": 0, "r": 0, "w": 0, "o": 0}, "c6|o2": {"s": 0, "r": 0, "w": 0, "o": 0}}};
-const uid=()=>Math.random().toString(36).slice(2,9),$=i=>document.getElementById(i);
-const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let D;try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!D||!D.offers||!D.chats||!D.cells)D=SEED;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){alert('Не удалось сохранить рассылки')}};
-const cell=(c,o)=>D.cells[c+'|'+o]||(D.cells[c+'|'+o]={s:0,r:0,w:0,o:0});
-const pc=(a,b)=>b>0?(a/b*100).toFixed(1)+'%':'—';
-const tot=(cs,os)=>{const t={s:0,r:0,w:0,o:0};cs.forEach(c=>os.forEach(o=>{const x=D.cells[c.id+'|'+o.id];if(x)F.forEach(f=>t[f]+=x[f]||0)}));return t};
-const st=document.createElement('style');st.textContent=`.ot-t{width:100%;padding:.4rem .6rem;border-radius:.6rem;background:var(--bg-surface);border:1px solid var(--border-strong);color:var(--text-primary)}
-.ot-b{padding:.35rem .8rem;border-radius:.75rem;font-size:.75rem;font-weight:600;background:var(--accent-soft);color:var(--accent-text);cursor:pointer}
-.ot-wrap{overflow-x:auto;border:1px solid var(--border-hairline);border-radius:1rem;background:var(--bg-surface)}
-.ot-tb{border-collapse:separate;border-spacing:0;width:100%;font-size:.8rem}
-.ot-tb th,.ot-tb td{padding:.45rem .5rem;border-bottom:1px solid var(--border-hairline);text-align:center;white-space:nowrap}
-.ot-tb thead th{background:var(--bg-subtle);color:var(--text-muted);font-weight:600}
-.ot-gh{color:var(--accent-text)!important;font-weight:700!important;font-size:.85rem;border-left:1px solid var(--border-hairline)}
-.ot-gl{border-left:1px solid var(--border-hairline)}
-.ot-sticky{position:sticky;left:0;z-index:1;background:var(--bg-surface);text-align:left!important;min-width:10rem}
-.ot-tb thead .ot-sticky{background:var(--bg-subtle)}
-.ot-in{width:3.2rem;text-align:center;border:1px solid transparent;border-radius:.5rem;background:transparent;padding:.2rem;font-weight:600;color:var(--text-primary)}
-.ot-name,.ot-sel{background:transparent;border:1px solid transparent;border-radius:.5rem;padding:.25rem .4rem;color:var(--text-primary);font-weight:600}
-.ot-in:hover,.ot-in:focus,.ot-name:hover,.ot-name:focus,.ot-sel:hover{border-color:var(--border-strong);background:var(--bg-surface);outline:none}
-.ot-p{font-size:.68rem;margin-top:.1rem;border-radius:999px;padding:.05rem .4rem;display:inline-block;min-width:2.6rem;color:var(--text-muted)}
-.ot-p.g{background:rgba(34,160,90,.16);color:#1f9d55}.ot-p.y{background:rgba(230,160,30,.2);color:#b7791f}
-.ot-tot{background:var(--accent-soft)}.ot-v{font-weight:700}
-.ot-foot td{font-weight:700;border-top:2px solid var(--border-strong);background:var(--bg-subtle)}.ot-foot .ot-tot{background:var(--accent-soft)}
-.ot-bad{border-color:#e5484d!important;background:rgba(229,72,77,.1)!important}`;
-document.head.appendChild(st);
-const grp=i=>i%2?'background:color-mix(in srgb,var(--accent) 6%,transparent)':'';
-function render(force){const sec=$('section-outreach');if(!sec)return;
-if(force!==true&&!sec.classList.contains('hidden')&&sec.contains(document.activeElement))return;
-const O=D.offers,C=D.chats;
-let h='<div class="flex flex-wrap gap-2 items-center"><button class="ot-b" onclick="Out.addChat()">+ Чат</button><button class="ot-b" onclick="Out.addOffer()">+ Оффер</button><button class="ot-b" onclick="Out.csv()">Скопировать CSV</button><span style="color:var(--text-muted)" class="text-xs">Данные входят в общий экспорт/импорт сайта. Заказы в % — от отправленных; зелёный/жёлтый — выше/около нормы (ответы 15/5%, тёплые 5/2%, заказы 1%).</span></div>';
-h+='<div id="o-sum" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3"></div>';
-h+='<div class="ot-wrap"><table class="ot-tb"><thead><tr><th class="ot-sticky" rowspan="2">Чат</th><th rowspan="2">Канал</th>'+O.map((o,i)=>`<th colspan="4" class="ot-gh" style="${grp(i)}"><span id="oh-${o.id}">${esc(o.name)}</span></th>`).join('')+'<th colspan="4" class="ot-gh ot-tot">Итого по чату</th><th rowspan="2"></th></tr><tr>'+[...O,{}].map((o,i)=>FL.map((l,k)=>`<th class="${k===0?'ot-gl':''} ${i===O.length?'ot-tot':''}" style="${i<O.length?grp(i):''}">${l}</th>`).join('')).join('')+'</tr></thead><tbody>';
-C.forEach(c=>{h+=`<tr><td class="ot-sticky"><input class="ot-name" value="${esc(c.name)}" oninput="Out.cn('${c.id}',this.value)"/></td><td><select class="ot-sel" onchange="Out.cc('${c.id}',this.value)">${CH.map(x=>`<option ${x===c.ch?'selected':''}>${x}</option>`).join('')}</select></td>`;
-O.forEach((o,i)=>{const x=cell(c.id,o.id);h+=F.map((f,k)=>`<td class="${k===0?'ot-gl':''}" style="${grp(i)}"><input type="number" min="0" class="ot-in" id="i-${c.id}-${o.id}-${f}" value="${x[f]}" oninput="Out.set('${c.id}','${o.id}','${f}',this.value)"/><br>${k?`<span class="ot-p" id="p-${c.id}-${o.id}-${f}"></span>`:'<span class="ot-p">&nbsp;</span>'}</td>`).join('')});
-h+=F.map((f,k)=>`<td class="ot-tot ${k===0?'ot-gl':''}"><div class="ot-v" id="t-${c.id}-${f}"></div>${k?`<span class="ot-p" id="p-${c.id}-T-${f}"></span>`:''}</td>`).join('')+`<td><button class="ot-b" onclick="Out.delChat('${c.id}')">✕</button></td></tr>`});
-h+='</tbody><tfoot><tr class="ot-foot"><td class="ot-sticky">Итого по офферу</td><td></td>'+[...O,{id:'T'}].map((o,i)=>F.map((f,k)=>`<td class="${k===0?'ot-gl':''} ${o.id==='T'?'ot-tot':''}"><div class="ot-v" id="f-${o.id}-${f}"></div>${k?`<span class="ot-p" id="fp-${o.id}-${f}"></span>`:''}</td>`).join('')).join('')+'<td></td></tr></tfoot></table></div>';
-h+='<div class="studio-card p-4"><div class="font-display font-bold mb-3">Офферы</div><div class="grid md:grid-cols-3 gap-3">'+O.map(o=>`<div class="space-y-2"><div class="flex gap-2"><input class="ot-t" value="${esc(o.name)}" oninput="Out.on('${o.id}',this.value)"/><button class="ot-b" onclick="Out.delOffer('${o.id}')">✕</button></div><textarea class="ot-t" rows="4" placeholder="Текст оффера" oninput="Out.ot('${o.id}',this.value)">${esc(o.text)}</textarea><div id="os-${o.id}" style="color:var(--text-muted)" class="text-xs"></div></div>`).join('')+'</div></div>';
-h+='<div id="o-ch" class="studio-card p-4"></div>';
-sec.innerHTML=h;calc()}
-function calc(){const O=D.offers,C=D.chats,set=(i,v)=>{const e=$(i);if(e)e.textContent=v};
-const sp=(i,a,b,k)=>{const e=$(i);if(!e)return;const v=b>0?a/b*100:0;e.textContent=pc(a,b);e.className='ot-p'+(b>0&&v>=TH[k][0]?' g':b>0&&v>=TH[k][1]?' y':'')};
-C.forEach(c=>{const t=tot([c],O);F.forEach(f=>set('t-'+c.id+'-'+f,t[f]));P3.forEach(f=>sp('p-'+c.id+'-T-'+f,t[f],t.s,f));
-O.forEach(o=>{const x=cell(c.id,o.id);P3.forEach(f=>sp('p-'+c.id+'-'+o.id+'-'+f,x[f],x.s,f));F.forEach(f=>{const i=$('i-'+c.id+'-'+o.id+'-'+f);if(i)i.classList.toggle('ot-bad',(f==='r'&&x.r>x.s)||(f==='w'&&x.w>x.r))})})});
-O.forEach(o=>{const t=tot(C,[o]);F.forEach(f=>set('f-'+o.id+'-'+f,t[f]));P3.forEach(f=>sp('fp-'+o.id+'-'+f,t[f],t.s,f));set('os-'+o.id,`отпр. ${t.s} · ответы ${pc(t.r,t.s)} · тёплые ${pc(t.w,t.s)} · заказы ${pc(t.o,t.s)}`)});
-const T=tot(C,O);F.forEach(f=>set('f-T-'+f,T[f]));P3.forEach(f=>sp('fp-T-'+f,T[f],T.s,f));
-let bo=null,bc=null;O.forEach(o=>{const t=tot(C,[o]);if(t.s>=20&&(!bo||t.w/t.s>bo.v))bo={n:o.name,v:t.w/t.s}});
-CH.forEach(ch=>{const t=tot(C.filter(c=>c.ch===ch),O);if(t.s>=20&&(!bc||t.w/t.s>bc.v))bc={n:ch,v:t.w/t.s}});
-const cd=(a,b,s)=>`<div class="studio-card p-4"><div style="color:var(--text-muted)" class="text-xs">${a}</div><div class="font-display font-bold text-xl font-mono-num">${b}</div><div style="color:var(--text-muted)" class="text-xs">${s||'&nbsp;'}</div></div>`;
-const sm=$('o-sum');if(sm)sm.innerHTML=cd('Отправлено',T.s)+cd('Ответов',T.r,pc(T.r,T.s))+cd('Тёплых',T.w,pc(T.w,T.s))+cd('Заказов',T.o,pc(T.o,T.s)+' → калькулятор на главной')+cd('Лучший оффер (≥20 отпр.)',bo?esc(bo.n):'—',bo?'тёплых '+(bo.v*100).toFixed(1)+'%':'мало данных')+cd('Лучший канал (≥20 отпр.)',bc?bc.n:'—',bc?'тёплых '+(bc.v*100).toFixed(1)+'%':'мало данных');
-const cs=$('o-ch');if(cs)cs.innerHTML='<div class="font-display font-bold mb-2">По каналам</div><div class="ot-wrap"><table class="ot-tb"><thead><tr><th class="ot-sticky">Канал</th><th>Отпр.</th><th>Ответы</th><th>Тёплые</th><th>Заказы</th></tr></thead>'+CH.map(ch=>{const t=tot(C.filter(c=>c.ch===ch),O);return t.s?`<tr><td class="ot-sticky">${ch}</td><td>${t.s}</td><td>${t.r} · ${pc(t.r,t.s)}</td><td>${t.w} · ${pc(t.w,t.s)}</td><td>${t.o} · ${pc(t.o,t.s)}</td></tr>`:''}).join('')+'</table></div>';
-sync(T)}
-function sync(T){const dc=$('decomp-conv-pct');if(!dc)return;
-if(!dc.dataset.bound){dc.dataset.bound='1';dc.addEventListener('input',e=>{if(e.isTrusted){dc.dataset.manual='1';calc()}});const lab=dc.previousElementSibling;if(lab)lab.insertAdjacentHTML('beforeend',' <a id="decomp-auto" style="color:var(--accent-text);cursor:pointer"></a>');
-document.addEventListener('click',e=>{if(e.target&&e.target.id==='decomp-auto'){delete dc.dataset.manual;calc()}})}
-const tag=$('decomp-auto');
-if(T.s<20){if(tag)tag.textContent='· авто: мало данных (<20 отправок)';return}
-if(dc.dataset.manual){if(tag)tag.textContent='· вручную, вернуть авто';return}
-const p=Math.max(0.1,Math.round(T.o/T.s*1000)/10);
-if(tag)tag.textContent=`· авто из «Рассылки»: ${T.o} из ${T.s}`;
-if(Number(dc.value)!==p){dc.value=p;if(window.renderDecompositionCalculator)renderDecompositionCalculator()}}
-window.Out={set(c,o,f,v){cell(c,o)[f]=Math.max(0,parseInt(v)||0);save();calc()},
-on(id,v){D.offers.find(o=>o.id===id).name=v;save();const e=$('oh-'+id);if(e)e.textContent=v},ot(id,v){D.offers.find(o=>o.id===id).text=v;save()},
-cn(id,v){D.chats.find(c=>c.id===id).name=v;save()},cc(id,v){D.chats.find(c=>c.id===id).ch=v;save();calc()},
-addChat(){D.chats.push({id:uid(),name:'Новый чат',ch:'TG-чат'});save();render(true)},addOffer(){D.offers.push({id:uid(),name:'Оффер '+(D.offers.length+1),text:''});save();render(true)},
-delChat(id){if(!confirm('Удалить чат и его данные?'))return;D.chats=D.chats.filter(c=>c.id!==id);Object.keys(D.cells).forEach(k=>{if(k.startsWith(id+'|'))delete D.cells[k]});save();render(true)},
-delOffer(id){if(!confirm('Удалить оффер и его данные по всем чатам?'))return;D.offers=D.offers.filter(o=>o.id!==id);Object.keys(D.cells).forEach(k=>{if(k.endsWith('|'+id))delete D.cells[k]});save();render(true)},
-csv(){const r=[['чат','канал','оффер','отправлено','ответов','тёплых','заказов']];D.chats.forEach(c=>D.offers.forEach(o=>{const x=cell(c.id,o.id);r.push([c.name,c.ch,o.name,x.s,x.r,x.w,x.o])}));const t=r.map(a=>a.join('\t')).join('\n');navigator.clipboard.writeText(t).then(()=>alert('Скопировано, вставь в Excel/Sheets'),()=>prompt('Скопируй:',t))}};
-window.getOutreachData=()=>D;
-window.setOutreachData=x=>{if(x&&x.offers&&x.chats&&x.cells){D=x;save();render(true)}};
-window.renderOutreach=render;
-}catch(e){console.error('Outreach module',e)}})();
 
+    <!-- ==================== МОДУЛЬ РАССЫЛОК (МАТРИЦА ЧАТЫ × ОФФЕРЫ) ==================== -->
+    <script id="outreach-module">
+    (function() {
+        try {
+            const KEY = 'mp_outreach_v1';
+            const CH = ['TG-чат', 'TG-личка', 'Ozon', 'Kwork', 'Другое'];
+            const F = ['s', 'r', 'w', 'o'];
+            const FL = ['Отпр.', 'Ответы', 'Тёплые', 'Заказы'];
+            const P3 = ['r', 'w', 'o'];
+            const TH = { r: [15, 5], w: [5, 2], o: [1, 0.01] };
+            const SEED = {
+                offers: [
+                    { id: 'o0', name: 'Оффер 1', text: '' },
+                    { id: 'o1', name: 'Оффер 2', text: '' },
+                    { id: 'o2', name: 'Оффер 3', text: '' }
+                ],
+                chats: [
+                    { id: 'c0', name: 'Чат ТГ 1', ch: 'TG-чат' },
+                    { id: 'c1', name: 'Чат ТГ 2', ch: 'TG-чат' },
+                    { id: 'c2', name: 'Чат ТГ 3', ch: 'TG-чат' },
+                    { id: 'c3', name: 'Чат ТГ 4', ch: 'TG-чат' },
+                    { id: 'c4', name: 'Чат ТГ 5', ch: 'TG-чат' },
+                    { id: 'c5', name: 'Чат ТГ 6', ch: 'TG-чат' },
+                    { id: 'c6', name: 'Ozon', ch: 'Ozon' }
+                ],
+                cells: {
+                    'c0|o0': { s: 8, r: 0, w: 0, o: 0 },
+                    'c0|o1': { s: 10, r: 2, w: 2, o: 0 },
+                    'c0|o2': { s: 7, r: 2, w: 0, o: 0 },
+                    'c1|o0': { s: 2, r: 0, w: 0, o: 0 },
+                    'c1|o1': { s: 7, r: 0, w: 0, o: 0 },
+                    'c1|o2': { s: 10, r: 0, w: 0, o: 0 },
+                    'c2|o0': { s: 21, r: 1, w: 0, o: 0 },
+                    'c2|o1': { s: 25, r: 1, w: 0, o: 0 },
+                    'c2|o2': { s: 1, r: 0, w: 0, o: 0 },
+                    'c3|o0': { s: 12, r: 0, w: 0, o: 0 },
+                    'c3|o1': { s: 20, r: 1, w: 0, o: 0 },
+                    'c3|o2': { s: 1, r: 0, w: 0, o: 0 },
+                    'c4|o0': { s: 16, r: 0, w: 0, o: 0 },
+                    'c4|o1': { s: 13, r: 0, w: 0, o: 0 },
+                    'c4|o2': { s: 1, r: 0, w: 0, o: 0 },
+                    'c5|o0': { s: 8, r: 0, w: 0, o: 0 },
+                    'c5|o1': { s: 13, r: 0, w: 0, o: 0 },
+                    'c5|o2': { s: 1, r: 0, w: 0, o: 0 },
+                    'c6|o0': { s: 20, r: 5, w: 1, o: 0 },
+                    'c6|o1': { s: 0, r: 0, w: 0, o: 0 },
+                    'c6|o2': { s: 0, r: 0, w: 0, o: 0 }
+                }
+            };
+
+            const uid = () => Math.random().toString(36).slice(2, 9);
+            const $ = i => document.getElementById(i);
+            const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+            let D;
+            try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
+            if (!D || !D.offers || !D.chats || !D.cells) D = SEED;
+
+            const save = () => {
+                try {
+                    localStorage.setItem(KEY, JSON.stringify(D));
+                } catch (e) {
+                    if (window.showToast) showToast('Не удалось сохранить рассылки', 'error');
+                }
+            };
+
+            const cell = (c, o) => D.cells[c + '|' + o] || (D.cells[c + '|' + o] = { s: 0, r: 0, w: 0, o: 0 });
+            const pc = (a, b) => b > 0 ? (a / b * 100).toFixed(1) + '%' : '—';
+            const tot = (cs, os) => {
+                const t = { s: 0, r: 0, w: 0, o: 0 };
+                cs.forEach(c => os.forEach(o => {
+                    const x = D.cells[c.id + '|' + o.id];
+                    if (x) F.forEach(f => t[f] += x[f] || 0);
+                }));
+                return t;
+            };
+
+            const grp = i => i % 2 ? 'background:rgba(255,255,255,0.025)' : '';
+
+            function render(force) {
+                const sec = $('section-outreach');
+                if (!sec) return;
+                if (force !== true && !sec.classList.contains('hidden') && sec.contains(document.activeElement)) return;
+
+                const O = D.offers;
+                const C = D.chats;
+
+                const summary = tot(C, O);
+                const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+                const selectedDate = new Date(selectedDay + 'T12:00:00');
+                const weekMonday = addDaysStr(selectedDay, -((selectedDate.getDay() + 6) % 7));
+                let activeWeekDays = 0;
+                const weekDots = dayNames.map((day, i) => {
+                    const date = addDaysStr(weekMonday, i);
+                    const count = (state.dailyLogs[date] && Number(state.dailyLogs[date].hab_outreach || 0)) || 0;
+                    const done = count > 0;
+                    if (done) activeWeekDays++;
+                    return `<div class="flex flex-col items-center gap-1"><span style="color:var(--text-muted)" class="text-[10px] font-semibold">${day}</span><span title="${date}: ${count} касаний" class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold" style="background:${done ? 'var(--success-soft)' : 'rgba(255,255,255,.04)'};color:${done ? 'var(--success)' : 'var(--text-muted)'};border:1px solid ${done ? 'rgba(52,211,153,.28)' : 'var(--border-hairline)'}">${done ? '✓' : '·'}</span></div>`;
+                }).join('');
+                let streak = 0;
+                for (let i = 0; i < 365; i++) {
+                    const date = addDaysStr(selectedDay, -i);
+                    const count = (state.dailyLogs[date] && Number(state.dailyLogs[date].hab_outreach || 0)) || 0;
+                    if (count > 0) streak++; else break;
+                }
+                let h = `<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                    <div class="studio-card studio-card-featured p-5 relative overflow-hidden"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Отправлено</div><div class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-3 tracking-tight">${summary.s.toLocaleString('ru-RU')}</div><div class="text-xs mt-2" style="color:var(--text-muted)">Ответов ${summary.r} · Тёплых ${summary.w}</div><div class="absolute -right-2 -bottom-7 text-8xl font-black opacity-[.035] pointer-events-none">${summary.s}</div></div>
+                    <div class="studio-card p-5"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Результат</div><div class="flex items-baseline gap-2 mt-3"><span class="font-display font-extrabold text-4xl sm:text-5xl text-white">${summary.o}</span><span class="text-xs" style="color:var(--text-muted)">заказов</span></div><div class="text-xs mt-2" style="color:var(--text-muted)">Отклик ${pc(summary.r, summary.s)} · Конверсия ${pc(summary.o, summary.s)}</div></div>
+                    <div class="studio-card p-5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Стрик рассылок</div><div class="font-mono-num text-xs font-bold" style="color:var(--success)">${streak} дн.</div></div><div class="flex items-end justify-between gap-1 mt-3">${weekDots}</div><div class="text-[11px] mt-3" style="color:var(--text-muted)">Активных дней на неделе: ${activeWeekDays} / 7</div></div>
+                </div>`;
+                h += '<div class="studio-card p-4 sm:p-5 flex flex-wrap gap-2.5 items-center justify-between">';
+                h += '<div class="flex flex-wrap gap-2 items-center"><button type="button" class="studio-btn-primary px-3.5 py-2 text-xs cursor-pointer" onclick="Out.addChat()">+ Чат</button><button type="button" class="ot-b" onclick="Out.addOffer()">+ Оффер</button><button type="button" class="ot-b" onclick="Out.csv()">Скопировать CSV</button></div>';
+                h += '<span style="color:var(--text-muted)" class="text-xs">Заказы в % — от отправленных; зелёный/жёлтый — выше/около нормы (ответы 15/5%, тёплые 5/2%, заказы 1%).</span></div>';
+
+                h += '<div id="o-sum" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5"></div>';
+
+                h += '<div class="ot-wrap"><table class="ot-tb"><thead><tr><th class="ot-sticky" rowspan="2">Чат</th><th rowspan="2">Канал</th>' +
+                    O.map((o, i) => `<th colspan="4" class="ot-gh" style="${grp(i)}"><span id="oh-${o.id}">${esc(o.name)}</span></th>`).join('') +
+                    '<th colspan="4" class="ot-gh ot-tot">Итого по чату</th><th rowspan="2"></th></tr><tr>' +
+                    [...O, {}].map((o, i) => FL.map((l, k) => `<th class="${k === 0 ? 'ot-gl' : ''} ${i === O.length ? 'ot-tot' : ''}" style="${i < O.length ? grp(i) : ''}">${l}</th>`).join('')).join('') +
+                    '</tr></thead><tbody>';
+
+                C.forEach(c => {
+                    h += `<tr><td class="ot-sticky"><input class="ot-name" value="${esc(c.name)}" oninput="Out.cn('${c.id}',this.value)"/></td><td><select class="ot-sel" onchange="Out.cc('${c.id}',this.value)">${CH.map(x => `<option ${x === c.ch ? 'selected' : ''}>${x}</option>`).join('')}</select></td>`;
+                    O.forEach((o, i) => {
+                        const x = cell(c.id, o.id);
+                        h += F.map((f, k) => `<td class="${k === 0 ? 'ot-gl' : ''}" style="${grp(i)}"><input type="number" min="0" class="ot-in" id="i-${c.id}-${o.id}-${f}" value="${x[f]}" oninput="Out.set('${c.id}','${o.id}','${f}',this.value)"/><br>${k ? `<span class="ot-p" id="p-${c.id}-${o.id}-${f}"></span>` : '<span class="ot-p">&nbsp;</span>'}</td>`).join('');
+                    });
+                    h += F.map((f, k) => `<td class="ot-tot ${k === 0 ? 'ot-gl' : ''}"><div class="ot-v" id="t-${c.id}-${f}"></div>${k ? `<span class="ot-p" id="p-${c.id}-T-${f}"></span>` : ''}</td>`).join('') +
+                        `<td><button type="button" class="ot-b" onclick="Out.delChat('${c.id}')">✕</button></td></tr>`;
+                });
+
+                h += '</tbody><tfoot><tr class="ot-foot"><td class="ot-sticky">Итого по офферу</td><td></td>' +
+                    [...O, { id: 'T' }].map((o, i) => F.map((f, k) => `<td class="${k === 0 ? 'ot-gl' : ''} ${o.id === 'T' ? 'ot-tot' : ''}"><div class="ot-v" id="f-${o.id}-${f}"></div>${k ? `<span class="ot-p" id="fp-${o.id}-${f}"></span>` : ''}</td>`).join('')).join('') +
+                    '<td></td></tr></tfoot></table></div>';
+
+                h += '<div class="studio-card p-6"><div class="font-display font-bold text-base text-white mb-4">Тексты офферов</div><div class="grid md:grid-cols-3 gap-4">' +
+                    O.map(o => `<div class="studio-subtle p-4 space-y-2.5"><div class="flex gap-2"><input class="ot-t font-semibold min-w-0" value="${esc(o.name)}" oninput="Out.on('${o.id}',this.value)"/><button type="button" class="ot-b shrink-0" onclick="Out.delOffer('${o.id}')">✕</button></div><textarea id="otext-${o.id}" class="ot-t resize-none" rows="4" placeholder="Текст оффера..." oninput="Out.ot('${o.id}',this.value)">${esc(o.text)}</textarea><div class="flex items-center justify-between gap-2"><div id="os-${o.id}" style="color:var(--text-muted)" class="text-xs font-mono-num min-w-0"></div><button type="button" class="ot-b shrink-0" onclick="Out.copyOffer('${o.id}')">⧉ Копировать</button></div></div>`).join('') +
+                    '</div></div>';
+
+                h += '<div id="o-ch" class="studio-card p-6"></div>';
+                sec.innerHTML = h;
+                calc();
+            }
+
+            function calc() {
+                const O = D.offers;
+                const C = D.chats;
+                const set = (i, v) => { const e = $(i); if (e) e.textContent = v; };
+                const sp = (i, a, b, k) => {
+                    const e = $(i);
+                    if (!e) return;
+                    const v = b > 0 ? a / b * 100 : 0;
+                    e.textContent = pc(a, b);
+                    e.className = 'ot-p' + (b > 0 && v >= TH[k][0] ? ' g' : b > 0 && v >= TH[k][1] ? ' y' : '');
+                };
+
+                C.forEach(c => {
+                    const t = tot([c], O);
+                    F.forEach(f => set('t-' + c.id + '-' + f, t[f]));
+                    P3.forEach(f => sp('p-' + c.id + '-T-' + f, t[f], t.s, f));
+                    O.forEach(o => {
+                        const x = cell(c.id, o.id);
+                        P3.forEach(f => sp('p-' + c.id + '-' + o.id + '-' + f, x[f], x.s, f));
+                        F.forEach(f => {
+                            const i = $('i-' + c.id + '-' + o.id + '-' + f);
+                            if (i) i.classList.toggle('ot-bad', (f === 'r' && x.r > x.s) || (f === 'w' && x.w > x.r));
+                        });
+                    });
+                });
+
+                O.forEach(o => {
+                    const t = tot(C, [o]);
+                    F.forEach(f => set('f-' + o.id + '-' + f, t[f]));
+                    P3.forEach(f => sp('fp-' + o.id + '-' + f, t[f], t.s, f));
+                    set('os-' + o.id, `отпр. ${t.s} · ответы ${pc(t.r, t.s)} · тёплые ${pc(t.w, t.s)} · заказы ${pc(t.o, t.s)}`);
+                });
+
+                const T = tot(C, O);
+                F.forEach(f => set('f-T-' + f, T[f]));
+                P3.forEach(f => sp('fp-T-' + f, T[f], T.s, f));
+
+                let bo = null, bc = null;
+                O.forEach(o => {
+                    const t = tot(C, [o]);
+                    if (t.s >= 20 && (!bo || t.w / t.s > bo.v)) bo = { n: o.name, v: t.w / t.s };
+                });
+                CH.forEach(ch => {
+                    const t = tot(C.filter(c => c.ch === ch), O);
+                    if (t.s >= 20 && (!bc || t.w / t.s > bc.v)) bc = { n: ch, v: t.w / t.s };
+                });
+
+                const cd = (a, b, s) => `<div class="studio-card p-4"><div style="color:var(--text-muted)" class="text-xs">${a}</div><div class="font-display font-bold text-xl font-mono-num text-white mt-1">${b}</div><div style="color:var(--text-muted)" class="text-xs mt-0.5">${s || '&nbsp;'}</div></div>`;
+                const sm = $('o-sum');
+                if (sm) {
+                    sm.innerHTML =
+                        cd('Отправлено', T.s) +
+                        cd('Ответов', T.r, pc(T.r, T.s)) +
+                        cd('Тёплых', T.w, pc(T.w, T.s)) +
+                        cd('Заказов', T.o, pc(T.o, T.s) + ' → калькулятор') +
+                        cd('Лучший оффер (≥20)', bo ? esc(bo.n) : '—', bo ? 'тёплых ' + (bo.v * 100).toFixed(1) + '%' : 'мало данных') +
+                        cd('Лучший канал (≥20)', bc ? bc.n : '—', bc ? 'тёплых ' + (bc.v * 100).toFixed(1) + '%' : 'мало данных');
+                }
+
+                const cs = $('o-ch');
+                if (cs) {
+                    cs.innerHTML = '<div class="font-display font-bold text-base text-white mb-3">Сводка по каналам</div><div class="ot-wrap"><table class="ot-tb"><thead><tr><th class="ot-sticky">Канал</th><th>Отпр.</th><th>Ответы</th><th>Тёплые</th><th>Заказы</th></tr></thead><tbody>' +
+                        CH.map(ch => {
+                            const t = tot(C.filter(c => c.ch === ch), O);
+                            return t.s ? `<tr><td class="ot-sticky font-semibold text-white">${ch}</td><td class="font-mono-num">${t.s}</td><td class="font-mono-num">${t.r} · ${pc(t.r, t.s)}</td><td class="font-mono-num">${t.w} · ${pc(t.w, t.s)}</td><td class="font-mono-num">${t.o} · ${pc(t.o, t.s)}</td></tr>` : '';
+                        }).join('') +
+                        '</tbody></table></div>';
+                }
+
+                sync(T);
+            }
+
+            function sync(T) {
+                const dc = $('decomp-conv-pct');
+                if (!dc) return;
+                if (!dc.dataset.bound) {
+                    dc.dataset.bound = '1';
+                    dc.addEventListener('input', e => {
+                        if (e.isTrusted) {
+                            dc.dataset.manual = '1';
+                            calc();
+                        }
+                    });
+                    const lab = dc.previousElementSibling;
+                    if (lab) lab.insertAdjacentHTML('beforeend', ' <a id="decomp-auto" class="text-white underline decoration-white/30 cursor-pointer"></a>');
+                    document.addEventListener('click', e => {
+                        if (e.target && e.target.id === 'decomp-auto') {
+                            delete dc.dataset.manual;
+                            calc();
+                        }
+                    });
+                }
+                const tag = $('decomp-auto');
+                if (T.s < 20) {
+                    if (tag) tag.textContent = '· авто (<20 отпр.)';
+                    return;
+                }
+                if (dc.dataset.manual) {
+                    if (tag) tag.textContent = '· вручную (вернуть авто)';
+                    return;
+                }
+                const p = Math.max(0.1, Math.round(T.o / T.s * 1000) / 10);
+                if (tag) tag.textContent = `· авто: ${T.o} из ${T.s}`;
+                if (Number(dc.value) !== p) {
+                    dc.value = p;
+                    if (window.renderDecompositionCalculator) renderDecompositionCalculator();
+                }
+            }
+
+            window.Out = {
+                set(c, o, f, v) { cell(c, o)[f] = Math.max(0, parseInt(v, 10) || 0); save(); calc(); },
+                on(id, v) { D.offers.find(o => o.id === id).name = v; save(); const e = $('oh-' + id); if (e) e.textContent = v; },
+                ot(id, v) { D.offers.find(o => o.id === id).text = v; save(); },
+                async copyOffer(id) {
+                    const offer = D.offers.find(o => o.id === id);
+                    const text = (offer && offer.text || '').trim();
+                    if (!text) { if (window.showToast) showToast('Сначала добавьте текст оффера', 'error'); return; }
+                    try {
+                        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+                        else {
+                            const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+                            const ok = document.execCommand('copy'); ta.remove(); if (!ok) throw new Error('copy failed');
+                        }
+                        if (window.showToast) showToast('Оффер скопирован');
+                    } catch (e) { if (window.showToast) showToast('Не удалось скопировать оффер', 'error'); }
+                },
+                cn(id, v) { D.chats.find(c => c.id === id).name = v; save(); },
+                cc(id, v) { D.chats.find(c => c.id === id).ch = v; save(); calc(); },
+                addChat() { D.chats.push({ id: uid(), name: 'Новый чат', ch: 'TG-чат' }); save(); render(true); },
+                addOffer() { D.offers.push({ id: uid(), name: 'Оффер ' + (D.offers.length + 1), text: '' }); save(); render(true); },
+                delChat(id) {
+                    D.chats = D.chats.filter(c => c.id !== id);
+                    Object.keys(D.cells).forEach(k => { if (k.startsWith(id + '|')) delete D.cells[k]; });
+                    save();
+                    render(true);
+                    if (window.showToast) showToast('Чат удалён из матрицы');
+                },
+                delOffer(id) {
+                    D.offers = D.offers.filter(o => o.id !== id);
+                    Object.keys(D.cells).forEach(k => { if (k.endsWith('|' + id)) delete D.cells[k]; });
+                    save();
+                    render(true);
+                    if (window.showToast) showToast('Оффер удалён из матрицы');
+                },
+                csv() {
+                    const r = [['чат', 'канал', 'оффер', 'отправлено', 'ответов', 'тёплых', 'заказов']];
+                    D.chats.forEach(c => D.offers.forEach(o => {
+                        const x = cell(c.id, o.id);
+                        r.push([c.name, c.ch, o.name, x.s, x.r, x.w, x.o]);
+                    }));
+                    const t = r.map(a => a.join('\t')).join('\n');
+                    const ta = document.createElement('textarea');
+                    ta.value = t;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    try {
+                        document.execCommand('copy');
+                        if (window.showToast) showToast('Таблица рассылок скопирована для Excel / Google Sheets!');
+                    } catch (err) {
+                        if (window.showToast) showToast('Не удалось скопировать таблицу', 'error');
+                    }
+                    ta.remove();
+                }
+            };
+
+            window.getOutreachData = () => D;
+            window.setOutreachData = x => {
+                if (x && x.offers && x.chats && x.cells) {
+                    D = x;
+                    save();
+                    render(true);
+                }
+            };
+            window.renderOutreach = render;
+        } catch (e) {
+            console.error('Outreach module', e);
+        }
+    })();
     </script>
 </body>
 </html>
