@@ -3833,6 +3833,11 @@
             let D;
             try { D = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
             if (!D || !D.offers || !D.chats || !D.cells) D = SEED;
+            // Daily activity is tracked separately from cumulative matrix totals.
+            // Each positive increase in the "sent" column is attributed to the
+            // date currently selected in the Command section.
+            if (!D.dailySent || typeof D.dailySent !== 'object') D.dailySent = {};
+            if (!D.sentCommitted || typeof D.sentCommitted !== 'object') D.sentCommitted = {};
 
             const save = () => {
                 try {
@@ -3842,7 +3847,15 @@
                 }
             };
 
-            const cell = (c, o) => D.cells[c + '|' + o] || (D.cells[c + '|' + o] = { s: 0, r: 0, w: 0, o: 0 });
+            const cell = (c, o) => {
+                const key = c + '|' + o;
+                if (!D.cells[key]) D.cells[key] = { s: 0, r: 0, w: 0, o: 0 };
+                if (D.sentCommitted[key] == null) D.sentCommitted[key] = Math.max(0, Number(D.cells[key].s) || 0);
+                return D.cells[key];
+            };
+            Object.keys(D.cells).forEach(key => {
+                if (D.sentCommitted[key] == null) D.sentCommitted[key] = Math.max(0, Number(D.cells[key] && D.cells[key].s) || 0);
+            });
             const pc = (a, b) => b > 0 ? (a / b * 100).toFixed(1) + '%' : '—';
             const tot = (cs, os) => {
                 const t = { s: 0, r: 0, w: 0, o: 0 };
@@ -3855,6 +3868,34 @@
 
             const grp = i => i % 2 ? 'background:rgba(255,255,255,0.025)' : '';
 
+            function renderStreakCard() {
+                const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+                const selectedDate = new Date(selectedDay + 'T12:00:00');
+                const weekMonday = addDaysStr(selectedDay, -((selectedDate.getDay() + 6) % 7));
+                const sentOn = date => Math.max(0, Number(D.dailySent && D.dailySent[date] || 0));
+                let activeWeekDays = 0;
+                const weekDots = dayNames.map((day, i) => {
+                    const date = addDaysStr(weekMonday, i);
+                    const count = sentOn(date);
+                    const done = count > 0;
+                    if (done) activeWeekDays++;
+                    return `<div class="flex flex-col items-center gap-1"><span style="color:var(--text-muted)" class="text-[10px] font-semibold">${day}</span><span title="${date}: ${count} отправлено через таблицу" class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold" style="background:${done ? 'var(--success-soft)' : 'rgba(255,255,255,.04)'};color:${done ? 'var(--success)' : 'var(--text-muted)'};border:1px solid ${done ? 'rgba(52,211,153,.28)' : 'var(--border-hairline)'}">${done ? '✓' : '·'}</span></div>`;
+                }).join('');
+                let streak = 0;
+                const today = getTodayStr();
+                const streakAnchor = selectedDay === today && sentOn(selectedDay) === 0 ? addDaysStr(selectedDay, -1) : selectedDay;
+                for (let i = 0; i < 365; i++) {
+                    if (sentOn(addDaysStr(streakAnchor, -i)) > 0) streak++;
+                    else break;
+                }
+                return `<div id="outreach-streak-card" class="studio-card p-5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Стрик рассылок</div><div class="font-mono-num text-xs font-bold" style="color:var(--success)">${streak} дн.</div></div><div class="flex items-end justify-between gap-1 mt-3">${weekDots}</div><div class="text-[11px] mt-3" style="color:var(--text-muted)">Активных дней на неделе: ${activeWeekDays} / 7 · считаю по столбцу «Отпр.»</div></div>`;
+            }
+
+            function refreshStreakCard() {
+                const card = $('outreach-streak-card');
+                if (card) card.outerHTML = renderStreakCard();
+            }
+
             function render(force) {
                 const sec = $('section-outreach');
                 if (!sec) return;
@@ -3864,27 +3905,11 @@
                 const C = D.chats;
 
                 const summary = tot(C, O);
-                const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
-                const selectedDate = new Date(selectedDay + 'T12:00:00');
-                const weekMonday = addDaysStr(selectedDay, -((selectedDate.getDay() + 6) % 7));
-                let activeWeekDays = 0;
-                const weekDots = dayNames.map((day, i) => {
-                    const date = addDaysStr(weekMonday, i);
-                    const count = (state.dailyLogs[date] && Number(state.dailyLogs[date].hab_outreach || 0)) || 0;
-                    const done = count > 0;
-                    if (done) activeWeekDays++;
-                    return `<div class="flex flex-col items-center gap-1"><span style="color:var(--text-muted)" class="text-[10px] font-semibold">${day}</span><span title="${date}: ${count} касаний" class="w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-bold" style="background:${done ? 'var(--success-soft)' : 'rgba(255,255,255,.04)'};color:${done ? 'var(--success)' : 'var(--text-muted)'};border:1px solid ${done ? 'rgba(52,211,153,.28)' : 'var(--border-hairline)'}">${done ? '✓' : '·'}</span></div>`;
-                }).join('');
-                let streak = 0;
-                for (let i = 0; i < 365; i++) {
-                    const date = addDaysStr(selectedDay, -i);
-                    const count = (state.dailyLogs[date] && Number(state.dailyLogs[date].hab_outreach || 0)) || 0;
-                    if (count > 0) streak++; else break;
-                }
+                const streakCard = renderStreakCard();
                 let h = `<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
                     <div class="studio-card studio-card-featured p-5 relative overflow-hidden"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Отправлено</div><div class="font-display font-extrabold text-4xl sm:text-5xl text-white mt-3 tracking-tight">${summary.s.toLocaleString('ru-RU')}</div><div class="text-xs mt-2" style="color:var(--text-muted)">Ответов ${summary.r} · Тёплых ${summary.w}</div><div class="absolute -right-2 -bottom-7 text-8xl font-black opacity-[.035] pointer-events-none">${summary.s}</div></div>
                     <div class="studio-card p-5"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Результат</div><div class="flex items-baseline gap-2 mt-3"><span class="font-display font-extrabold text-4xl sm:text-5xl text-white">${summary.o}</span><span class="text-xs" style="color:var(--text-muted)">заказов</span></div><div class="text-xs mt-2" style="color:var(--text-muted)">Отклик ${pc(summary.r, summary.s)} · Конверсия ${pc(summary.o, summary.s)}</div></div>
-                    <div class="studio-card p-5"><div class="flex items-center justify-between gap-2"><div class="text-xs font-semibold uppercase tracking-wider" style="color:var(--text-muted)">Стрик рассылок</div><div class="font-mono-num text-xs font-bold" style="color:var(--success)">${streak} дн.</div></div><div class="flex items-end justify-between gap-1 mt-3">${weekDots}</div><div class="text-[11px] mt-3" style="color:var(--text-muted)">Активных дней на неделе: ${activeWeekDays} / 7</div></div>
+                    ${streakCard}
                 </div>`;
                 h += '<div class="studio-card p-4 sm:p-5 flex flex-wrap gap-2.5 items-center justify-between">';
                 h += '<div class="flex flex-wrap gap-2 items-center"><button type="button" class="studio-btn-primary px-3.5 py-2 text-xs cursor-pointer" onclick="Out.addChat()">+ Чат</button><button type="button" class="ot-b" onclick="Out.addOffer()">+ Оффер</button><button type="button" class="ot-b" onclick="Out.csv()">Скопировать CSV</button></div>';
@@ -3902,7 +3927,7 @@
                     h += `<tr><td class="ot-sticky"><input class="ot-name" value="${esc(c.name)}" oninput="Out.cn('${c.id}',this.value)"/></td><td><select class="ot-sel" onchange="Out.cc('${c.id}',this.value)">${CH.map(x => `<option ${x === c.ch ? 'selected' : ''}>${x}</option>`).join('')}</select></td>`;
                     O.forEach((o, i) => {
                         const x = cell(c.id, o.id);
-                        h += F.map((f, k) => `<td class="${k === 0 ? 'ot-gl' : ''}" style="${grp(i)}"><input type="number" min="0" class="ot-in" id="i-${c.id}-${o.id}-${f}" value="${x[f]}" oninput="Out.set('${c.id}','${o.id}','${f}',this.value)"/><br>${k ? `<span class="ot-p" id="p-${c.id}-${o.id}-${f}"></span>` : '<span class="ot-p">&nbsp;</span>'}</td>`).join('');
+                        h += F.map((f, k) => `<td class="${k === 0 ? 'ot-gl' : ''}" style="${grp(i)}"><input type="number" min="0" class="ot-in" id="i-${c.id}-${o.id}-${f}" value="${x[f]}" oninput="Out.set('${c.id}','${o.id}','${f}',this.value)" onchange="Out.commitSent('${c.id}','${o.id}','${f}',this.value)"/><br>${k ? `<span class="ot-p" id="p-${c.id}-${o.id}-${f}"></span>` : '<span class="ot-p">&nbsp;</span>'}</td>`).join('');
                     });
                     h += F.map((f, k) => `<td class="ot-tot ${k === 0 ? 'ot-gl' : ''}"><div class="ot-v" id="t-${c.id}-${f}"></div>${k ? `<span class="ot-p" id="p-${c.id}-T-${f}"></span>` : ''}</td>`).join('') +
                         `<td><button type="button" class="ot-b" onclick="Out.delChat('${c.id}')">✕</button></td></tr>`;
@@ -4031,7 +4056,23 @@
             }
 
             window.Out = {
-                set(c, o, f, v) { cell(c, o)[f] = Math.max(0, parseInt(v, 10) || 0); save(); calc(); },
+                set(c, o, f, v) {
+                    cell(c, o)[f] = Math.max(0, parseInt(v, 10) || 0);
+                    save(); calc();
+                },
+                commitSent(c, o, f, v) {
+                    if (f !== 's') return;
+                    const key = c + '|' + o;
+                    const next = Math.max(0, parseInt(v, 10) || 0);
+                    const previous = Math.max(0, Number(D.sentCommitted[key]) || 0);
+                    if (next > previous) {
+                        const day = (typeof selectedDay !== 'undefined' && selectedDay) ? selectedDay : getTodayStr();
+                        D.dailySent[day] = Math.max(0, Number(D.dailySent[day]) || 0) + (next - previous);
+                    }
+                    D.sentCommitted[key] = next;
+                    save();
+                    refreshStreakCard();
+                },
                 on(id, v) { D.offers.find(o => o.id === id).name = v; save(); const e = $('oh-' + id); if (e) e.textContent = v; },
                 ot(id, v) { D.offers.find(o => o.id === id).text = v; save(); },
                 async copyOffer(id) {
@@ -4090,6 +4131,9 @@
             window.setOutreachData = x => {
                 if (x && x.offers && x.chats && x.cells) {
                     D = x;
+                    if (!D.dailySent || typeof D.dailySent !== 'object') D.dailySent = {};
+                    if (!D.sentCommitted || typeof D.sentCommitted !== 'object') D.sentCommitted = {};
+                    Object.keys(D.cells || {}).forEach(key => { if (D.sentCommitted[key] == null) D.sentCommitted[key] = Math.max(0, Number(D.cells[key] && D.cells[key].s) || 0); });
                     save();
                     render(true);
                 }
