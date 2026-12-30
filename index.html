@@ -2062,6 +2062,8 @@ html.dark[data-theme="violet"] .metric-open{border-radius:8px 15px 8px 15px}
                     Загрузить резервную копию (JSON)
                     <input type="file" accept=".json" onchange="importData(event)" class="hidden">
                 </label>
+                <button type="button" onclick="connectLifeGame()" class="studio-subtle w-full py-2.5 px-4 text-xs sm:text-sm font-semibold text-white cursor-pointer">Подключить Life Game</button>
+                <p id="life-game-sync-status" class="muted text-xs" role="status">Показатели синхронизируются, когда CRM и Life Game открыты вместе.</p>
                 <div style="border-color: var(--border-hairline);" class="border-t my-3"></div>
                 <button type="button" onclick="resetToEmptyWorkspace()" style="background-color: var(--danger-soft); color: var(--danger);" class="w-full py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-semibold hover:opacity-90 transition cursor-pointer">
                     Очистить всю базу
@@ -5230,4 +5232,4 @@ themeMenu.addEventListener('keydown', event => {
     studioEl('theme-toggle').focus();
 });
 
-</script><script>startStudio()</script></body></html>
+</script><script>startStudio()</script><script src="./business-snapshot.js"></script><script src="./business-life-bridge.js"></script></body></html>
